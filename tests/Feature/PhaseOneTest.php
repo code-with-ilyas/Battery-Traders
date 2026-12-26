@@ -53,7 +53,11 @@ class PhaseOneTest extends TestCase
             'password' => 'password',
         ])->assertRedirect('/dashboard');
 
-        $this->get('/dashboard')->assertOk()->assertSee('Super Admin');
+        $this->get('/dashboard')->assertOk()->assertSee('Super Admin')
+            ->assertSee('images/logo-circle.svg', false)
+            ->assertSee('Battery Management')
+            ->assertSee('MAIN MENU')
+            ->assertSee('Online');
     }
 
     public function test_wrong_password_is_rejected(): void
