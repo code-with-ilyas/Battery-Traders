@@ -27,6 +27,20 @@ class PhaseOneTest extends TestCase
             ->assertSee('Login');
     }
 
+    public function test_homepage_shows_all_battery_types_with_real_photos(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        foreach (['Car Battery', 'UPS / Inverter Battery', 'Solar Battery', 'Motorcycle Battery',
+            'Truck / Commercial Battery', 'Generator Battery', 'Dry / Maintenance Free', 'Lithium Battery'] as $type) {
+            $response->assertSee($type);
+        }
+
+        // Hero photo + 8 type photos, all embedded real product photos.
+        $this->assertSame(9, substr_count($response->getContent(), 'data:image/jpeg;base64,'));
+        $this->assertCount(8, \App\Support\BatteryPhotos::PHOTOS);
+    }
+
     public function test_guest_is_redirected_from_dashboard_to_login(): void
     {
         $this->get('/dashboard')->assertRedirect('/login');
