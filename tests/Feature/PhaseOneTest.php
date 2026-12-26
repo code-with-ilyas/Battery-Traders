@@ -148,25 +148,32 @@ class PhaseOneTest extends TestCase
 
         $this->assertStringContainsString('id="userDropdown"', $html);
         $this->assertStringContainsString('class="dd-link"', $html);
-        foreach (['My Profile', 'Settings', 'Homepage', 'Dashboard', 'Logout'] as $label) {
+        foreach (['My Profile', 'Settings', 'Homepage', 'Logout'] as $label) {
             $this->assertStringContainsString($label, $html);
         }
         $this->assertStringContainsString(route('settings.index'), $html);
+        preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
+        $this->assertStringNotContainsString('> Dashboard</a>', $dd[0]);
         // Professional inline SVG icons, no emoji in dropdown links.
         $this->assertGreaterThanOrEqual(5, substr_count($html, '<svg viewBox="0 0 24 24"'));
     }
 
-    public function test_sidebar_has_no_homepage_or_dashboard_links(): void
+    public function test_sidebar_design1_has_dashboard_bold_white_and_no_homepage_link(): void
     {
         $admin = User::where('email', 'admin@sananbattery.local')->first();
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
 
-        // Sidebar nav only; dropdown links remain available top-right.
+        // Sidebar Design 1: Dashboard in sidebar, no Homepage link there.
         preg_match('/<nav class="flex-1.*?<\/nav>/s', $html, $nav);
         $this->assertNotEmpty($nav);
         $this->assertStringNotContainsString('Homepage', $nav[0]);
-        $this->assertStringNotContainsString('Dashboard', $nav[0]);
+        $this->assertStringContainsString('Dashboard', $nav[0]);
         $this->assertStringContainsString('Users', $nav[0]);
+        $this->assertStringContainsString('Settings', $nav[0]);
+        // Bold white text and bold white SVG icons, emerald pill active.
+        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:13px;border-radius:12px;padding:13px 16px;color:#fff;font-weight:800', $html);
+        $this->assertStringContainsString('linear-gradient(90deg,#059669,#10b981)', $html);
+        $this->assertGreaterThanOrEqual(5, substr_count($nav[0], 'stroke-width="2.6"'));
         // Subtitle comes from Settings, not hardcoded.
         \App\Models\Setting::set('software_subtitle', 'Mera Battery System');
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
