@@ -48,7 +48,8 @@ class Setting extends Model
             $logo = '';
         }
 
-        return $logo ? asset($logo) : asset('images/logo-circle.svg');
+        // ?v=logo1 busts the browser cache so the refined sharp logo shows at once.
+        return $logo ? asset($logo) : asset('images/logo-circle.svg').'?v=logo1';
     }
 
     public static function defaults(): array
