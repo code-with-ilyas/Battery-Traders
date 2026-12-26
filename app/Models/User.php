@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'phone', 'password', 'is_active'])]
+#[Fillable(['name', 'email', 'phone', 'password', 'is_active', 'avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -23,6 +23,17 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? asset($this->avatar) : null;
+    }
+
+    public function initials(): string
+    {
+        return collect(explode(' ', trim($this->name)))->filter()->take(2)
+            ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->join('') ?: 'U';
+    }
+
     protected function casts(): array
     {
         return [

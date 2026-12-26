@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title', 'Dashboard') — Sanan Battery Traders</title>
-<link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
+<title>@yield('title', 'Dashboard') — {{ \App\Models\Setting::softwareName() }}</title>
+<link rel="icon" href="{{ \App\Models\Setting::logoUrl() }}">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}
@@ -18,15 +18,33 @@
   .sb-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
   .sb-logout{color:#9db4d0;font-size:12px;background:none;border:0;padding:0;cursor:pointer}
   .sb-logout:hover{color:#fff;text-decoration:underline}
+
+  .dd-wrap{position:relative}
+  .dd-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:6px 12px 6px 6px;cursor:pointer;box-shadow:0 1px 3px rgba(7,31,77,.08)}
+  .dd-btn:hover{border-color:#059669}
+  .dd-avatar{width:38px;height:38px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+  .dd-name{font-weight:800;font-size:14px;color:#071f4d;line-height:1.15;text-align:left;white-space:nowrap}
+  .dd-role{font-size:11.5px;color:#059669;font-weight:700;text-align:left;white-space:nowrap}
+  .dd-chev{width:16px;height:16px;color:#64748b;transition:transform .15s}
+  .dd-wrap.open .dd-chev{transform:rotate(180deg)}
+  .dd-menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 40px rgba(7,31,77,.18);padding:8px;display:none;z-index:50}
+  .dd-wrap.open .dd-menu{display:block}
+  .dd-head{display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-bottom:1px solid #f1f5f9;margin-bottom:6px}
+  .dd-link{display:flex;align-items:center;gap:11px;padding:10px;border-radius:11px;font-weight:700;font-size:14px;color:#0f2a52;text-decoration:none;width:100%;background:none;border:0;cursor:pointer;text-align:left}
+  .dd-link:hover{background:#ecfdf5;color:#047857}
+  .dd-link svg{width:19px;height:19px;flex:0 0 19px;color:#059669}
+  .dd-link.danger{color:#dc2626}.dd-link.danger svg{color:#dc2626}
+  .dd-link.danger:hover{background:#fef2f2;color:#b91c1c}
+  .dd-sep{border-top:1px solid #f1f5f9;margin:6px 4px}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
 <div class="flex min-h-screen">
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">
-      <img src="{{ asset('images/logo-circle.svg') }}" alt="Sanan Battery Traders" class="sb-logo">
+      <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
       <div class="min-w-0">
-        <p class="sb-name">Sanan Battery<br>Traders</p>
+        <p class="sb-name">{{ \App\Models\Setting::softwareName() }}</p>
         <p class="sb-sub">Battery Management<br>System</p>
       </div>
     </div>
@@ -40,7 +58,7 @@
     </nav>
     @php $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
     <div class="sb-user">
-      <span class="sb-avatar">{{ $initials ?: 'U' }}</span>
+      @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="sb-avatar" style="object-fit:cover">@else<span class="sb-avatar">{{ $initials ?: 'U' }}</span>@endif
       <div class="min-w-0">
         <p class="truncate text-sm font-bold text-white">{{ auth()->user()->name }}</p>
         <form method="POST" action="{{ route('logout') }}" class="text-xs" style="color:#9db4d0">@csrf
@@ -53,19 +71,35 @@
     <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div class="flex items-center gap-3">
-          <img src="{{ asset('images/logo-circle.svg') }}" class="h-11 w-11 rounded-full object-contain lg:hidden" alt="Sanan Battery Traders">
+          <img src="{{ \App\Models\Setting::logoUrl() }}" class="h-11 w-11 rounded-full object-contain lg:hidden" alt="{{ \App\Models\Setting::softwareName() }}">
           <div><h1 class="text-lg font-bold text-[#071f4d]">@yield('title', 'Dashboard')</h1>
-          <p class="text-xs text-slate-500">Sanan Battery Traders</p></div>
+          <p class="text-xs text-slate-500">{{ \App\Models\Setting::softwareName() }}</p></div>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="{{ route('home') }}" class="btn-light hidden sm:inline-flex">Homepage</a>
-          <a href="{{ route('profile.edit') }}" class="btn-light">{{ auth()->user()->name }}</a>
+        <div class="dd-wrap" id="userDropdown">
+          <button type="button" class="dd-btn" id="userDropdownBtn" aria-haspopup="true" aria-expanded="false">
+            @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="dd-avatar" style="object-fit:cover">@else<span class="dd-avatar">{{ $initials ?: 'U' }}</span>@endif
+            <span class="hidden sm:block"><span class="dd-name">{{ auth()->user()->name }}</span><br><span class="dd-role">{{ auth()->user()->getRoleNames()->first() ?? 'User' }} • <span style="color:#10b981">●</span> Online</span></span>
+            <svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dd-menu" role="menu">
+            <div class="dd-head">
+              @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="dd-avatar" style="object-fit:cover">@else<span class="dd-avatar">{{ $initials ?: 'U' }}</span>@endif
+              <span class="min-w-0"><span class="dd-name">{{ auth()->user()->name }}</span><br><span class="dd-role">{{ auth()->user()->getRoleNames()->join(', ') }}</span></span>
+            </div>
+            <a href="{{ route('profile.edit') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> My Profile</a>
+            @can('settings.view')<a href="{{ route('settings.index') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
+            <a href="{{ route('home') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Homepage</a>
+            @can('dashboard.view')<a href="{{ route('dashboard') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Dashboard</a>@endcan
+            <div class="dd-sep"></div>
+            <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="dd-link danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Logout</button></form>
+          </div>
         </div>
       </div>
       <nav class="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
         <a href="{{ route('dashboard') }}" class="btn-light">Dashboard</a>
         @can('users.view')<a href="{{ route('users.index') }}" class="btn-light">Users</a>@endcan
         @can('roles.view')<a href="{{ route('roles.index') }}" class="btn-light">Roles</a>@endcan
+        @can('settings.view')<a href="{{ route('settings.index') }}" class="btn-light">Settings</a>@endcan
         <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-light text-red-600">Logout</button></form>
       </nav>
     </header>
@@ -76,4 +110,10 @@
     </main>
   </div>
 </div>
+<script>
+(function(){var w=document.getElementById('userDropdown'),b=document.getElementById('userDropdownBtn');if(!w||!b)return;
+b.addEventListener('click',function(e){e.stopPropagation();var o=w.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.addEventListener('click',function(e){if(!w.contains(e.target)){w.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+</script>
 </body></html>

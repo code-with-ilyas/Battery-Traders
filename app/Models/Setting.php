@@ -22,9 +22,31 @@ class Setting extends Model
         Cache::forget('settings.all');
     }
 
+    public static function softwareName(): string
+    {
+        try {
+            return static::get('software_name', 'Sanan Battery Traders') ?: 'Sanan Battery Traders';
+        } catch (\Throwable) {
+            return 'Sanan Battery Traders';
+        }
+    }
+
+    public static function logoUrl(): string
+    {
+        try {
+            $logo = static::get('company_logo', '');
+        } catch (\Throwable) {
+            $logo = '';
+        }
+
+        return $logo ? asset($logo) : asset('images/logo-circle.svg');
+    }
+
     public static function defaults(): array
     {
         return [
+            'software_name' => 'Sanan Battery Traders',
+            'company_logo' => '',
             'company_name' => 'Sanan Battery Traders',
             'company_tagline' => 'Battery Sales, Exchange & Warranty',
             'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',

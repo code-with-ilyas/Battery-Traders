@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\PublicUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -23,7 +24,18 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:30'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_avatar' => ['nullable', 'boolean'],
         ]);
+        if ($request->boolean('remove_avatar')) {
+            PublicUpload::delete($user->avatar);
+            $data['avatar'] = null;
+        }
+        if ($request->hasFile('avatar')) {
+            PublicUpload::delete($user->avatar);
+            $data['avatar'] = PublicUpload::store($request->file('avatar'), 'profile/'.$user->id);
+        }
+        unset($data['remove_avatar']);
         $user->update($data);
 
         return back()->with('success', 'Profile update ho gaya hai.');

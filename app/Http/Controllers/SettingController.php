@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Setting;
+use App\Support\PublicUpload;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class SettingController extends Controller
+{
+    public function index(): View
+    {
+        $settings = [];
+        foreach (Setting::defaults() as $key => $default) {
+            $settings[$key] = Setting::get($key, $default);
+        }
+
+        return view('settings.index', ['settings' => $settings]);
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'software_name' => ['required', 'string', 'max:120'],
+            'company_name' => ['required', 'string', 'max:120'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
+            'remove_logo' => ['nullable', 'boolean'],
+            'company_tagline' => ['nullable', 'string', 'max:160'],
+            'company_address' => ['nullable', 'string', 'max:255'],
+            'company_phone' => ['nullable', 'string', 'max:40'],
+            'company_whatsapp' => ['nullable', 'string', 'max:40'],
+            'company_email' => ['nullable', 'email', 'max:120'],
+            'currency' => ['required', 'string', 'max:10'],
+            'date_format' => ['required', 'in:d-m-Y,Y-m-d,d/m/Y'],
+            'invoice_prefix' => ['required', 'string', 'max:20'],
+            'tax_percent' => ['required', 'numeric', 'min:0', 'max:100'],
+            'default_warranty_months' => ['required', 'integer', 'min:0', 'max:120'],
+        ]);
+
+        if ($request->boolean('remove_logo')) {
+            PublicUpload::delete(Setting::get('company_logo'));
+            Setting::set('company_logo', '');
+        }
+        if ($request->hasFile('logo')) {
+            PublicUpload::delete(Setting::get('company_logo'));
+            Setting::set('company_logo', PublicUpload::store($request->file('logo'), 'settings'));
+        }
+        unset($data['logo'], $data['remove_logo']);
+
+        foreach ($data as $key => $value) {
+            Setting::set($key, $value ?? '');
+        }
+
+        return redirect()->route('settings.index')->with('success', 'Settings saved successfully.');
+    }
+}
