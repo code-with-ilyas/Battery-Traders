@@ -7,16 +7,18 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}
-  .sb-brand{margin:14px 14px 6px;background:#0a2c52;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
-  .sb-logo{width:64px;height:64px;flex:0 0 64px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 2px rgba(52,211,153,.55),0 6px 16px rgba(0,0,0,.35)}
+  .sb-brand{margin:18px 18px 4px;display:flex;align-items:center;gap:12px}
+  .sb-logo{width:58px;height:58px;flex:0 0 58px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981,0 6px 16px rgba(0,0,0,.35)}
   .sb-name{color:#fff;font-weight:800;font-size:16px;line-height:1.25}
-  .sb-sub{color:#34d399;font-size:12.5px;line-height:1.35;margin-top:2px}
-  .sb-menu{color:#7d93b2;font-size:11px;font-weight:700;letter-spacing:.18em;padding:14px 22px 6px}
-  .sb .nav-link{border-radius:10px}
-  .sb .nav-link.active{background:#06332e;color:#34d399;font-weight:700;box-shadow:inset 3px 0 0 #10b981}
+  .sb-sub{color:#fff;font-weight:800;font-size:13px;line-height:1.35}
+  .sb-menu{color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;padding:22px 22px 10px}
+  .sb .nav-link{display:flex;align-items:center;gap:13px;border-radius:12px;padding:13px 16px;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+  .sb .nav-link svg{width:21px;height:21px;flex:0 0 21px;color:#fff}
+  .sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
+  .sb .nav-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(16,185,129,.35)}
   .sb-user{margin:14px;background:#0a2c52;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:11px}
   .sb-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-  .sb-logout{color:#9db4d0;font-size:12px;background:none;border:0;padding:0;cursor:pointer}
+  .sb-logout{color:#fca5a5;font-size:12px;font-weight:800;background:none;border:0;padding:0;cursor:pointer}
   .sb-logout:hover{color:#fff;text-decoration:underline}
 
   .dd-wrap{position:relative}
@@ -48,17 +50,19 @@
       </div>
     </div>
     <p class="sb-menu">MAIN MENU</p>
-    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-5">
-      @can('users.view')<a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"><span>👥</span> Users</a>@endcan
-      @can('roles.view')<a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}"><span>🛡</span> Roles & Permissions</a>@endcan
-      <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"><span>◉</span> My Profile</a>
+    <nav class="flex-1 space-y-2 overflow-y-auto px-4 pb-5">
+      @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</a>@endcan
+      @can('users.view')<a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Users</a>@endcan
+      @can('roles.view')<a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg> Roles &amp; Permissions</a>@endcan
+      <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> My Profile</a>
+      @can('settings.view')<a href="{{ route('settings.index') }}" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
     </nav>
     @php $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
     <div class="sb-user">
       @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="sb-avatar" style="object-fit:cover">@else<span class="sb-avatar">{{ $initials ?: 'U' }}</span>@endif
       <div class="min-w-0">
         <p class="truncate text-sm font-bold text-white">{{ auth()->user()->name }}</p>
-        <form method="POST" action="{{ route('logout') }}" class="text-xs" style="color:#9db4d0">@csrf
+        <form method="POST" action="{{ route('logout') }}" class="text-xs font-bold" style="color:#fff">@csrf
           <span style="color:#34d399">●</span> Online • <button type="submit" class="sb-logout">Logout</button>
         </form>
       </div>
@@ -86,7 +90,6 @@
             <a href="{{ route('profile.edit') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> My Profile</a>
             @can('settings.view')<a href="{{ route('settings.index') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
             <a href="{{ route('home') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Homepage</a>
-            @can('dashboard.view')<a href="{{ route('dashboard') }}" class="dd-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Dashboard</a>@endcan
             <div class="dd-sep"></div>
             <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="dd-link danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Logout</button></form>
           </div>
