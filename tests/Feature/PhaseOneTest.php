@@ -140,4 +140,112 @@ class PhaseOneTest extends TestCase
         $this->assertStringNotContainsString('admin@sananbattery.local', $html);
         $this->assertStringNotContainsString('Login Detail', $html);
     }
+
+    public function test_top_right_dropdown_has_bold_icon_links_and_settings_for_super_admin(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+        $this->assertStringContainsString('id="userDropdown"', $html);
+        $this->assertStringContainsString('class="dd-link"', $html);
+        foreach (['My Profile', 'Settings', 'Homepage', 'Dashboard', 'Logout'] as $label) {
+            $this->assertStringContainsString($label, $html);
+        }
+        $this->assertStringContainsString(route('settings.index'), $html);
+        // Professional inline SVG icons, no emoji in dropdown links.
+        $this->assertGreaterThanOrEqual(5, substr_count($html, '<svg viewBox="0 0 24 24"'));
+    }
+
+    public function test_super_admin_can_save_settings_and_homepage_uses_them(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+
+        $this->actingAs($admin)->get('/settings')->assertOk()
+            ->assertSee('Company Settings')->assertSee('Sanan Battery Traders');
+
+        $this->actingAs($admin)->put('/settings', [
+            'software_name' => 'Sanan Battery Traders',
+            'company_name' => 'Sanan Battery Traders',
+            'company_tagline' => 'Battery Sales, Exchange & Warranty',
+            'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',
+            'company_phone' => '0300-1234567',
+            'company_whatsapp' => '0300-1234567',
+            'company_email' => 'info@sananbattery.local',
+            'currency' => 'PKR',
+            'date_format' => 'd-m-Y',
+            'invoice_prefix' => 'SBT-',
+            'tax_percent' => '0',
+            'default_warranty_months' => '12',
+        ])->assertRedirect('/settings')->assertSessionHas('success');
+
+        $this->assertSame('SBT-', \App\Models\Setting::get('invoice_prefix'));
+        $this->assertSame('0300-1234567', \App\Models\Setting::get('company_phone'));
+    }
+
+    public function test_salesman_has_no_settings_link_or_page(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole('Salesman');
+
+        $html = $this->actingAs($user)->get('/dashboard')->assertOk()->getContent();
+        $this->assertStringNotContainsString(route('settings.index'), $html);
+        $this->actingAs($user)->get('/settings')->assertForbidden();
+        $this->actingAs($user)->put('/settings', [])->assertForbidden();
+    }
+
+    public function test_manager_can_view_but_not_edit_settings(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole('Manager');
+
+        $this->actingAs($user)->get('/settings')->assertOk()
+            ->assertSee('change sirf Super Admin kar sakta hai');
+        $this->actingAs($user)->put('/settings', [])->assertForbidden();
+    }
+
+    public function test_profile_page_is_pro_with_image_area_and_photo_upload_works(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $html = $this->actingAs($admin)->get('/profile')->assertOk()
+            ->assertSee('Personal Information')->assertSee('Change Password')->getContent();
+        $this->assertStringContainsString('pf-photo', $html);
+        $this->assertStringContainsString('name="avatar"', $html);
+
+        $this->actingAs($admin)->put('/profile', [
+            'name' => $admin->name,
+            'email' => $admin->email,
+            'phone' => '0300-1234567',
+            'avatar' => \Illuminate\Http\UploadedFile::fake()->image('me.jpg', 200, 200),
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $admin->refresh();
+        $this->assertNotNull($admin->avatar);
+        $this->assertFileExists(public_path($admin->avatar));
+        // Dropdown/sidebar now show the photo.
+        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee($admin->avatar, false);
+        \App\Support\PublicUpload::delete($admin->avatar);
+    }
+
+    public function test_settings_software_name_and_logo_upload_show_in_sidebar(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $this->actingAs($admin)->get('/settings')->assertOk()
+            ->assertSee('Software Name')->assertSee('Logo Upload Karen');
+
+        $this->actingAs($admin)->put('/settings', [
+            'software_name' => 'Sanan Battery Traders',
+            'company_name' => 'Sanan Battery Traders',
+            'currency' => 'PKR', 'date_format' => 'd-m-Y', 'invoice_prefix' => 'INV-',
+            'tax_percent' => '0', 'default_warranty_months' => '12',
+            'logo' => \Illuminate\Http\UploadedFile::fake()->image('logo.png', 300, 300),
+        ])->assertRedirect('/settings')->assertSessionHas('success');
+
+        $logo = \App\Models\Setting::get('company_logo');
+        $this->assertNotEmpty($logo);
+        $this->assertFileExists(public_path($logo));
+        $this->actingAs($admin)->get('/dashboard')->assertOk()
+            ->assertSee($logo, false)->assertSee('Sanan Battery Traders');
+        $this->get('/')->assertOk()->assertSee($logo, false);
+        \App\Support\PublicUpload::delete($logo);
+    }
 }

@@ -3,14 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $settings['company_name'] }} — Battery Sales, Exchange & Warranty</title>
 <meta name="description" content="{{ $settings['company_name'] }} — new batteries, old battery exchange and warranty support in Peshawar.">
-<link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ \App\Models\Setting::logoUrl() }}">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white text-slate-900 antialiased">
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
     <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3">
-      <img src="{{ asset('images/logo.svg') }}" alt="{{ $settings['company_name'] }}" class="h-14 w-24 shrink-0 object-contain">
+      <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ $settings['company_name'] }}" class="h-14 w-24 shrink-0 object-contain">
       <span class="hidden min-w-0 sm:block">
         <span class="block truncate text-base font-extrabold tracking-wide text-[#071f4d]">SANAN BATTERY TRADERS</span>
         <span class="block text-xs font-medium text-emerald-700">Sales • Exchange • Warranty</span>
@@ -50,7 +50,7 @@
     <div class="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
       <div class="mt-4 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
-        <img src="{{ asset('images/logo.svg') }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
+        <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
         <p class="text-sm font-semibold text-slate-600">{{ $settings['company_address'] }}</p>
       </div>
     </div>
