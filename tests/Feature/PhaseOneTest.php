@@ -129,7 +129,7 @@ class PhaseOneTest extends TestCase
         $this->assertSame(5, Role::count());
     }
 
-    public function test_login_page_is_pro_with_logo_battery_image_one_home_icon_and_login_detail(): void
+    public function test_login_page_is_pro_with_logo_battery_image_one_home_icon_and_no_login_detail(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
@@ -137,7 +137,7 @@ class PhaseOneTest extends TestCase
         $this->assertStringContainsString('Osaka car battery', $html);
         $this->assertStringContainsString('data:image/jpeg;base64,', $html);
         $this->assertSame(1, substr_count($html, 'class="home-icon"'));
-        $this->assertStringContainsString('admin@sananbattery.local', $html);
-        $this->assertStringContainsString('Login Detail (local)', $html);
+        $this->assertStringNotContainsString('admin@sananbattery.local', $html);
+        $this->assertStringNotContainsString('Login Detail', $html);
     }
 }
