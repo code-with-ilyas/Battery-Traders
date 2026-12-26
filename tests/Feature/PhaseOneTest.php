@@ -156,6 +156,29 @@ class PhaseOneTest extends TestCase
         $this->assertGreaterThanOrEqual(5, substr_count($html, '<svg viewBox="0 0 24 24"'));
     }
 
+    public function test_sidebar_has_no_homepage_or_dashboard_links(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+        // Sidebar nav only; dropdown links remain available top-right.
+        preg_match('/<nav class="flex-1.*?<\/nav>/s', $html, $nav);
+        $this->assertNotEmpty($nav);
+        $this->assertStringNotContainsString('Homepage', $nav[0]);
+        $this->assertStringNotContainsString('Dashboard', $nav[0]);
+        $this->assertStringContainsString('Users', $nav[0]);
+        // Subtitle comes from Settings, not hardcoded.
+        \App\Models\Setting::set('software_subtitle', 'Mera Battery System');
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+        $this->assertStringContainsString('Mera Battery System', $html);
+        // Software name shows under the page heading, not in the sidebar.
+        \App\Models\Setting::set('software_name', 'Meri Battery Shop');
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+        preg_match('/<aside.*?<\/aside>/s', $html, $aside);
+        $this->assertStringNotContainsString('Meri Battery Shop', strip_tags($aside[0]));
+        $this->assertStringContainsString('Meri Battery Shop', $html);
+    }
+
     public function test_super_admin_can_save_settings_and_homepage_uses_them(): void
     {
         $admin = User::where('email', 'admin@sananbattery.local')->first();

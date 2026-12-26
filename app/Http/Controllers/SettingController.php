@@ -24,6 +24,7 @@ class SettingController extends Controller
     {
         $data = $request->validate([
             'software_name' => ['required', 'string', 'max:120'],
+            'software_subtitle' => ['nullable', 'string', 'max:120'],
             'company_name' => ['required', 'string', 'max:120'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
             'remove_logo' => ['nullable', 'boolean'],
