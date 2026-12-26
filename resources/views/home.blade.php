@@ -17,6 +17,7 @@
       </span>
     </a>
     <nav class="hidden items-center gap-6 text-sm font-semibold text-slate-700 md:flex">
+      <a href="#batteries" class="hover:text-emerald-700">Batteries</a>
       <a href="#services" class="hover:text-emerald-700">Services</a>
       <a href="#exchange" class="hover:text-emerald-700">Exchange</a>
       <a href="#warranty" class="hover:text-emerald-700">Warranty</a>
@@ -46,10 +47,38 @@
         <div class="rounded-2xl bg-white/10 p-3"><p class="text-lg font-extrabold">Warranty</p><p class="text-xs text-blue-200">card ke sath</p></div>
       </div>
     </div>
-    <div class="rounded-3xl bg-white p-6 shadow-2xl sm:p-10">
-      <img src="{{ asset('images/logo.svg') }}" alt="{{ $settings['company_name'] }}" class="mx-auto w-full max-w-lg object-contain">
-      <p class="mt-2 text-center text-sm font-semibold text-slate-600">{{ $settings['company_address'] }}</p>
+    <div class="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
+      <div class="mt-4 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
+        <img src="{{ asset('images/logo.svg') }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
+        <p class="text-sm font-semibold text-slate-600">{{ $settings['company_address'] }}</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section id="batteries" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+  <h2 class="text-center text-3xl font-extrabold text-[#071f4d]">Har Type Ki Battery</h2>
+  <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-slate-600">Car se solar tak — har kaam ke liye sahi battery, retail aur wholesale rates par, warranty card ke sath.</p>
+  <div class="mt-8" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem">
+    @foreach([
+      ['car','Car Battery','Osaka aur doosray brands — har car model ke liye sahi size aur power.'],
+      ['ups','UPS / Inverter Battery','Tubular battery lambi backup ke liye — ghar aur dukaan dono ke liye.'],
+      ['solar','Solar Battery','Solar system ke liye deep-cycle tubular battery, zyada plates, lambi life.'],
+      ['motorcycle','Motorcycle Battery','Bike ke liye maintenance-free battery — foran start, lambi warranty.'],
+      ['truck','Truck / Commercial Battery','Truck, bus aur commercial gariyon ke liye heavy-duty battery.'],
+      ['generator','Generator Battery','Generator start ke liye mazboot battery, har size mein dastiyab.'],
+      ['dry','Dry / Maintenance Free','AGM dry battery — pani dalne ki tension nahi, sealed aur safe.'],
+      ['lithium','Lithium Battery','LiFePO4 lithium battery — halki, tez charge aur sab se lambi life.'],
+    ] as [$key,$title,$text])
+    <div class="card overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+      <div class="bg-white p-4"><img src="{{ \App\Support\BatteryPhotos::PHOTOS[$key] }}" alt="{{ $title }} — {{ $settings['company_name'] }}" loading="lazy" style="height:11rem;width:100%;object-fit:contain"></div>
+      <div class="border-t border-slate-100 p-5">
+        <h3 class="text-base font-bold text-[#071f4d]">{{ $title }}</h3>
+        <p class="mt-1 text-sm leading-6 text-slate-600">{{ $text }}</p>
+      </div>
+    </div>
+    @endforeach
   </div>
 </section>
 
