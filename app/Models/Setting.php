@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
+
+class Setting extends Model
+{
+    protected $fillable = ['key', 'value', 'group'];
+
+    public static function get(string $key, mixed $default = null): mixed
+    {
+        $all = Cache::rememberForever('settings.all', fn () => static::query()->pluck('value', 'key')->all());
+
+        return $all[$key] ?? $default;
+    }
+
+    public static function set(string $key, mixed $value, string $group = 'general'): void
+    {
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value, 'group' => $group]);
+        Cache::forget('settings.all');
+    }
+
+    public static function defaults(): array
+    {
+        return [
+            'company_name' => 'Sanan Battery Traders',
+            'company_tagline' => 'Battery Sales, Exchange & Warranty',
+            'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',
+            'company_phone' => '',
+            'company_whatsapp' => '',
+            'company_email' => '',
+            'currency' => 'PKR',
+            'date_format' => 'd-m-Y',
+            'invoice_prefix' => 'INV-',
+            'tax_percent' => '0',
+            'default_warranty_months' => '12',
+        ];
+    }
+}
