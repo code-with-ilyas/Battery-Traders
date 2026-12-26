@@ -44,14 +44,11 @@
     <div class="sb-brand">
       <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
       <div class="min-w-0">
-        <p class="sb-name">{{ \App\Models\Setting::softwareName() }}</p>
-        <p class="sb-sub">Battery Management<br>System</p>
+        <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
       </div>
     </div>
     <p class="sb-menu">MAIN MENU</p>
     <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-5">
-      <a href="{{ route('home') }}" class="nav-link"><span>⌂</span> Homepage</a>
-      @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><span>▦</span> Dashboard</a>@endcan
       @can('users.view')<a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"><span>👥</span> Users</a>@endcan
       @can('roles.view')<a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}"><span>🛡</span> Roles & Permissions</a>@endcan
       <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"><span>◉</span> My Profile</a>

@@ -25,6 +25,7 @@
         </div>
       </div>
       <div><label class="label" for="software_name">Software Name</label><input id="software_name" name="software_name" type="text" value="{{ old('software_name', $settings['software_name']) }}" class="input" @cannot('settings.edit') disabled @endcannot></div>
+      <div><label class="label" for="software_subtitle">Software Subtitle</label><input id="software_subtitle" name="software_subtitle" type="text" value="{{ old('software_subtitle', $settings['software_subtitle']) }}" class="input" @cannot('settings.edit') disabled @endcannot></div>
       <div><label class="label" for="company_name">Company Name</label><input id="company_name" name="company_name" type="text" value="{{ old('company_name', $settings['company_name']) }}" class="input" @cannot('settings.edit') disabled @endcannot></div>
       <div><label class="label" for="company_tagline">Tagline</label><input id="company_tagline" name="company_tagline" type="text" value="{{ old('company_tagline', $settings['company_tagline']) }}" class="input" @cannot('settings.edit') disabled @endcannot></div>
       <div><label class="label" for="company_address">Address</label><input id="company_address" name="company_address" type="text" value="{{ old('company_address', $settings['company_address']) }}" class="input" @cannot('settings.edit') disabled @endcannot></div>

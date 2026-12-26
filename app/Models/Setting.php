@@ -31,6 +31,15 @@ class Setting extends Model
         }
     }
 
+    public static function softwareSubtitle(): string
+    {
+        try {
+            return static::get('software_subtitle', 'Battery Management System') ?: 'Battery Management System';
+        } catch (\Throwable) {
+            return 'Battery Management System';
+        }
+    }
+
     public static function logoUrl(): string
     {
         try {
@@ -46,6 +55,7 @@ class Setting extends Model
     {
         return [
             'software_name' => 'Sanan Battery Traders',
+            'software_subtitle' => 'Battery Management System',
             'company_logo' => '',
             'company_name' => 'Sanan Battery Traders',
             'company_tagline' => 'Battery Sales, Exchange & Warranty',
