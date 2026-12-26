@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Sanan Battery Traders">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 540" role="img" aria-label="Sanan Battery Traders">
+  <!-- Design 10 (dark navy circle badge + name): pure vector, sharp at every size -->
   <defs>
-    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#123a7d"/><stop offset=".55" stop-color="#071f4d"/><stop offset="1" stop-color="#04122e"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/>
-    </linearGradient>
+    <radialGradient id="navy" cx="38%" cy="30%" r="85%"><stop offset="0%" stop-color="#123a7d"/><stop offset="55%" stop-color="#0a2a5e"/><stop offset="100%" stop-color="#04163a"/></radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#4ade80"/></linearGradient>
   </defs>
-  <rect x="300" y="18" width="58" height="24" rx="8" fill="url(#green)"/>
-  <text x="320" y="225" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="190" font-weight="900" font-style="italic" letter-spacing="-6" fill="url(#navy)">SBT</text>
-  <path d="M338 92 L308 166 h24 L312 216 L368 140 h-27 L362 92 Z" fill="#ffffff"/>
-  <path d="M112 238 Q250 268 392 238 Q300 282 150 262 Z" fill="url(#green)" opacity=".95"/>
-  <text x="320" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="3" fill="#071f4d">SANAN BATTERY TRADERS</text>
-  <rect x="150" y="330" width="340" height="5" rx="3" fill="url(#green)"/>
+  <circle cx="330" cy="205" r="198" fill="url(#navy)"/>
+  <circle cx="330" cy="205" r="198" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M418 120 A120 120 0 1 0 224 264" fill="none" stroke="url(#silver)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M220 238 A124 124 0 0 0 434 278" fill="none" stroke="url(#green)" stroke-width="15" stroke-linecap="round"/>
+  <g transform="translate(330 228) skewX(-9)"><text x="0" y="0" text-anchor="middle" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="106" font-weight="900" letter-spacing="-3" fill="url(#silver)">SBT</text></g>
+  <text x="330" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.6"><tspan fill="#ffffff">SANAN</tspan><tspan fill="#4ade80"> &#8226; BATTERY &#8226; </tspan><tspan fill="#ffffff">TRADERS</tspan></text>
+  <text x="330" y="472" text-anchor="middle" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="43" font-weight="900" letter-spacing="0.5" fill="#0a2a5e">SANAN BATTERY TRADERS</text>
+  <path d="M90 498 H570" stroke="url(#green)" stroke-width="5" stroke-linecap="round"/>
 </svg>

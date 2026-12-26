@@ -48,7 +48,20 @@ class Setting extends Model
             $logo = '';
         }
 
-        return $logo ? asset($logo) : asset('images/logo-circle.svg');
+        // ?v=design10 busts the browser cache so the Design 10 logo shows at once.
+        return $logo ? asset($logo) : asset('images/logo-circle.svg').'?v=design10';
+    }
+
+    /** Favicon is always the Design 10 circle badge (uploaded logo wins if set). */
+    public static function faviconUrl(): string
+    {
+        try {
+            $logo = static::get('company_logo', '');
+        } catch (\Throwable) {
+            $logo = '';
+        }
+
+        return $logo ? asset($logo) : asset('images/favicon.svg').'?v=design10';
     }
 
     public static function defaults(): array
