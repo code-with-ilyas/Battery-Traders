@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'Login') — Sanan Battery Traders</title>
-<link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ asset('images/favicon.svg').'?v=design10' }}" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#071f4d;color:#0f172a}
 .wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1rem}
@@ -45,12 +45,12 @@ form{margin-top:1.5rem;display:grid;gap:1rem}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
     </a>
     <div class="left">
-      <img src="{{ asset('images/logo.svg') }}" alt="Sanan Battery Traders" class="logo">
+      <img src="{{ asset('images/logo.svg').'?v=design10' }}" alt="Sanan Battery Traders" class="logo">
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — Sanan Battery Traders" class="battery">
       <p>Battery Sales • Old Battery Exchange • Warranty</p>
     </div>
     <div class="right">
-      <img src="{{ asset('images/logo.svg') }}" alt="Sanan Battery Traders" class="mobile-logo">
+      <img src="{{ asset('images/logo.svg').'?v=design10' }}" alt="Sanan Battery Traders" class="mobile-logo">
       @yield('content')
     </div>
   </div>

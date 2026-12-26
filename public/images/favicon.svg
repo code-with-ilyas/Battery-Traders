@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sanan Battery Traders">
+  <!-- Design 10 favicon: circle badge only, big SBT so it stays clear at 16px -->
+  <defs>
+    <radialGradient id="navy" cx="38%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#123a7d"/>
+      <stop offset="55%" stop-color="#0a2a5e"/>
+      <stop offset="100%" stop-color="#04163a"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#navy)"/>
+  <circle cx="200" cy="200" r="196" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M292 112 A124 124 0 1 0 92 264" fill="none" stroke="url(#silver)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M88 238 A128 128 0 0 0 308 278" fill="none" stroke="url(#green)" stroke-width="17" stroke-linecap="round"/>
+  <g transform="translate(200 238) skewX(-9)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="122" font-weight="900" letter-spacing="-3" fill="url(#silver)">SBT</text>
+  </g>
+</svg>

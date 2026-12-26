@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'Dashboard') — {{ \App\Models\Setting::softwareName() }}</title>
-<link rel="icon" href="{{ \App\Models\Setting::logoUrl() }}">
+<link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="image/svg+xml">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}

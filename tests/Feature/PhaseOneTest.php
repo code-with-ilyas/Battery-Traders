@@ -54,7 +54,8 @@ class PhaseOneTest extends TestCase
         ])->assertRedirect('/dashboard');
 
         $this->get('/dashboard')->assertOk()->assertSee('Super Admin')
-            ->assertSee('images/logo-circle.svg', false)
+            ->assertSee('images/logo-circle.svg?v=design10', false)
+            ->assertSee('images/favicon.svg?v=design10', false)
             ->assertSee('Battery Management')
             ->assertSee('MAIN MENU')
             ->assertSee('Online');
@@ -133,7 +134,15 @@ class PhaseOneTest extends TestCase
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertStringContainsString('images/logo.svg', $html);
+        $this->assertStringContainsString('images/logo.svg?v=design10', $html);
+        // Favicon is the Design 10 circle badge.
+        $this->assertStringContainsString('images/favicon.svg?v=design10', $html);
+        foreach (['logo.svg', 'logo-circle.svg', 'favicon.svg'] as $file) {
+            $svg = file_get_contents(public_path('images/'.$file));
+            $this->assertStringContainsString('Design 10', $svg);
+            $this->assertStringContainsString('<circle', $svg);
+            $this->assertStringContainsString('SBT', $svg);
+        }
         $this->assertStringContainsString('Osaka car battery', $html);
         $this->assertStringContainsString('data:image/jpeg;base64,', $html);
         $this->assertSame(1, substr_count($html, 'class="home-icon"'));
