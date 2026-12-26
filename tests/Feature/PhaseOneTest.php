@@ -124,4 +124,16 @@ class PhaseOneTest extends TestCase
         $this->assertSame(1, User::where('email', 'admin@sananbattery.local')->count());
         $this->assertSame(5, Role::count());
     }
+
+    public function test_login_page_is_pro_with_logo_battery_image_one_home_icon_and_login_detail(): void
+    {
+        $html = $this->get('/login')->assertOk()->getContent();
+
+        $this->assertStringContainsString('images/logo.svg', $html);
+        $this->assertStringContainsString('Osaka car battery', $html);
+        $this->assertStringContainsString('data:image/jpeg;base64,', $html);
+        $this->assertSame(1, substr_count($html, 'class="home-icon"'));
+        $this->assertStringContainsString('admin@sananbattery.local', $html);
+        $this->assertStringContainsString('Login Detail (local)', $html);
+    }
 }
