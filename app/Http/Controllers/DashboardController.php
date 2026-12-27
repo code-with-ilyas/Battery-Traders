@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\View\View;
@@ -18,6 +19,10 @@ class DashboardController extends Controller
             'rolesCount' => Role::count(),
             'permissionsCount' => Permission::count(),
             'activeUsers' => User::where('is_active', true)->count(),
+            'productsCount' => Product::count(),
+            'totalStock' => (int) Product::sum('current_stock'),
+            'stockValue' => (float) Product::selectRaw('SUM(current_stock*purchase_price) as v')->value('v'),
+            'lowStock' => Product::with('brand')->where('is_active', true)->whereColumn('current_stock', '<=', 'min_stock')->orderBy('current_stock')->limit(10)->get(),
         ]);
     }
 }

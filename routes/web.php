@@ -1,7 +1,11 @@
 <?php
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\BrandController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -34,4 +38,27 @@ Route::middleware('auth')->group(function () {
     Route::get('/roles', [RoleController::class, 'index'])->middleware('permission:roles.view')->name('roles.index');
     Route::get('/settings', [SettingController::class, 'index'])->middleware('permission:settings.view')->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->middleware('permission:settings.edit')->name('settings.update');
+
+    // Phase 3: Brands, Categories, Products, Inventory
+    foreach ([['brands', BrandController::class, 'brand'], ['categories', CategoryController::class, 'category']] as [$prefix, $ctrl, $param]) {
+        Route::get("/$prefix", [$ctrl, 'index'])->middleware("permission:$prefix.view")->name("$prefix.index");
+        Route::get("/$prefix/create", [$ctrl, 'create'])->middleware("permission:$prefix.create")->name("$prefix.create");
+        Route::post("/$prefix", [$ctrl, 'store'])->middleware("permission:$prefix.create")->name("$prefix.store");
+        Route::get("/$prefix/{item}/edit", [$ctrl, 'edit'])->middleware("permission:$prefix.edit")->name("$prefix.edit");
+        Route::put("/$prefix/{item}", [$ctrl, 'update'])->middleware("permission:$prefix.edit")->name("$prefix.update");
+        Route::delete("/$prefix/{item}", [$ctrl, 'destroy'])->middleware("permission:$prefix.delete")->name("$prefix.destroy");
+    }
+    Route::get('/products', [ProductController::class, 'index'])->middleware('permission:products.view')->name('products.index');
+    Route::get('/products/create', [ProductController::class, 'create'])->middleware('permission:products.create')->name('products.create');
+    Route::post('/products', [ProductController::class, 'store'])->middleware('permission:products.create')->name('products.store');
+    Route::get('/products/{product}', [ProductController::class, 'show'])->middleware('permission:products.view')->name('products.show');
+    Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->middleware('permission:products.edit')->name('products.edit');
+    Route::put('/products/{product}', [ProductController::class, 'update'])->middleware('permission:products.edit')->name('products.update');
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('permission:products.delete')->name('products.destroy');
+    Route::get('/inventory', [InventoryController::class, 'index'])->middleware('permission:inventory.view')->name('inventory.index');
+    Route::post('/inventory/move', [InventoryController::class, 'move'])->middleware('permission:inventory.adjust')->name('inventory.move');
+    Route::post('/inventory/transfer', [InventoryController::class, 'transfer'])->middleware('permission:inventory.transfer')->name('inventory.transfer');
+    Route::post('/inventory/locations', [InventoryController::class, 'storeLocation'])->middleware('permission:inventory.adjust')->name('inventory.locations.store');
+    Route::post('/products/{product}/serials', [InventoryController::class, 'storeSerial'])->middleware('permission:inventory.adjust')->name('products.serials.store');
+    Route::put('/serials/{serial}', [InventoryController::class, 'updateSerial'])->middleware('permission:inventory.adjust')->name('serials.update');
 });
