@@ -14,6 +14,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\WarrantyController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\CashBookController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -128,4 +129,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/expenses/{expense}', [ExpenseController::class, 'update'])->middleware('permission:expenses.edit')->name('expenses.update');
     Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->middleware('permission:expenses.delete')->name('expenses.destroy');
     Route::get('/cash-book', [CashBookController::class, 'index'])->middleware('permission:accounting.view')->name('cash-book.index');
+
+    // Phase 9: Reports (simple one-shop)
+    Route::get('/reports', [ReportController::class, 'index'])->middleware('permission:reports.view')->name('reports.index');
 });
