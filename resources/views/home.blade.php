@@ -48,7 +48,7 @@
       </div>
     </div>
     <div class="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
-      <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
+      <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Pronix car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
       <div class="mt-4 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
         <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
         <p class="text-sm font-semibold text-slate-600">{{ $settings['company_address'] }}</p>
@@ -62,7 +62,7 @@
   <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-slate-600">Car se solar tak — har kaam ke liye sahi battery, retail aur wholesale rates par, warranty card ke sath.</p>
   <div class="mt-8" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem">
     @foreach([
-      ['car','Car Battery','Osaka aur doosray brands — har car model ke liye sahi size aur power.'],
+      ['car','Pronix Car Battery','Pronix — har car model ke liye sahi size aur power.'],
       ['ups','UPS / Inverter Battery','Tubular battery lambi backup ke liye — ghar aur dukaan dono ke liye.'],
       ['solar','Solar Battery','Solar system ke liye deep-cycle tubular battery, zyada plates, lambi life.'],
       ['motorcycle','Motorcycle Battery','Bike ke liye maintenance-free battery — foran start, lambi warranty.'],

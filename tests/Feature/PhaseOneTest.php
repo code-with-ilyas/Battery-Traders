@@ -31,10 +31,14 @@ class PhaseOneTest extends TestCase
     {
         $response = $this->get('/')->assertOk();
 
-        foreach (['Car Battery', 'UPS / Inverter Battery', 'Solar Battery', 'Motorcycle Battery',
+        foreach (['Pronix Car Battery', 'UPS / Inverter Battery', 'Solar Battery', 'Motorcycle Battery',
             'Truck / Commercial Battery', 'Generator Battery', 'Dry / Maintenance Free', 'Lithium Battery'] as $type) {
             $response->assertSee($type);
         }
+
+        // Main battery name is just Pronix on the homepage.
+        $this->assertStringContainsString('Pronix car battery', $response->getContent());
+        $this->assertStringNotContainsString('Osaka', $response->getContent());
 
         // Hero photo + 8 type photos, all embedded real product photos.
         $this->assertSame(9, substr_count($response->getContent(), 'data:image/jpeg;base64,'));
@@ -143,7 +147,8 @@ class PhaseOneTest extends TestCase
             $this->assertStringContainsString('<circle', $svg);
             $this->assertStringContainsString('SBT', $svg);
         }
-        $this->assertStringContainsString('Osaka car battery', $html);
+        $this->assertStringContainsString('Pronix car battery', $html);
+        $this->assertStringNotContainsString('Osaka', $html);
         $this->assertStringContainsString('data:image/jpeg;base64,', $html);
         $this->assertSame(1, substr_count($html, 'class="home-icon"'));
         $this->assertStringNotContainsString('admin@sananbattery.local', $html);

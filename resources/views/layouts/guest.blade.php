@@ -54,7 +54,7 @@ form{margin-top:1.15rem;display:grid;gap:.85rem}
     </a>
     <div class="left">
       <img src="{{ \App\Models\Setting::fullLogoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="logo">
-      <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — {{ \App\Models\Setting::softwareName() }}" class="battery">
+      <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Pronix car battery — {{ \App\Models\Setting::softwareName() }}" class="battery">
       <p>Battery Sales • Old Battery Exchange • Warranty</p>
       <p class="addr">{{ \App\Models\Setting::get('company_address', 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar') }}</p>
     </div>
