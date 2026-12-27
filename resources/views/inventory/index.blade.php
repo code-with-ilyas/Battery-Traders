@@ -22,7 +22,7 @@
       <option value="set">Stock Set (total likhen)</option>
     </select>
     <input type="number" name="quantity" min="0" placeholder="Quantity" class="input" required>
-    <button class="btn-primary">Save</button>
+    <button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button>
     <input name="note" placeholder="Note (optional)" class="input">
   </form>
 </div>
@@ -40,22 +40,20 @@
     </form>
   </div>
   <div class="overflow-x-auto"><table class="w-full">
-    <thead class="bg-slate-50"><tr><th class="th">S.No</th><th class="th">Product</th><th class="th">Brand / Category</th><th class="th">Stock</th><th class="th">Min Stock</th><th class="th">Stock Value</th><th class="th text-right">History</th></tr></thead>
+    <thead class="bg-slate-50"><tr><th class="th">S.No</th><th class="th">Image</th><th class="th">Product</th><th class="th">Brand / Category</th><th class="th">Stock</th><th class="th">Min Stock</th><th class="th">Stock Value</th><th class="th text-right">History</th></tr></thead>
     <tbody class="divide-y divide-slate-100">
     @forelse($products as $product)
       <tr class="hover:bg-slate-50">
         <td class="td">{{ $products->firstItem() + $loop->index }}</td>
-        <td class="td"><div class="flex items-center gap-3">
-          @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="h-10 w-10 rounded-lg object-cover" alt="{{ $product->name }}">@endif
-          <span class="font-semibold text-slate-900">{{ $product->name }}<span class="block text-xs font-normal text-slate-500">{{ $product->sku }}</span></span>
-        </div></td>
+        <td class="td"><x-image-thumb :url="$product->imageUrl()" :alt="$product->name" /></td>
+        <td class="td font-semibold text-slate-900">{{ $product->name }}<span class="block text-xs font-normal text-slate-500">{{ $product->sku }}</span></td>
         <td class="td">{{ $product->brand->name }}<span class="block text-xs text-slate-500">{{ $product->category->name }}</span></td>
         <td class="td"><span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $product->is_low_stock ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700' }}">{{ $product->current_stock }}{{ $product->is_low_stock ? ' Low' : '' }}</span></td>
         <td class="td">{{ $product->min_stock }}</td>
         <td class="td font-semibold">Rs {{ number_format($product->current_stock * $product->purchase_price) }}</td>
-        <td class="td text-right"><a href="{{ route('products.show', $product) }}" class="btn-light px-3 py-1.5">History</a></td>
+        <td class="td"><div class="actions"><a href="{{ route('products.show', $product) }}" class="icon-btn" title="History" aria-label="History {{ $product->name }}"><x-btn-icon name="clock" /></a></div></td>
       </tr>
-    @empty<tr><td colspan="7" class="td py-10 text-center text-slate-500">Koi product nahi mila.</td></tr>@endforelse
+    @empty<tr><td colspan="8" class="td py-10 text-center text-slate-500">Koi product nahi mila.</td></tr>@endforelse
     </tbody></table></div>
   <div class="border-t border-slate-200 p-4">{{ $products->links() }}</div>
 </div>

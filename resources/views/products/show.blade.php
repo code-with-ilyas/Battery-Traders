@@ -3,7 +3,7 @@
 @section('content')
 <div class="grid gap-5 lg:grid-cols-3">
   <div class="card p-6">
-    @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="mb-4 h-40 w-full rounded-2xl object-cover" alt="{{ $product->name }}">@endif
+    @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="mb-4 h-40 w-full rounded-2xl object-cover" alt="{{ $product->name }}">@else<div class="product-img-empty"><x-btn-icon name="photo" /> Product image nahi lagi</div>@endif
     <h2 class="text-xl font-extrabold text-[#071f4d]">{{ $product->name }}</h2>
     <p class="text-sm text-slate-500">{{ $product->brand->name }} · {{ $product->category->name }} · {{ $product->model }}</p>
     <dl class="mt-4 space-y-2 text-sm">
@@ -16,8 +16,8 @@
       <div class="flex justify-between"><dt class="text-slate-500">Warranty</dt><dd class="font-bold">{{ $product->warranty_months }} months</dd></div>
     </dl>
     @if($product->specifications)<p class="mt-4 text-sm text-slate-600">{{ $product->specifications }}</p>@endif
-    <div class="mt-5 flex gap-2"><a href="{{ route('products.index') }}" class="btn-light">Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary">Edit</a>@endcan
-      @can('products.delete')<form method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Product delete karen?')">@csrf @method('DELETE')<button class="btn-light text-red-600">Delete</button></form>@endcan</div>
+    <div class="mt-5 flex gap-2"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan
+      @can('products.delete')<form method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Product delete karen?')">@csrf @method('DELETE')<button class="btn-light btn-sm text-red-600"><x-btn-icon name="trash" /> Delete</button></form>@endcan</div>
   </div>
   <div class="lg:col-span-2">
     <div class="card overflow-hidden">

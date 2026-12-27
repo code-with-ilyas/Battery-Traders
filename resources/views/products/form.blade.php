@@ -21,13 +21,10 @@
     <div><label class="label">Minimum Stock Level</label><input type="number" min="0" name="min_stock" value="{{ old('min_stock', $product->min_stock ?? 0) }}" class="input"></div>
     <div><label class="label">Warranty (Months)</label><input type="number" min="0" name="warranty_months" value="{{ old('warranty_months', $product->warranty_months ?? 0) }}" class="input"></div>
     @unless($product->exists)<div><label class="label">Opening Stock</label><input type="number" min="0" name="opening_stock" value="{{ old('opening_stock', 0) }}" class="input"></div>@endunless
-    <div><label class="label">Product Image</label><input type="file" name="image" accept="image/*" class="input">
-      @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="mt-2 h-20 w-20 rounded-xl object-cover" alt="{{ $product->name }}">
-      <label class="mt-2 flex items-center gap-2 text-sm font-semibold text-red-600"><input type="checkbox" name="remove_image" value="1" class="h-4 w-4 accent-red-600"> Image remove karen</label>@endif
-    </div>
+    <x-image-field label="Product Image" :url="$product->imageUrl()" :alt="$product->name" />
     <div class="sm:col-span-2"><label class="label">Specifications</label><textarea name="specifications" rows="3" class="input">{{ old('specifications', $product->specifications) }}</textarea></div>
     <label class="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->exists ? $product->is_active : true)) class="h-4 w-4 accent-emerald-600"> Active</label>
-    <div class="flex gap-2 pt-2 sm:col-span-2"><button class="btn-primary">Save Product</button><a href="{{ route('products.index') }}" class="btn-light">Cancel</a></div>
+    <div class="flex gap-2 pt-2 sm:col-span-2"><button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save Product</button><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="x" /> Cancel</a></div>
   </form>
 </div>
 @endsection
