@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'Login') — {{ \App\Models\Setting::softwareName() }}</title>
-<link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="image/svg+xml">
+<link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="{{ \App\Models\Setting::faviconType() }}">
 <style>
 *{box-sizing:border-box}
 html,body{height:100dvh;overflow:hidden}
@@ -53,13 +53,13 @@ form{margin-top:1.15rem;display:grid;gap:.85rem}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
     </a>
     <div class="left">
-      <img src="{{ asset('images/logo.svg').'?v=design10' }}" alt="{{ \App\Models\Setting::softwareName() }}" class="logo">
+      <img src="{{ \App\Models\Setting::fullLogoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="logo">
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Osaka car battery — {{ \App\Models\Setting::softwareName() }}" class="battery">
       <p>Battery Sales • Old Battery Exchange • Warranty</p>
       <p class="addr">{{ \App\Models\Setting::get('company_address', 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar') }}</p>
     </div>
     <div class="right">
-      <img src="{{ asset('images/logo.svg').'?v=design10' }}" alt="{{ \App\Models\Setting::softwareName() }}" class="mobile-logo">
+      <img src="{{ \App\Models\Setting::fullLogoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="mobile-logo">
       @yield('content')
       <p class="foot">{{ \App\Models\Setting::softwareName() }} — {{ \App\Models\Setting::softwareSubtitle() }}</p>
     </div>
