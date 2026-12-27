@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\OldBattery;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Setting;
@@ -26,6 +27,8 @@ class DashboardController extends Controller
             'stockValue' => (float) Product::selectRaw('SUM(current_stock*purchase_price) as v')->value('v'),
             'todaySales' => (float) Sale::whereDate('sale_date', today())->sum('total'),
             'todaySalesCount' => Sale::whereDate('sale_date', today())->count(),
+            'oldStockQty' => (int) OldBattery::where('status','in_stock')->sum('quantity'),
+            'oldStockValue' => (float) OldBattery::where('status','in_stock')->sum('exchange_value'),
             'receivable' => Customer::all()->sum(fn ($c) => max($c->balance(), 0)),
             'lowStock' => Product::with('brand')->where('is_active', true)->whereColumn('current_stock', '<=', 'min_stock')->orderBy('current_stock')->limit(10)->get(),
         ]);

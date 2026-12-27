@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OldBatteryController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
@@ -93,4 +94,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/sales', [SaleController::class, 'store'])->middleware('permission:sales.create')->name('sales.store');
     Route::get('/sales/{sale}', [SaleController::class, 'show'])->middleware('permission:sales.view')->name('sales.show');
     Route::delete('/sales/{sale}', [SaleController::class, 'destroy'])->middleware('permission:sales.delete')->name('sales.destroy');
+
+    // Phase 6: Old Battery Exchange (simple one-shop)
+    Route::get('/old-batteries', [OldBatteryController::class, 'index'])->middleware('permission:exchanges.view')->name('old-batteries.index');
+    Route::get('/old-batteries/create', [OldBatteryController::class, 'create'])->middleware('permission:exchanges.create')->name('old-batteries.create');
+    Route::post('/old-batteries', [OldBatteryController::class, 'store'])->middleware('permission:exchanges.create')->name('old-batteries.store');
+    Route::get('/old-batteries/{oldBattery}/edit', [OldBatteryController::class, 'edit'])->middleware('permission:exchanges.edit')->name('old-batteries.edit');
+    Route::put('/old-batteries/{oldBattery}', [OldBatteryController::class, 'update'])->middleware('permission:exchanges.edit')->name('old-batteries.update');
+    Route::delete('/old-batteries/{oldBattery}', [OldBatteryController::class, 'destroy'])->middleware('permission:exchanges.delete')->name('old-batteries.destroy');
+    Route::get('/old-batteries/{oldBattery}/sell', [OldBatteryController::class, 'sellForm'])->middleware('permission:exchanges.edit')->name('old-batteries.sell');
+    Route::post('/old-batteries/{oldBattery}/sell', [OldBatteryController::class, 'sell'])->middleware('permission:exchanges.edit')->name('old-batteries.sell.store');
 });

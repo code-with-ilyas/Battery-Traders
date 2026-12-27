@@ -1,6 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 use App\Models\Customer;
+use App\Models\OldBattery;
+use App\Support\PublicUpload;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Setting;
@@ -32,7 +34,14 @@ class SaleController extends Controller
             'price_type'=>['required',Rule::in(['retail','wholesale'])],
             'discount'=>['nullable','numeric','min:0'],'paid_amount'=>['nullable','numeric','min:0'],
             'payment_method'=>['required',Rule::in(['Cash','Bank','JazzCash','Easypaisa','Other'])],
-            'note'=>['nullable','string','max:255'],'items'=>['required','array','min:1'],
+            'note'=>['nullable','string','max:255'],
+            'has_exchange'=>['boolean'],
+            'exchange_brand'=>['nullable','string','max:100'],'exchange_model'=>['nullable','string','max:100'],
+            'exchange_condition'=>['nullable',Rule::in(['Good','Used','Weak','Dead','Damaged'])],
+            'exchange_plates'=>['nullable','string','max:50'],'exchange_weight'=>['nullable','numeric','min:0'],
+            'exchange_quantity'=>['nullable','integer','min:1'],'exchange_value'=>['nullable','numeric','min:0'],
+            'exchange_image'=>['nullable','image','max:5120'],
+            'items'=>['required','array','min:1'],
             'items.*.product_id'=>['required','exists:products,id'],'items.*.quantity'=>['required','integer','min:1'],'items.*.unit_price'=>['required','numeric','min:0'],
         ]);
         $rows=collect($data['items'])->groupBy(fn($i)=>$i['product_id'].'|'.$i['unit_price'])
@@ -44,13 +53,16 @@ class SaleController extends Controller
         }
         $subtotal=$rows->sum(fn($r)=>$r['quantity']*$r['unit_price']);
         $discount=(float)($data['discount']??0); $paid=(float)($data['paid_amount']??0);
-        $total=round($subtotal-$discount,2);
+        $exchange=$request->boolean('has_exchange')?(float)($data['exchange_value']??0):0;
+        if($request->boolean('has_exchange') && $exchange<=0) throw ValidationException::withMessages(['exchange_value'=>'Old battery exchange value likhen.']);
+        if($exchange>$subtotal-$discount+0.001) throw ValidationException::withMessages(['exchange_value'=>'Exchange value total se zyada hai. Total: Rs '.number_format($subtotal-$discount,2)]);
+        $total=round($subtotal-$discount-$exchange,2);
         if($total<0) throw ValidationException::withMessages(['discount'=>'Discount total se zyada hai.']);
         if($paid>$total+0.001) throw ValidationException::withMessages(['paid_amount'=>'Paid amount total se zyada hai. Total: Rs '.number_format($total,2)]);
         if(empty($data['customer_id']) && $paid<$total-0.001) throw ValidationException::withMessages(['customer_id'=>'Udhar (remaining) ke liye customer select karen. Walk-in par full payment len.']);
 
-        $sale=DB::transaction(function() use($data,$rows,$subtotal,$discount,$total,$paid,$request,$inventory){
-            $sale=Sale::create(['customer_id'=>$data['customer_id']??null,'user_id'=>$request->user()->id,'sale_date'=>$data['sale_date'],'price_type'=>$data['price_type'],'subtotal'=>$subtotal,'discount'=>$discount,'total'=>$total,'paid_amount'=>$paid,'payment_method'=>$data['payment_method'],'note'=>$data['note']??null]);
+        $sale=DB::transaction(function() use($data,$rows,$subtotal,$discount,$exchange,$total,$paid,$request,$inventory){
+            $sale=Sale::create(['customer_id'=>$data['customer_id']??null,'user_id'=>$request->user()->id,'sale_date'=>$data['sale_date'],'price_type'=>$data['price_type'],'subtotal'=>$subtotal,'discount'=>$discount,'exchange_value'=>$exchange,'total'=>$total,'paid_amount'=>$paid,'payment_method'=>$data['payment_method'],'note'=>$data['note']??null]);
             $prefix=Setting::get('invoice_prefix','INV-')?:'INV-';
             $sale->update(['invoice_no'=>$prefix.str_pad((string)$sale->id,4,'0',STR_PAD_LEFT)]);
             foreach($rows as $row){
@@ -58,14 +70,27 @@ class SaleController extends Controller
                 $sale->items()->create($row+['cost_price'=>$product->purchase_price,'total'=>round($row['quantity']*$row['unit_price'],2)]);
                 $inventory->move($product,'remove',(int)$row['quantity'],'Sale '.$sale->invoice_no,$request->user(),'SALE-'.$sale->id);
             }
+            if($exchange>0){
+                OldBattery::create([
+                    'sale_id'=>$sale->id,'customer_id'=>$data['customer_id']??null,'user_id'=>$request->user()->id,
+                    'received_date'=>$data['sale_date'],'brand_name'=>$data['exchange_brand']??null,'model'=>$data['exchange_model']??null,
+                    'condition'=>$data['exchange_condition']??'Used','plates'=>$data['exchange_plates']??null,
+                    'weight'=>$data['exchange_weight']??null,'quantity'=>(int)($data['exchange_quantity']??1),
+                    'exchange_value'=>$exchange,'status'=>'in_stock',
+                    'image'=>$request->hasFile('exchange_image')?PublicUpload::store($request->file('exchange_image'),'old-batteries'):null,
+                ]);
+            }
             return $sale;
         });
-        return redirect()->route('sales.show',$sale)->with('success','Sale save ho gayi, stock kam ho gaya hai.');
+        return redirect()->route('sales.show',$sale)->with('success',$exchange>0?'Sale save ho gayi — old battery exchange stock mein add ho gayi hai.':'Sale save ho gayi, stock kam ho gaya hai.');
     }
-    public function show(Sale $sale): View { $sale->load(['customer','items.product.brand','user']); return view('sales.show',['item'=>$sale]); }
+    public function show(Sale $sale): View { $sale->load(['customer','items.product.brand','user','oldBattery']); return view('sales.show',['item'=>$sale]); }
     public function destroy(Request $request, Sale $sale, InventoryService $inventory): RedirectResponse
     {
+        if($sale->oldBattery && $sale->oldBattery->isSold())
+            throw ValidationException::withMessages(['sale'=>'Is sale ki old battery aage sold ho chuki hai, sale delete nahi ho sakti.']);
         DB::transaction(function() use($request,$sale,$inventory){
+            if($sale->oldBattery){ PublicUpload::delete($sale->oldBattery->image); $sale->oldBattery->delete(); }
             foreach($sale->items as $item){
                 $inventory->move($item->product,'add',(int)$item->quantity,'Sale delete '.$sale->invoice_no,$request->user(),'SALE-DEL-'.$sale->id);
             }
