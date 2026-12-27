@@ -81,7 +81,11 @@ class Setting extends Model
             $favicon = '';
         }
 
-        return $favicon ? asset($favicon) : asset('images/favicon.svg').'?v=circle';
+        // Uploaded favicon is always served circle-cropped (transparent
+        // corners) so a square upload never shows as a box in the tab.
+        return $favicon
+            ? url('/favicon-circle').'?v='.substr(md5($favicon), 0, 8)
+            : asset('images/favicon.svg').'?v=circle';
     }
 
     public static function faviconType(): string
@@ -93,11 +97,10 @@ class Setting extends Model
         }
 
         return match (strtolower(pathinfo($favicon, PATHINFO_EXTENSION))) {
-            'png' => 'image/png',
-            'jpg', 'jpeg' => 'image/jpeg',
-            'webp' => 'image/webp',
-            'ico' => 'image/x-icon',
-            default => 'image/svg+xml',
+            'svg' => 'image/svg+xml',
+            '' => 'image/svg+xml',
+            // Raster uploads are served as circle-cropped PNG.
+            default => 'image/png',
         };
     }
 
