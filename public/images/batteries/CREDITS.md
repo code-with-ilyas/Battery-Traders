@@ -1,6 +1,6 @@
 # Battery photo credits
 Real product photos used on the homepage (embedded in app/Support/BatteryPhotos.php so they ship with the code). Source pages:
-- Car (Osaka): https://www.autostyle.co.za/product/osaka-vehicle-battery-616-size-40ah/
+- Car (Pronix): main battery photo with PRONIX printed on the battery label (front + top), as requested by the owner
 - UPS / Inverter (Osaka TA-1400 tubular): https://solarapp.pk/product/osaka-ta-1400-135ah-tubular-battery/
 - Solar (Osaka TA-2500 tubular): https://solarapp.pk/product/osaka-ta-2500-230ah-tubular-battery/
 - Motorcycle (Yuasa YTX12-BS): https://www.mxstore.com.au/p/Yuasa-YTX12-BS-12V-MF-Motorcycle-Battery/YTX12BS

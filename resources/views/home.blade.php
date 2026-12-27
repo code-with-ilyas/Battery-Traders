@@ -49,7 +49,6 @@
     </div>
     <div class="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Pronix car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
-      <p class="mt-2 text-center text-xl font-extrabold tracking-wide text-[#071f4d]">Pronix</p>
       <div class="mt-4 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
         <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
         <p class="text-sm font-semibold text-slate-600">{{ $settings['company_address'] }}</p>
