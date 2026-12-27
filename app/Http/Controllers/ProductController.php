@@ -3,11 +3,10 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\StockLocation;
 use App\Services\InventoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use App\Support\PublicUpload;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 class ProductController extends Controller {
@@ -32,19 +31,20 @@ class ProductController extends Controller {
   if (empty($data['sku'])) $data['sku']=$this->nextSku();
   if ($request->hasFile('image')) $data['image']=$this->uploadImage($request);
   $product=Product::create($data);
-  if ($opening>0) $inventory->move($product,'opening',$opening,StockLocation::main(),'Opening stock',$request->user());
+  if ($opening>0) $inventory->move($product,'opening',$opening,'Opening stock',$request->user());
   return redirect()->route('products.index')->with('success','Product ban gaya hai.');
  }
  public function show(Product $product): View {
-  $product->load(['brand','category','locationStocks.location','serials']);
-  $transactions=$product->transactions()->with(['location','user'])->paginate(100);
+  $product->load(['brand','category']);
+  $transactions=$product->transactions()->with('user')->paginate(100);
   return view('products.show', compact('product','transactions'));
  }
  public function edit(Product $product): View { return view('products.form', $this->formData($product)); }
  public function update(Request $request, Product $product): RedirectResponse {
   $data=$this->validated($request,$product); unset($data['opening_stock']);
   if (empty($data['sku'])) $data['sku']=$product->sku;
-  if ($request->hasFile('image')) $data['image']=$this->uploadImage($request);
+  if ($request->hasFile('image')) { PublicUpload::delete($product->image); $data['image']=$this->uploadImage($request); }
+  elseif ($request->boolean('remove_image')) { PublicUpload::delete($product->image); $data['image']=null; }
   $product->update($data);
   return redirect()->route('products.index')->with('success','Product update ho gaya hai.');
  }
@@ -52,6 +52,7 @@ class ProductController extends Controller {
   if ($product->transactions()->exists() || $product->current_stock!==0) {
    return back()->withErrors(['product'=>'Is product ki stock history hai, delete nahi hoga. Isay inactive kar dein.']);
   }
+  PublicUpload::delete($product->image);
   $product->delete();
   return redirect()->route('products.index')->with('success','Product delete ho gaya hai.');
  }
@@ -65,12 +66,7 @@ class ProductController extends Controller {
   return $sku;
  }
  private function uploadImage(Request $request): string {
-  $file=$request->file('image');
-  $dir=public_path('uploads/products');
-  if (!is_dir($dir)) mkdir($dir,0755,true);
-  $name=time().'-'.Str::random(8).'.'.$file->getClientOriginalExtension();
-  $file->move($dir,$name);
-  return 'uploads/products/'.$name;
+  return PublicUpload::store($request->file('image'),'products');
  }
  private function validated(Request $request, ?Product $product=null): array {
   $data=$request->validate([
@@ -93,12 +89,13 @@ class ProductController extends Controller {
    'warranty_months'=>['nullable','integer','min:0'],
    'opening_stock'=>['nullable','integer','min:0'],
    'image'=>['nullable','image','max:5120'],
+   'remove_image'=>['boolean'],
    'is_active'=>['boolean'],
   ]);
   foreach (['wholesale_price','min_stock','warranty_months'] as $k) $data[$k]=$data[$k]??0;
-  $data['serial_tracking']=$request->boolean('serial_tracking');
+  if ($request->has('serial_tracking')) $data['serial_tracking']=$request->boolean('serial_tracking'); else unset($data['serial_tracking']);
   $data['is_active']=$request->boolean('is_active');
-  unset($data['image']);
+  unset($data['image'],$data['remove_image']);
   return $data;
  }
 }

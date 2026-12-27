@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\StockLocation;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -39,11 +38,10 @@ class PhaseThreeTest extends TestCase
         ], $overrides));
     }
 
-    public function test_catalog_seeder_creates_brands_categories_locations(): void
+    public function test_catalog_seeder_creates_brands_and_categories(): void
     {
         $this->assertDatabaseHas('brands', ['name' => 'Pronix']);
         $this->assertDatabaseHas('categories', ['name' => 'Car Battery']);
-        $this->assertDatabaseHas('stock_locations', ['name' => 'Main Shop']);
         // Idempotent rerun
         $this->seed(\Database\Seeders\CatalogSeeder::class);
         $this->assertSame(1, Brand::where('name', 'Pronix')->count());
@@ -87,71 +85,48 @@ class PhaseThreeTest extends TestCase
         $this->assertSame(10, $product->current_stock);
         $this->assertDatabaseHas('inventory_transactions', ['product_id' => $product->id, 'type' => 'opening', 'quantity' => 10, 'stock_after' => 10]);
         $this->get('/products?search=P-100')->assertOk()->assertSee('Pronix P-100');
-        $this->get("/products/{$product->id}")->assertOk()->assertSee('Stock Ledger');
+        $this->get("/products/{$product->id}")->assertOk()->assertSee('Stock History');
     }
 
-    public function test_stock_moves_and_negative_prevention(): void
+    public function test_simple_stock_add_kam_set_and_negative_prevention(): void
     {
         $product = $this->makeProduct();
         $admin = $this->admin();
-        $this->actingAs($admin)->post('/inventory/move', ['product_id' => $product->id, 'type' => 'receiving', 'quantity' => 5])
+
+        // Stock Add (+)
+        $this->actingAs($admin)->post('/inventory/move', ['product_id' => $product->id, 'type' => 'add', 'quantity' => 5])
             ->assertSessionHas('success');
         $this->assertSame(5, $product->fresh()->current_stock);
+        $this->assertDatabaseHas('inventory_transactions', ['product_id' => $product->id, 'type' => 'add', 'quantity' => 5, 'stock_after' => 5]);
 
-        // Issuing more than stock is blocked
-        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'issuing', 'quantity' => 9])
+        // Stock Kam zyada ho to block, stock waisa hi rahe
+        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'remove', 'quantity' => 9])
             ->assertSessionHasErrors('quantity');
         $this->assertSame(5, $product->fresh()->current_stock);
 
-        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'issuing', 'quantity' => 2]);
+        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'remove', 'quantity' => 2]);
         $this->assertSame(3, $product->fresh()->current_stock);
 
-        // Damaged moves to damaged pool
-        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'damaged', 'quantity' => 1, 'note' => 'Crack']);
-        $this->assertSame(2, $product->fresh()->current_stock);
-        $this->assertSame(1, $product->fresh()->damaged_stock);
-        $this->assertDatabaseHas('stock_adjustments', ['product_id' => $product->id, 'type' => 'damaged']);
+        // Stock Set: total itna kar do
+        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'set', 'quantity' => 7, 'note' => 'Count']);
+        $this->assertSame(7, $product->fresh()->current_stock);
+        $this->assertDatabaseHas('inventory_transactions', ['product_id' => $product->id, 'type' => 'set', 'quantity' => 4, 'stock_after' => 7]);
 
-        // Returned goes to separate pool, sellable stock unchanged
-        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'returned', 'quantity' => 4]);
-        $this->assertSame(2, $product->fresh()->current_stock);
-        $this->assertSame(4, $product->fresh()->returned_stock);
-
-        // Physical count sets total
-        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'physical', 'quantity' => 7, 'note' => 'Count']);
+        // Complicated types ab nahi chalte
+        $this->post('/inventory/move', ['product_id' => $product->id, 'type' => 'damaged', 'quantity' => 1])
+            ->assertSessionHasErrors('type');
         $this->assertSame(7, $product->fresh()->current_stock);
     }
 
-    public function test_stock_transfer_between_locations(): void
+    public function test_inventory_page_is_simple_one_shop(): void
     {
-        $product = $this->makeProduct();
-        $main = StockLocation::where('name', 'Main Shop')->firstOrFail();
-        $godown = StockLocation::where('name', 'Godown')->firstOrFail();
-        $this->actingAs($this->admin())->post('/inventory/move', ['product_id' => $product->id, 'type' => 'receiving', 'quantity' => 10]);
-        $this->post('/inventory/transfer', [
-            'product_id' => $product->id, 'from_location_id' => $main->id, 'to_location_id' => $godown->id, 'quantity' => 4,
-        ])->assertSessionHas('success');
-        $this->assertSame(10, $product->fresh()->current_stock);
-        $this->assertDatabaseHas('product_stock_locations', ['product_id' => $product->id, 'stock_location_id' => $godown->id, 'quantity' => 4]);
-        $this->assertDatabaseHas('inventory_transactions', ['product_id' => $product->id, 'type' => 'transfer_out', 'quantity' => -4]);
-
-        // Transfer more than location stock blocked
-        $this->post('/inventory/transfer', [
-            'product_id' => $product->id, 'from_location_id' => $godown->id, 'to_location_id' => $main->id, 'quantity' => 99,
-        ])->assertSessionHasErrors('quantity');
-    }
-
-    public function test_serial_numbers_unique_and_status(): void
-    {
-        $product = $this->makeProduct(['serial_tracking' => true]);
-        $this->actingAs($this->admin())
-            ->post("/products/{$product->id}/serials", ['serial_number' => 'SN-001'])
-            ->assertSessionHas('success');
-        $this->post("/products/{$product->id}/serials", ['serial_number' => 'SN-001'])
-            ->assertSessionHasErrors('serial_number');
-        $serial = $product->serials()->firstOrFail();
-        $this->put("/serials/{$serial->id}", ['status' => 'damaged']);
-        $this->assertSame('damaged', $serial->fresh()->status);
+        $this->makeProduct(['current_stock' => 4]);
+        $this->actingAs($this->admin())->get('/inventory')
+            ->assertOk()
+            ->assertSee('Stock Update')->assertSee('Stock Add')->assertSee('Stock Kam')->assertSee('Stock Set')
+            ->assertSee('Current Stock')->assertSee('Stock History')
+            ->assertDontSee('Godown')->assertDontSee('Stock Transfer')->assertDontSee('Damaged')
+            ->assertDontSee('Returned')->assertDontSee('Stock Locations')->assertDontSee('Physical Count');
     }
 
     public function test_salesman_can_view_but_not_create_product(): void

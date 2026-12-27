@@ -11,7 +11,7 @@ class Permissions
             'products.view', 'products.create', 'products.edit', 'products.delete',
             'brands.view', 'brands.create', 'brands.edit', 'brands.delete',
             'categories.view', 'categories.create', 'categories.edit', 'categories.delete',
-            'inventory.view', 'inventory.adjust', 'inventory.transfer',
+            'inventory.view', 'inventory.adjust',
             'purchases.view', 'purchases.create', 'purchases.edit', 'purchases.delete', 'purchases.return',
             'sales.view', 'sales.create', 'sales.edit', 'sales.delete', 'sales.return',
             'exchanges.view', 'exchanges.create', 'exchanges.edit', 'exchanges.delete',
@@ -56,7 +56,7 @@ class Permissions
             'Storekeeper' => [
                 'dashboard.view',
                 'products.view', 'products.create', 'products.edit', 'brands.view', 'brands.create', 'brands.edit', 'categories.view', 'categories.create', 'categories.edit',
-                'inventory.view', 'inventory.adjust', 'inventory.transfer',
+                'inventory.view', 'inventory.adjust',
                 'purchases.view',
                 'warranty.view',
             ],

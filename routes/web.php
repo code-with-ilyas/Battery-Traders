@@ -57,8 +57,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('permission:products.delete')->name('products.destroy');
     Route::get('/inventory', [InventoryController::class, 'index'])->middleware('permission:inventory.view')->name('inventory.index');
     Route::post('/inventory/move', [InventoryController::class, 'move'])->middleware('permission:inventory.adjust')->name('inventory.move');
-    Route::post('/inventory/transfer', [InventoryController::class, 'transfer'])->middleware('permission:inventory.transfer')->name('inventory.transfer');
-    Route::post('/inventory/locations', [InventoryController::class, 'storeLocation'])->middleware('permission:inventory.adjust')->name('inventory.locations.store');
-    Route::post('/products/{product}/serials', [InventoryController::class, 'storeSerial'])->middleware('permission:inventory.adjust')->name('products.serials.store');
-    Route::put('/serials/{serial}', [InventoryController::class, 'updateSerial'])->middleware('permission:inventory.adjust')->name('serials.update');
 });
