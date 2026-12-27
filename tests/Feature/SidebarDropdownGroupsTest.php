@@ -33,16 +33,16 @@ class SidebarDropdownGroupsTest extends TestCase
             $this->assertStringContainsString($group, $nav[0]);
         }
 
-        // Dashboard akela upar, 17 links groups ke andar (Settings/My Profile sidebar me nahi).
-        $this->assertSame(17, substr_count($nav[0], 'class="nav-link'));
-        $this->assertStringNotContainsString('> My Profile</a>', $nav[0]);
-        $this->assertStringNotContainsString('> Settings</a>', $nav[0]);
+        // Dashboard akela upar, 19 links groups ke andar (Settings/My Profile sidebar me wapas).
+        $this->assertSame(19, substr_count($nav[0], 'class="nav-link'));
+        $this->assertStringContainsString('> My Profile</a>', $nav[0]);
+        $this->assertStringContainsString('> Settings</a>', $nav[0]);
         // Top-right dropdown me dono links mojood hain.
         preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
         $this->assertStringContainsString('> My Profile</a>', $dd[0]);
         $this->assertStringContainsString('> Settings</a>', $dd[0]);
-        // Mobile menu me bhi Settings link nahi (dropdown wala '> Settings' alag hai).
-        $this->assertSame(0, substr_count($html, '>Settings</a>'));
+        // Mobile menu me bhi Settings link wapas hai.
+        $this->assertSame(1, substr_count($html, '>Settings</a>'));
         $this->assertLessThan(strpos($nav[0], 'Products &amp; Stock'), strpos($nav[0], 'Dashboard'));
 
         // Dashboard par koi group khula nahi; accordion JS mojood hai.
@@ -50,11 +50,13 @@ class SidebarDropdownGroupsTest extends TestCase
         $this->assertStringContainsString('data-sb-group-btn', $html);
         $this->assertStringContainsString("querySelectorAll('[data-sb-group].open')", $html);
 
-        // Scrollbar hidden lekin scroll on, footer nahi.
+        // Scrollbar hidden lekin scroll on, footer card wapas hai.
         $this->assertStringContainsString('.sb-nav{scrollbar-width:none', $html);
         $this->assertStringContainsString('overflow-y-auto', $nav[0]);
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
-        $this->assertStringNotContainsString('Logout', $aside[0]);
+        $this->assertStringContainsString('sb-user', $aside[0]);
+        $this->assertStringContainsString('Online', $aside[0]);
+        $this->assertStringContainsString('Logout', $aside[0]);
 
         // Mobile menu mein bhi wahi grouping.
         $this->assertSame(6, substr_count($html, '<details class="m-group" data-m-group>'));
