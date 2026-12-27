@@ -18,7 +18,7 @@
         @foreach($roles as $role)<option value="{{ $role }}" @selected(old('role', $user->getRoleNames()->first()) === $role)>{{ $role }}</option>@endforeach
       </select></div>
     <label class="flex items-center gap-2 text-sm font-medium"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $user->is_active ?? true)) class="rounded border-slate-300 text-emerald-600"> Active</label>
-    <div class="flex gap-2 pt-2"><button class="btn-primary">Save</button><a href="{{ route('users.index') }}" class="btn-light">Cancel</a></div>
+    <div class="flex gap-2 pt-2"><button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button><a href="{{ route('users.index') }}" class="btn-light btn-sm"><x-btn-icon name="x" /> Cancel</a></div>
   </form>
 </div>
 @endsection

@@ -7,12 +7,9 @@
     @csrf @if($item->exists)@method('PUT')@endif
     <div><label class="label">Category Name *</label><input name="name" value="{{ old('name', $item->name) }}" class="input" required></div>
     <div><label class="label">Description</label><input name="description" value="{{ old('description', $item->description) }}" class="input"></div>
-    <div><label class="label">Category Image</label><input type="file" name="image" accept="image/*" class="input">
-      @if($item->imageUrl())<img src="{{ $item->imageUrl() }}" class="mt-2 h-20 w-20 rounded-xl object-cover" alt="{{ $item->name }}">
-      <label class="mt-2 flex items-center gap-2 text-sm font-semibold text-red-600"><input type="checkbox" name="remove_image" value="1" class="h-4 w-4 accent-red-600"> Image remove karen</label>@endif
-    </div>
+    <x-image-field label="Category Image" :url="$item->imageUrl()" :alt="$item->name" />
     <label class="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $item->exists ? $item->is_active : true)) class="h-4 w-4 accent-emerald-600"> Active</label>
-    <div class="flex gap-2 pt-2"><button class="btn-primary">Save</button><a href="{{ route('categories.index') }}" class="btn-light">Cancel</a></div>
+    <div class="flex gap-2 pt-2"><button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button><a href="{{ route('categories.index') }}" class="btn-light btn-sm"><x-btn-icon name="x" /> Cancel</a></div>
   </form>
 </div>
 @endsection
