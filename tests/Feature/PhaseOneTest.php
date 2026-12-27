@@ -55,7 +55,7 @@ class PhaseOneTest extends TestCase
 
         $this->get('/dashboard')->assertOk()->assertSee('Super Admin')
             ->assertSee('images/logo-circle.svg?v=design10', false)
-            ->assertSee('images/favicon.svg?v=design10', false)
+            ->assertSee('images/favicon.svg?v=circle', false)
             ->assertSee('Battery Management')
             ->assertSee('MAIN MENU')
             ->assertSee('Online');
@@ -136,7 +136,7 @@ class PhaseOneTest extends TestCase
 
         $this->assertStringContainsString('images/logo.svg?v=design10', $html);
         // Favicon is the Design 10 circle badge.
-        $this->assertStringContainsString('images/favicon.svg?v=design10', $html);
+        $this->assertStringContainsString('images/favicon.svg?v=circle', $html);
         foreach (['logo.svg', 'logo-circle.svg', 'favicon.svg'] as $file) {
             $svg = file_get_contents(public_path('images/'.$file));
             $this->assertStringContainsString('Design 10', $svg);
@@ -148,6 +148,27 @@ class PhaseOneTest extends TestCase
         $this->assertSame(1, substr_count($html, 'class="home-icon"'));
         $this->assertStringNotContainsString('admin@sananbattery.local', $html);
         $this->assertStringNotContainsString('Login Detail', $html);
+        // Professional no-scroll shell: page itself never scrolls.
+        $this->assertStringContainsString('height:100dvh;overflow:hidden', $html);
+        $this->assertStringContainsString('id="pwToggle"', $html);
+    }
+
+    public function test_favicon_stays_circle_even_when_square_logo_uploaded(): void
+    {
+        // Uploaded logos are square/box images; they must not become the favicon.
+        \App\Models\Setting::set('company_logo', 'uploads/logo/square-logo.png');
+
+        $this->assertStringContainsString('images/favicon.svg?v=circle', \App\Models\Setting::faviconUrl());
+        $this->assertStringNotContainsString('square-logo.png', \App\Models\Setting::faviconUrl());
+
+        foreach (['/login', '/'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('rel="icon" href="'.url('images/favicon.svg').'?v=circle"', $html);
+        }
+
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+        $this->assertStringContainsString('images/favicon.svg?v=circle', $html);
     }
 
     public function test_top_right_dropdown_has_bold_icon_links_and_settings_for_super_admin(): void
