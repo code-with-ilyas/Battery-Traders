@@ -12,6 +12,8 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\WarrantyController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\CashBookController;
 use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -117,4 +119,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/warranties/{warranty}/claims', [WarrantyController::class, 'storeClaim'])->middleware('permission:warranty.claim')->name('warranties.claims.store');
     Route::put('/warranties/{warranty}/claims/{claim}', [WarrantyController::class, 'updateClaim'])->middleware('permission:warranty.approve')->name('warranties.claims.update');
     Route::delete('/warranties/{warranty}/claims/{claim}', [WarrantyController::class, 'destroyClaim'])->middleware('permission:warranty.approve')->name('warranties.claims.destroy');
+
+    // Phase 8: Expenses + simple Cash Book (one main shop)
+    Route::get('/expenses', [ExpenseController::class, 'index'])->middleware('permission:expenses.view')->name('expenses.index');
+    Route::get('/expenses/create', [ExpenseController::class, 'create'])->middleware('permission:expenses.create')->name('expenses.create');
+    Route::post('/expenses', [ExpenseController::class, 'store'])->middleware('permission:expenses.create')->name('expenses.store');
+    Route::get('/expenses/{expense}/edit', [ExpenseController::class, 'edit'])->middleware('permission:expenses.edit')->name('expenses.edit');
+    Route::put('/expenses/{expense}', [ExpenseController::class, 'update'])->middleware('permission:expenses.edit')->name('expenses.update');
+    Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->middleware('permission:expenses.delete')->name('expenses.destroy');
+    Route::get('/cash-book', [CashBookController::class, 'index'])->middleware('permission:accounting.view')->name('cash-book.index');
 });
