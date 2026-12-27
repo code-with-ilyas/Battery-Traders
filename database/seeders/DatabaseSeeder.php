@@ -9,6 +9,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(RolePermissionSeeder::class);
+        $this->call(CatalogSeeder::class);
         foreach (Setting::defaults() as $key => $value) {
             Setting::query()->firstOrCreate(['key' => $key], ['value' => $value, 'group' => 'general']);
         }

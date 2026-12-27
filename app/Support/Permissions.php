@@ -9,6 +9,8 @@ class Permissions
         return [
             'dashboard.view',
             'products.view', 'products.create', 'products.edit', 'products.delete',
+            'brands.view', 'brands.create', 'brands.edit', 'brands.delete',
+            'categories.view', 'categories.create', 'categories.edit', 'categories.delete',
             'inventory.view', 'inventory.adjust', 'inventory.transfer',
             'purchases.view', 'purchases.create', 'purchases.edit', 'purchases.delete', 'purchases.return',
             'sales.view', 'sales.create', 'sales.edit', 'sales.delete', 'sales.return',
@@ -36,7 +38,7 @@ class Permissions
             ])),
             'Salesman' => [
                 'dashboard.view',
-                'products.view', 'inventory.view',
+                'products.view', 'brands.view', 'categories.view', 'inventory.view',
                 'sales.view', 'sales.create', 'sales.return',
                 'exchanges.view', 'exchanges.create',
                 'warranty.view', 'warranty.create',
@@ -53,7 +55,7 @@ class Permissions
             ],
             'Storekeeper' => [
                 'dashboard.view',
-                'products.view', 'products.create', 'products.edit',
+                'products.view', 'products.create', 'products.edit', 'brands.view', 'brands.create', 'brands.edit', 'categories.view', 'categories.create', 'categories.edit',
                 'inventory.view', 'inventory.adjust', 'inventory.transfer',
                 'purchases.view',
                 'warranty.view',
