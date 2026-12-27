@@ -11,6 +11,7 @@ use App\Http\Controllers\OldBatteryController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\WarrantyController;
 use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -104,4 +105,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/old-batteries/{oldBattery}', [OldBatteryController::class, 'destroy'])->middleware('permission:exchanges.delete')->name('old-batteries.destroy');
     Route::get('/old-batteries/{oldBattery}/sell', [OldBatteryController::class, 'sellForm'])->middleware('permission:exchanges.edit')->name('old-batteries.sell');
     Route::post('/old-batteries/{oldBattery}/sell', [OldBatteryController::class, 'sell'])->middleware('permission:exchanges.edit')->name('old-batteries.sell.store');
+
+    // Phase 7: Warranty (simple one-shop)
+    Route::get('/warranties', [WarrantyController::class, 'index'])->middleware('permission:warranty.view')->name('warranties.index');
+    Route::get('/warranties/create', [WarrantyController::class, 'create'])->middleware('permission:warranty.create')->name('warranties.create');
+    Route::post('/warranties', [WarrantyController::class, 'store'])->middleware('permission:warranty.create')->name('warranties.store');
+    Route::get('/warranties/{warranty}', [WarrantyController::class, 'show'])->middleware('permission:warranty.view')->name('warranties.show');
+    Route::get('/warranties/{warranty}/edit', [WarrantyController::class, 'edit'])->middleware('permission:warranty.create')->name('warranties.edit');
+    Route::put('/warranties/{warranty}', [WarrantyController::class, 'update'])->middleware('permission:warranty.create')->name('warranties.update');
+    Route::delete('/warranties/{warranty}', [WarrantyController::class, 'destroy'])->middleware('permission:warranty.approve')->name('warranties.destroy');
+    Route::post('/warranties/{warranty}/claims', [WarrantyController::class, 'storeClaim'])->middleware('permission:warranty.claim')->name('warranties.claims.store');
+    Route::put('/warranties/{warranty}/claims/{claim}', [WarrantyController::class, 'updateClaim'])->middleware('permission:warranty.approve')->name('warranties.claims.update');
+    Route::delete('/warranties/{warranty}/claims/{claim}', [WarrantyController::class, 'destroyClaim'])->middleware('permission:warranty.approve')->name('warranties.claims.destroy');
 });
