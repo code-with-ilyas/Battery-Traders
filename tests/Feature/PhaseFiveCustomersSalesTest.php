@@ -34,7 +34,7 @@ class PhaseFiveCustomersSalesTest extends TestCase
  {
   $admin=$this->admin(); $p=$this->product(5);
   $c=Customer::create(['name'=>'Udhar Customer','opening_balance'=>1000,'is_active'=>true]);
-  $this->actingAs($admin)->get('/sales/create')->assertOk()->assertSee('POS Sale')->assertSee('Walk-in Customer')->assertSee('Product Search')->assertSee('Wholesale Price')->assertSee('Grand Total');
+  $this->actingAs($admin)->get('/sales/create')->assertOk()->assertSee('POS Sale')->assertSee('Walk-in Customer')->assertSee('Product Search')->assertSee('Wholesale Price')->assertSee('Payable Total');
   // Customer udhar sale: 2 x 12500 - 1000 discount = 24000, paid 10000
   $this->post('/sales',['customer_id'=>$c->id,'sale_date'=>now()->toDateString(),'price_type'=>'retail','discount'=>1000,'paid_amount'=>10000,'payment_method'=>'Cash','items'=>[['product_id'=>$p->id,'quantity'=>2,'unit_price'=>12500]]])->assertRedirect();
   $sale=Sale::firstOrFail();
@@ -42,7 +42,7 @@ class PhaseFiveCustomersSalesTest extends TestCase
   $this->assertSame(3,$p->fresh()->current_stock); $this->assertSame(15000.0,$c->fresh()->balance());
   $this->assertDatabaseHas('inventory_transactions',['product_id'=>$p->id,'type'=>'remove','quantity'=>-2,'reference'=>'SALE-'.$sale->id]);
   $this->get('/sales')->assertOk()->assertSee('>Image<',false)->assertSee('INV-0001')->assertSee('Udhar Customer')->assertSee('Rs 14,000');
-  $this->get("/sales/{$sale->id}")->assertOk()->assertSee('Phase5 Battery')->assertSee('Grand Total');
+  $this->get("/sales/{$sale->id}")->assertOk()->assertSee('Phase5 Battery')->assertSee('Payable Total');
   // Walk-in full paid wholesale
   $this->post('/sales',['sale_date'=>now()->toDateString(),'price_type'=>'wholesale','paid_amount'=>11500,'payment_method'=>'Cash','items'=>[['product_id'=>$p->id,'quantity'=>1,'unit_price'=>11500]]])->assertRedirect();
   $this->assertSame(2,$p->fresh()->current_stock);
