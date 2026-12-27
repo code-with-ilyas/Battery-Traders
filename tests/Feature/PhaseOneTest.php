@@ -204,7 +204,9 @@ class PhaseOneTest extends TestCase
         $this->assertStringNotContainsString('Homepage', $nav[0]);
         $this->assertStringContainsString('Dashboard', $nav[0]);
         $this->assertStringContainsString('Users', $nav[0]);
-        $this->assertStringContainsString('Settings', $nav[0]);
+        // Settings/My Profile sidebar me nahi, sirf top-right dropdown me hain.
+        $this->assertStringNotContainsString('> Settings</a>', $nav[0]);
+        $this->assertStringNotContainsString('> My Profile</a>', $nav[0]);
         // Bold white text and bold white SVG icons, emerald pill active.
         $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
         $this->assertStringContainsString('linear-gradient(90deg,#059669,#10b981)', $html);

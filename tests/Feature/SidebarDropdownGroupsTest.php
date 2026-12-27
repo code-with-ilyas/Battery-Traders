@@ -33,8 +33,16 @@ class SidebarDropdownGroupsTest extends TestCase
             $this->assertStringContainsString($group, $nav[0]);
         }
 
-        // Dashboard akela upar, sare 19 links groups ke andar mehfooz.
-        $this->assertSame(19, substr_count($nav[0], 'class="nav-link'));
+        // Dashboard akela upar, 17 links groups ke andar (Settings/My Profile sidebar me nahi).
+        $this->assertSame(17, substr_count($nav[0], 'class="nav-link'));
+        $this->assertStringNotContainsString('> My Profile</a>', $nav[0]);
+        $this->assertStringNotContainsString('> Settings</a>', $nav[0]);
+        // Top-right dropdown me dono links mojood hain.
+        preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
+        $this->assertStringContainsString('> My Profile</a>', $dd[0]);
+        $this->assertStringContainsString('> Settings</a>', $dd[0]);
+        // Mobile menu me bhi Settings link nahi (dropdown wala '> Settings' alag hai).
+        $this->assertSame(0, substr_count($html, '>Settings</a>'));
         $this->assertLessThan(strpos($nav[0], 'Products &amp; Stock'), strpos($nav[0], 'Dashboard'));
 
         // Dashboard par koi group khula nahi; accordion JS mojood hai.
