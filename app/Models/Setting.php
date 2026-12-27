@@ -52,16 +52,15 @@ class Setting extends Model
         return $logo ? asset($logo) : asset('images/logo-circle.svg').'?v=design10';
     }
 
-    /** Favicon is always the Design 10 circle badge (uploaded logo wins if set). */
+    /**
+     * Favicon is always the Design 10 circle badge. An uploaded logo is
+     * usually a square/box image, so it must never become the favicon —
+     * otherwise the browser tab shows a box instead of the circle.
+     * ?v=circle busts the browser cache of the old box icon.
+     */
     public static function faviconUrl(): string
     {
-        try {
-            $logo = static::get('company_logo', '');
-        } catch (\Throwable) {
-            $logo = '';
-        }
-
-        return $logo ? asset($logo) : asset('images/favicon.svg').'?v=design10';
+        return asset('images/favicon.svg').'?v=circle';
     }
 
     public static function defaults(): array
