@@ -199,14 +199,14 @@ class PhaseOneTest extends TestCase
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
 
         // Sidebar Design 1: Dashboard in sidebar, no Homepage link there.
-        preg_match('/<nav class="flex-1.*?<\/nav>/s', $html, $nav);
+        preg_match('/<nav class="sb-nav.*?<\/nav>/s', $html, $nav);
         $this->assertNotEmpty($nav);
         $this->assertStringNotContainsString('Homepage', $nav[0]);
         $this->assertStringContainsString('Dashboard', $nav[0]);
         $this->assertStringContainsString('Users', $nav[0]);
         $this->assertStringContainsString('Settings', $nav[0]);
         // Bold white text and bold white SVG icons, emerald pill active.
-        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:13px;border-radius:12px;padding:13px 16px;color:#fff;font-weight:800', $html);
+        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
         $this->assertStringContainsString('linear-gradient(90deg,#059669,#10b981)', $html);
         $this->assertGreaterThanOrEqual(5, substr_count($nav[0], 'stroke-width="2.6"'));
         // Subtitle comes from Settings, not hardcoded.
