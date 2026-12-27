@@ -7,19 +7,18 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}
-  .sb-brand{margin:18px 18px 4px;display:flex;align-items:center;gap:12px}
-  .sb-logo{width:58px;height:58px;flex:0 0 58px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981,0 6px 16px rgba(0,0,0,.35)}
+  .sb-brand{margin:14px 16px 2px;display:flex;align-items:center;gap:10px}
+  .sb-logo{width:48px;height:48px;flex:0 0 48px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981,0 6px 16px rgba(0,0,0,.35)}
   .sb-name{color:#fff;font-weight:800;font-size:16px;line-height:1.25}
   .sb-sub{color:#fff;font-weight:800;font-size:13px;line-height:1.35}
-  .sb-menu{color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;padding:22px 22px 10px}
-  .sb .nav-link{display:flex;align-items:center;gap:13px;border-radius:12px;padding:13px 16px;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
-  .sb .nav-link svg{width:21px;height:21px;flex:0 0 21px;color:#fff}
+  .sb-menu{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:14px 20px 6px}
+  .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
+  .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
   .sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
   .sb .nav-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(16,185,129,.35)}
-  .sb-user{margin:14px;background:#0a2c52;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:11px}
-  .sb-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-  .sb-logout{color:#fca5a5;font-size:12px;font-weight:800;background:none;border:0;padding:0;cursor:pointer}
-  .sb-logout:hover{color:#fff;text-decoration:underline}
+  /* Sidebar scroll chalega, scrollbar ka nishan nahi dikhega */
+  .sb-nav{scrollbar-width:none;-ms-overflow-style:none}
+  .sb-nav::-webkit-scrollbar{display:none}
 
   .dd-wrap{position:relative}
   .dd-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:6px 12px 6px 6px;cursor:pointer;box-shadow:0 1px 3px rgba(7,31,77,.08)}
@@ -81,7 +80,7 @@
       </div>
     </div>
     <p class="sb-menu">MAIN MENU</p>
-    <nav class="flex-1 space-y-2 overflow-y-auto px-4 pb-5">
+    <nav class="sb-nav flex-1 space-y-1 overflow-y-auto px-3 pb-3">
       @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</a>@endcan
 @can('products.view')<a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg> Products</a>@endcan
       @can('inventory.view')<a href="{{ route('inventory.index') }}" class="nav-link {{ request()->routeIs('inventory.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg> Inventory</a>@endcan
@@ -103,15 +102,6 @@
       @can('settings.view')<a href="{{ route('settings.index') }}" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
     </nav>
     @php $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
-    <div class="sb-user">
-      @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="sb-avatar" style="object-fit:cover">@else<span class="sb-avatar">{{ $initials ?: 'U' }}</span>@endif
-      <div class="min-w-0">
-        <p class="truncate text-sm font-bold text-white">{{ auth()->user()->name }}</p>
-        <form method="POST" action="{{ route('logout') }}" class="text-xs font-bold" style="color:#fff">@csrf
-          <span style="color:#34d399">●</span> Online • <button type="submit" class="sb-logout">Logout</button>
-        </form>
-      </div>
-    </div>
   </aside>
   <div class="min-w-0 flex-1 lg:pl-64">
     <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
