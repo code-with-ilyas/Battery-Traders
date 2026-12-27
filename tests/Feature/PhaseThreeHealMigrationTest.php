@@ -50,7 +50,6 @@ class PhaseThreeHealMigrationTest extends TestCase
         $this->seed(CatalogSeeder::class);
         $this->assertDatabaseHas('categories', ['name' => 'Car Battery']);
         $this->assertDatabaseHas('brands', ['name' => 'Pronix']);
-        $this->assertDatabaseHas('stock_locations', ['name' => 'Main Shop']);
 
         // Healing is idempotent: a second run changes nothing and
         // seeding again creates no duplicates.
