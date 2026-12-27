@@ -334,12 +334,21 @@ class PhaseOneTest extends TestCase
         auth()->logout();
         $html = $this->get('/login')->assertOk()->getContent();
         $this->assertGreaterThanOrEqual(2, substr_count($html, $logo));
-        $this->assertStringContainsString('rel="icon" href="'.url($favicon).'" type="image/png"', $html);
+        $this->assertStringContainsString('rel="icon" href="'.url('/favicon-circle').'?v='.substr(md5($favicon), 0, 8).'" type="image/png"', $html);
         $this->assertStringNotContainsString('images/logo.svg?v=design10', $html);
 
-        // Homepage and dashboard use the same uploaded favicon.
-        $this->get('/')->assertOk()->assertSee($favicon, false);
-        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee($favicon, false);
+        // Homepage and dashboard use the same circle-cropped favicon.
+        $this->get('/')->assertOk()->assertSee('/favicon-circle', false);
+        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('/favicon-circle', false);
+
+        // The served favicon is a circle: corners transparent, center opaque.
+        $response = $this->get('/favicon-circle')->assertOk();
+        $this->assertSame('image/png', $response->headers->get('Content-Type'));
+        $img = imagecreatefromstring($response->getContent());
+        $corner = imagecolorat($img, 0, 0);
+        $center = imagecolorat($img, 96, 96);
+        $this->assertSame(127, ($corner >> 24) & 0x7F, 'favicon corner must be transparent (circle)');
+        $this->assertLessThan(127, ($center >> 24) & 0x7F, 'favicon center must be visible');
 
         \App\Support\PublicUpload::delete($logo);
         \App\Support\PublicUpload::delete($favicon);
