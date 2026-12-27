@@ -1,0 +1,76 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Customer;
+use App\Models\Product;
+use App\Models\Sale;
+use App\Models\Setting;
+use App\Services\InventoryService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class SaleController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $items=Sale::with('customer')->withCount('items')->withSum('items','quantity')
+            ->when($request->filled('search'),fn($q)=>$q->where(fn($w)=>$w->where('invoice_no','like','%'.$request->search.'%')->orWhereHas('customer',fn($s)=>$s->where('name','like','%'.$request->search.'%')->orWhere('phone','like','%'.$request->search.'%'))))
+            ->latest('sale_date')->latest('id')->paginate(100)->withQueryString();
+        return view('sales.index',['items'=>$items,'todayTotal'=>(float)Sale::whereDate('sale_date',today())->sum('total')]);
+    }
+    public function create(): View
+    {
+        return view('sales.form',['customers'=>Customer::where('is_active',true)->orderBy('name')->get(),'products'=>Product::with('brand')->where('is_active',true)->orderBy('name')->get()]);
+    }
+    public function store(Request $request, InventoryService $inventory): RedirectResponse
+    {
+        $data=$request->validate([
+            'customer_id'=>['nullable','exists:customers,id'],'sale_date'=>['required','date'],
+            'price_type'=>['required',Rule::in(['retail','wholesale'])],
+            'discount'=>['nullable','numeric','min:0'],'paid_amount'=>['nullable','numeric','min:0'],
+            'payment_method'=>['required',Rule::in(['Cash','Bank','JazzCash','Easypaisa','Other'])],
+            'note'=>['nullable','string','max:255'],'items'=>['required','array','min:1'],
+            'items.*.product_id'=>['required','exists:products,id'],'items.*.quantity'=>['required','integer','min:1'],'items.*.unit_price'=>['required','numeric','min:0'],
+        ]);
+        $rows=collect($data['items'])->groupBy(fn($i)=>$i['product_id'].'|'.$i['unit_price'])
+            ->map(fn($g)=>['product_id'=>(int)$g->first()['product_id'],'quantity'=>$g->sum('quantity'),'unit_price'=>(float)$g->first()['unit_price']])->values();
+        // Stock pehle check kar lo taake aadhi sale na bane
+        foreach($rows->groupBy('product_id') as $pid=>$g){
+            $p=Product::findOrFail($pid);
+            if($g->sum('quantity')>$p->current_stock) throw ValidationException::withMessages(['items'=>$p->name.' ka stock sirf '.$p->current_stock.' hai.']);
+        }
+        $subtotal=$rows->sum(fn($r)=>$r['quantity']*$r['unit_price']);
+        $discount=(float)($data['discount']??0); $paid=(float)($data['paid_amount']??0);
+        $total=round($subtotal-$discount,2);
+        if($total<0) throw ValidationException::withMessages(['discount'=>'Discount total se zyada hai.']);
+        if($paid>$total+0.001) throw ValidationException::withMessages(['paid_amount'=>'Paid amount total se zyada hai. Total: Rs '.number_format($total,2)]);
+        if(empty($data['customer_id']) && $paid<$total-0.001) throw ValidationException::withMessages(['customer_id'=>'Udhar (remaining) ke liye customer select karen. Walk-in par full payment len.']);
+
+        $sale=DB::transaction(function() use($data,$rows,$subtotal,$discount,$total,$paid,$request,$inventory){
+            $sale=Sale::create(['customer_id'=>$data['customer_id']??null,'user_id'=>$request->user()->id,'sale_date'=>$data['sale_date'],'price_type'=>$data['price_type'],'subtotal'=>$subtotal,'discount'=>$discount,'total'=>$total,'paid_amount'=>$paid,'payment_method'=>$data['payment_method'],'note'=>$data['note']??null]);
+            $prefix=Setting::get('invoice_prefix','INV-')?:'INV-';
+            $sale->update(['invoice_no'=>$prefix.str_pad((string)$sale->id,4,'0',STR_PAD_LEFT)]);
+            foreach($rows as $row){
+                $product=Product::findOrFail($row['product_id']);
+                $sale->items()->create($row+['cost_price'=>$product->purchase_price,'total'=>round($row['quantity']*$row['unit_price'],2)]);
+                $inventory->move($product,'remove',(int)$row['quantity'],'Sale '.$sale->invoice_no,$request->user(),'SALE-'.$sale->id);
+            }
+            return $sale;
+        });
+        return redirect()->route('sales.show',$sale)->with('success','Sale save ho gayi, stock kam ho gaya hai.');
+    }
+    public function show(Sale $sale): View { $sale->load(['customer','items.product.brand','user']); return view('sales.show',['item'=>$sale]); }
+    public function destroy(Request $request, Sale $sale, InventoryService $inventory): RedirectResponse
+    {
+        DB::transaction(function() use($request,$sale,$inventory){
+            foreach($sale->items as $item){
+                $inventory->move($item->product,'add',(int)$item->quantity,'Sale delete '.$sale->invoice_no,$request->user(),'SALE-DEL-'.$sale->id);
+            }
+            $sale->delete();
+        });
+        return redirect()->route('sales.index')->with('success','Sale delete ho gayi, stock wapas aa gaya hai.');
+    }
+}
