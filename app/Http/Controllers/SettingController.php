@@ -28,6 +28,8 @@ class SettingController extends Controller
             'company_name' => ['required', 'string', 'max:120'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
             'remove_logo' => ['nullable', 'boolean'],
+            'favicon' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg,ico', 'max:2048'],
+            'remove_favicon' => ['nullable', 'boolean'],
             'company_tagline' => ['nullable', 'string', 'max:160'],
             'company_address' => ['nullable', 'string', 'max:255'],
             'company_phone' => ['nullable', 'string', 'max:40'],
@@ -48,7 +50,15 @@ class SettingController extends Controller
             PublicUpload::delete(Setting::get('company_logo'));
             Setting::set('company_logo', PublicUpload::store($request->file('logo'), 'settings'));
         }
-        unset($data['logo'], $data['remove_logo']);
+        if ($request->boolean('remove_favicon')) {
+            PublicUpload::delete(Setting::get('company_favicon'));
+            Setting::set('company_favicon', '');
+        }
+        if ($request->hasFile('favicon')) {
+            PublicUpload::delete(Setting::get('company_favicon'));
+            Setting::set('company_favicon', PublicUpload::store($request->file('favicon'), 'settings'));
+        }
+        unset($data['logo'], $data['remove_logo'], $data['favicon'], $data['remove_favicon']);
 
         foreach ($data as $key => $value) {
             Setting::set($key, $value ?? '');

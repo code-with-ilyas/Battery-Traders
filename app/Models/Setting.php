@@ -53,14 +53,52 @@ class Setting extends Model
     }
 
     /**
-     * Favicon is always the Design 10 circle badge. An uploaded logo is
-     * usually a square/box image, so it must never become the favicon —
-     * otherwise the browser tab shows a box instead of the circle.
+     * Full logo for the login page: the Settings-uploaded logo wins,
+     * otherwise the Design 10 full logo (circle + name) is shown.
+     */
+    public static function fullLogoUrl(): string
+    {
+        try {
+            $logo = static::get('company_logo', '');
+        } catch (\Throwable) {
+            $logo = '';
+        }
+
+        return $logo ? asset($logo) : asset('images/logo.svg').'?v=design10';
+    }
+
+    /**
+     * Favicon comes from the Settings "Favicon Upload" option. Without an
+     * uploaded favicon the Design 10 circle badge is used. The uploaded
+     * company logo never becomes the favicon (it is usually square/box).
      * ?v=circle busts the browser cache of the old box icon.
      */
     public static function faviconUrl(): string
     {
-        return asset('images/favicon.svg').'?v=circle';
+        try {
+            $favicon = static::get('company_favicon', '');
+        } catch (\Throwable) {
+            $favicon = '';
+        }
+
+        return $favicon ? asset($favicon) : asset('images/favicon.svg').'?v=circle';
+    }
+
+    public static function faviconType(): string
+    {
+        try {
+            $favicon = (string) static::get('company_favicon', '');
+        } catch (\Throwable) {
+            $favicon = '';
+        }
+
+        return match (strtolower(pathinfo($favicon, PATHINFO_EXTENSION))) {
+            'png' => 'image/png',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'webp' => 'image/webp',
+            'ico' => 'image/x-icon',
+            default => 'image/svg+xml',
+        };
     }
 
     public static function defaults(): array
@@ -69,6 +107,7 @@ class Setting extends Model
             'software_name' => 'Sanan Battery Traders',
             'software_subtitle' => 'Battery Management System',
             'company_logo' => '',
+            'company_favicon' => '',
             'company_name' => 'Sanan Battery Traders',
             'company_tagline' => 'Battery Sales, Exchange & Warranty',
             'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',

@@ -308,4 +308,40 @@ class PhaseOneTest extends TestCase
         $this->get('/')->assertOk()->assertSee($logo, false);
         \App\Support\PublicUpload::delete($logo);
     }
+
+    public function test_login_logo_and_favicon_are_dynamic_from_settings(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->first();
+        $this->actingAs($admin)->get('/settings')->assertOk()
+            ->assertSee('Favicon Upload Karen')->assertSee('Browser Tab Icon');
+
+        $this->actingAs($admin)->put('/settings', [
+            'software_name' => 'Sanan Battery Traders',
+            'company_name' => 'Sanan Battery Traders',
+            'currency' => 'PKR', 'date_format' => 'd-m-Y', 'invoice_prefix' => 'INV-',
+            'tax_percent' => '0', 'default_warranty_months' => '12',
+            'logo' => \Illuminate\Http\UploadedFile::fake()->image('my-logo.png', 300, 300),
+            'favicon' => \Illuminate\Http\UploadedFile::fake()->image('my-favicon.png', 64, 64),
+        ])->assertRedirect('/settings')->assertSessionHas('success');
+
+        $logo = \App\Models\Setting::get('company_logo');
+        $favicon = \App\Models\Setting::get('company_favicon');
+        $this->assertNotEmpty($logo);
+        $this->assertNotEmpty($favicon);
+        $this->assertFileExists(public_path($favicon));
+
+        // Login page shows the uploaded logo (desktop + mobile) and favicon.
+        auth()->logout();
+        $html = $this->get('/login')->assertOk()->getContent();
+        $this->assertGreaterThanOrEqual(2, substr_count($html, $logo));
+        $this->assertStringContainsString('rel="icon" href="'.url($favicon).'" type="image/png"', $html);
+        $this->assertStringNotContainsString('images/logo.svg?v=design10', $html);
+
+        // Homepage and dashboard use the same uploaded favicon.
+        $this->get('/')->assertOk()->assertSee($favicon, false);
+        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee($favicon, false);
+
+        \App\Support\PublicUpload::delete($logo);
+        \App\Support\PublicUpload::delete($favicon);
+    }
 }

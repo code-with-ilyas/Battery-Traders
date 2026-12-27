@@ -14,12 +14,26 @@
         <img id="logoPreview" src="{{ \App\Models\Setting::logoUrl() }}" alt="Software Logo" style="width:84px;height:84px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
         <div style="min-width:220px;flex:1">
           <p style="color:#fff;font-weight:800;font-size:17px">{{ $settings['software_name'] }}</p>
-          <p style="color:#a7c4e2;font-size:12.5px;margin:3px 0 9px">Software ka logo yahan se change karen — sidebar, homepage aur browser tab mein nazar ayega. PNG/JPG/SVG, max 5 MB, square logo best hai.</p>
+          <p style="color:#a7c4e2;font-size:12.5px;margin:3px 0 9px">Software ka logo yahan se change karen — sidebar, homepage aur login page par nazar ayega. PNG/JPG/SVG, max 5 MB, square logo best hai.</p>
           @can('settings.edit')
           <label for="logo" style="display:inline-flex;align-items:center;gap:7px;background:#10b981;color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer">Logo Upload Karen</label>
           <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
           @if(!empty($settings['company_logo']))
             <label style="color:#a7c4e2;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;margin-left:12px;cursor:pointer"><input type="checkbox" name="remove_logo" value="1"> Logo remove (default SBT)</label>
+          @endif
+          @endcan
+        </div>
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#041a33,#06332e);border-radius:16px;padding:16px 20px;flex-wrap:wrap">
+        <img id="faviconPreview" src="{{ \App\Models\Setting::faviconUrl() }}" alt="Favicon" style="width:56px;height:56px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
+        <div style="min-width:220px;flex:1">
+          <p style="color:#fff;font-weight:800;font-size:17px">Favicon (Browser Tab Icon)</p>
+          <p style="color:#a7c4e2;font-size:12.5px;margin:3px 0 9px">Browser tab wala chota icon yahan se upload karen — login, homepage aur dashboard teeno par nazar ayega. PNG/SVG/ICO, max 2 MB, square/circle icon best hai. Upload na ho to default circle SBT icon ayega.</p>
+          @can('settings.edit')
+          <label for="favicon" style="display:inline-flex;align-items:center;gap:7px;background:#10b981;color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer">Favicon Upload Karen</label>
+          <input id="favicon" name="favicon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" class="hidden">
+          @if(!empty($settings['company_favicon']))
+            <label style="color:#a7c4e2;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;margin-left:12px;cursor:pointer"><input type="checkbox" name="remove_favicon" value="1"> Favicon remove (default circle SBT)</label>
           @endif
           @endcan
         </div>
@@ -54,5 +68,7 @@
 <script>
 var logoInput=document.getElementById('logo');
 if(logoInput){logoInput.addEventListener('change',function(e){var f=e.target.files[0];if(f){document.getElementById('logoPreview').src=URL.createObjectURL(f);}});}
+var faviconInput=document.getElementById('favicon');
+if(faviconInput){faviconInput.addEventListener('change',function(e){var f=e.target.files[0];if(f){document.getElementById('faviconPreview').src=URL.createObjectURL(f);}});}
 </script>
 @endsection

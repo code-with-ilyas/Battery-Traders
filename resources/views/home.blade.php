@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $settings['company_name'] }} — Battery Sales, Exchange & Warranty</title>
 <meta name="description" content="{{ $settings['company_name'] }} — new batteries, old battery exchange and warranty support in Peshawar.">
-<link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="image/svg+xml">
+<link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="{{ \App\Models\Setting::faviconType() }}">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white text-slate-900 antialiased">
