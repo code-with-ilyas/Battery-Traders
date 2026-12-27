@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\Product;
+use App\Models\Sale;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\View\View;
@@ -22,6 +24,9 @@ class DashboardController extends Controller
             'productsCount' => Product::count(),
             'totalStock' => (int) Product::sum('current_stock'),
             'stockValue' => (float) Product::selectRaw('SUM(current_stock*purchase_price) as v')->value('v'),
+            'todaySales' => (float) Sale::whereDate('sale_date', today())->sum('total'),
+            'todaySalesCount' => Sale::whereDate('sale_date', today())->count(),
+            'receivable' => Customer::all()->sum(fn ($c) => max($c->balance(), 0)),
             'lowStock' => Product::with('brand')->where('is_active', true)->whereColumn('current_stock', '<=', 'min_stock')->orderBy('current_stock')->limit(10)->get(),
         ]);
     }
