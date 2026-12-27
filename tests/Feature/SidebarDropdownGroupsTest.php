@@ -1,0 +1,75 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SidebarDropdownGroupsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_sidebar_related_links_dropdown_groups_design2(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+        preg_match('/<nav class="sb-nav.*?<\/nav>/s', $html, $nav);
+        $this->assertNotEmpty($nav);
+
+        // 6 dropdown groups, Design 2 Navy Group Card style.
+        $this->assertSame(6, substr_count($nav[0], 'data-sb-group>'));
+        $this->assertStringContainsString('.sb-group{background:rgba(255,255,255,.045)', $html);
+        $this->assertStringContainsString('.sb-chip{', $html);
+        foreach (['Products &amp; Stock', 'Suppliers &amp; Purchases', 'Customers &amp; Sales', 'Battery Services', 'Accounts', 'System'] as $group) {
+            $this->assertStringContainsString($group, $nav[0]);
+        }
+
+        // Dashboard akela upar, 17 links groups ke andar (Settings/My Profile sidebar me nahi).
+        $this->assertSame(17, substr_count($nav[0], 'class="nav-link'));
+        $this->assertStringNotContainsString('> My Profile</a>', $nav[0]);
+        $this->assertStringNotContainsString('> Settings</a>', $nav[0]);
+        // Top-right dropdown me dono links mojood hain.
+        preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
+        $this->assertStringContainsString('> My Profile</a>', $dd[0]);
+        $this->assertStringContainsString('> Settings</a>', $dd[0]);
+        // Mobile menu me bhi Settings link nahi (dropdown wala '> Settings' alag hai).
+        $this->assertSame(0, substr_count($html, '>Settings</a>'));
+        $this->assertLessThan(strpos($nav[0], 'Products &amp; Stock'), strpos($nav[0], 'Dashboard'));
+
+        // Dashboard par koi group khula nahi; accordion JS mojood hai.
+        $this->assertSame(0, substr_count($nav[0], 'sb-group open'));
+        $this->assertStringContainsString('data-sb-group-btn', $html);
+        $this->assertStringContainsString("querySelectorAll('[data-sb-group].open')", $html);
+
+        // Scrollbar hidden lekin scroll on, footer nahi.
+        $this->assertStringContainsString('.sb-nav{scrollbar-width:none', $html);
+        $this->assertStringContainsString('overflow-y-auto', $nav[0]);
+        preg_match('/<aside.*?<\/aside>/s', $html, $aside);
+        $this->assertStringNotContainsString('Logout', $aside[0]);
+
+        // Mobile menu mein bhi wahi grouping.
+        $this->assertSame(6, substr_count($html, '<details class="m-group" data-m-group>'));
+    }
+
+    public function test_active_page_group_opens_automatically(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        $html = $this->actingAs($admin)->get('/products')->assertOk()->getContent();
+
+        // Products page par sirf Products & Stock group khula hai.
+        $this->assertSame(1, substr_count($html, 'sb-group open'));
+        $openPos = strpos($html, 'sb-group open');
+        $groupPos = strpos($html, 'Products &amp; Stock');
+        $this->assertLessThan($groupPos, $openPos);
+        $this->assertStringContainsString('aria-expanded="true"', $html);
+    }
+}
