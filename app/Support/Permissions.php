@@ -41,7 +41,7 @@ class Permissions
                 'products.view', 'brands.view', 'categories.view', 'inventory.view',
                 'sales.view', 'sales.create', 'sales.return',
                 'exchanges.view', 'exchanges.create',
-                'warranty.view', 'warranty.create',
+                'warranty.view', 'warranty.create', 'warranty.claim',
                 'customers.view', 'customers.create', 'customers.edit', 'customers.payment',
             ],
             'Accountant' => [
