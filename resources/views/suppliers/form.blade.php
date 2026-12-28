@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title',$item->exists?'Edit Supplier':'Add Supplier') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Supplier':'Add Supplier' }}</h2><p class="form-sub">Supplier ki maloomat — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('suppliers.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Supplier':'Add Supplier' }}</h2><p class="form-sub">Supplier ki maloomat — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('suppliers.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save</button></div></div>
 
 <form method="POST" enctype="multipart/form-data" action="{{ $item->exists?route('suppliers.update',$item):route('suppliers.store') }}" id="mainForm" class="form-card form-grid form-cols-3">@csrf @if($item->exists)@method('PUT')@endif
 <div><label class="label">Supplier Name *</label><input name="name" value="{{ old('name',$item->name) }}" class="input" required></div>

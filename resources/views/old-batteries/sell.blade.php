@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title','Sell Old Battery') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">Sell Old Battery</h2><p class="form-sub">Sold amount likhen — profit/loss khud calculate hoga</p></div><div class="form-actions"><a href="{{ route('old-batteries.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Sold Karain</button></div></div>
+<div class="form-head"><div><h2 class="form-title">Sell Old Battery</h2><p class="form-sub">Sold amount likhen — profit/loss khud calculate hoga</p></div><div class="form-actions"><a href="{{ route('old-batteries.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Sold Karain</button></div></div>
 
 <div class="flex items-center gap-4 rounded-xl bg-slate-50 p-3"><x-image-thumb :url="$item->imageUrl()" :alt="$item->displayName()"/>
 <div><p class="font-bold text-slate-900">{{ $item->displayName() }} — {{ $item->condition }}</p>

@@ -1,4 +1,5 @@
 @extends('layouts.app') @section('title','Cash Book') @section('content')
+<div class="index-page">
 <div class="card mb-5 p-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-bold text-[#071f4d]">Cash Book — Din Ka Hisaab</h2><p class="text-sm text-slate-500">Date select karen, us din ka cash in, cash out aur net cash asal records se khud ayega.</p></div>
 <form method="GET" class="flex gap-2"><input type="date" name="date" value="{{ $date->toDateString() }}" class="input w-44" onchange="this.form.submit()"><a href="{{ route('cash-book.index') }}" class="btn-light btn-sm">Aaj</a></form></div></div>
 <div class="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -15,4 +16,5 @@
 @empty<tr><td colspan="5" class="td py-10 text-center text-slate-500">Is date par koi cash entry nahi hai.</td></tr>@endforelse
 </tbody><tfoot class="bg-slate-50 font-extrabold"><tr><td class="td" colspan="3">Total</td><td class="td text-right text-emerald-700">Rs {{ number_format($cashIn) }}</td><td class="td text-right text-red-600">Rs {{ number_format($cashOut) }}</td></tr>
 <tr><td class="td" colspan="3">Net Cash</td><td class="td text-right {{ $netCash<0?'text-red-600':'text-[#071f4d]' }}" colspan="2">Rs {{ number_format($netCash) }}</td></tr></tfoot></table></div></div>
+</div>
 @endsection

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Inventory')
 @section('content')
+<div class="index-page">
 <div class="grid gap-5" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
   @foreach([['Total Stock', $totalStock],['Stock Value', 'Rs '.number_format($stockValue)],['Low Stock Products', $lowCount]] as [$label,$value])
   <div class="card p-5"><p class="text-sm font-semibold text-slate-500">{{ $label }}</p><p class="mt-2 text-3xl font-extrabold text-[#071f4d]">{{ $value }}</p></div>
@@ -71,5 +72,6 @@
     @empty<tr><td colspan="8" class="td py-8 text-center text-slate-500">Abhi koi stock history nahi.</td></tr>@endforelse
     </tbody></table></div>
   <div class="border-t border-slate-200 p-4">{{ $history->links() }}</div>
+</div>
 </div>
 @endsection

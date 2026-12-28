@@ -1,6 +1,7 @@
 @extends('layouts.app') @section('title','Warranty Card') @section('content')
+<div class="show-page">
 <style>@media print{body *{visibility:hidden}#warranty-card,#warranty-card *{visibility:visible}#warranty-card{position:absolute;inset:0;margin:24px;box-shadow:none!important}}</style>
-<div class="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-extrabold text-[#071f4d]">Warranty — {{ $item->displayProduct() }}</h2><p class="text-sm text-slate-500">{{ $item->displayCustomer() }} • {{ $item->statusLabel() }} • Expiry {{ $item->expiry_date?->format('d-m-Y') }}</p></div>
+<div class="show-head"><div><h2 class="text-xl font-extrabold text-[#071f4d]">Warranty — {{ $item->displayProduct() }}</h2><p class="text-sm text-slate-500">{{ $item->displayCustomer() }} • {{ $item->statusLabel() }} • Expiry {{ $item->expiry_date?->format('d-m-Y') }}</p></div>
 <div class="flex gap-2"><a href="{{ route('warranties.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left"/> Back</a>@can('warranty.create')<a href="{{ route('warranties.edit',$item) }}" class="btn-light btn-sm"><x-btn-icon name="pencil"/> Edit</a>@endcan<button onclick="window.print()" class="btn-primary btn-sm"><x-btn-icon name="photo"/> Print Warranty Card</button></div></div>
 
 <div id="warranty-card" class="card overflow-hidden shadow-sm">
@@ -47,5 +48,6 @@
 @endcan
 </div></td></tr>
 @empty<tr><td colspan="6" class="td py-10 text-center text-slate-500">Abhi tak koi claim nahi hai.</td></tr>@endforelse</tbody></table></div></div>
+</div>
 </div>
 @endsection

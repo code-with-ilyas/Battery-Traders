@@ -2,7 +2,7 @@
 @section('title', $item->exists ? 'Edit Brand' : 'Add Brand')
 @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $item->exists ? 'Edit Brand' : 'Add Brand' }}</h2><p class="form-sub">Brand ki maloomat aur image — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('brands.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $item->exists ? 'Edit Brand' : 'Add Brand' }}</h2><p class="form-sub">Brand ki maloomat aur image — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('brands.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
 
   
   <form method="POST" enctype="multipart/form-data" action="{{ $item->exists ? route('brands.update', $item) : route('brands.store') }}" id="mainForm" class="form-card form-grid form-cols-2">

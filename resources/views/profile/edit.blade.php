@@ -12,7 +12,7 @@
   .pf-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(52,211,153,.45);border-radius:9999px;padding:3px 11px;font-size:12px;font-weight:700;margin-top:8px}
 </style>
 <div class="form-page">
-  <div class="form-head"><div><h2 class="form-title">My Profile</h2><p class="form-sub">Apni maloomat aur photo — sab ek hi screen par, scroll nahi</p></div><div class="form-actions"><a href="{{ route('dashboard') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="profileForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Changes</button></div></div>
+  <div class="form-head"><div><h2 class="form-title">My Profile</h2><p class="form-sub">Apni maloomat aur photo — sab ek hi screen par, scroll nahi</p></div><div class="form-actions"><a href="{{ route('dashboard') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="profileForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Changes</button></div></div>
   <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" id="profileForm">
     @csrf @method('PUT')
     <div class="pf-head">

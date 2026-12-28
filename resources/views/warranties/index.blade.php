@@ -1,4 +1,5 @@
 @extends('layouts.app') @section('title','Warranty') @section('content')
+<div class="index-page">
 <div class="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">Active Warranty</p><p class="mt-1 text-3xl font-extrabold text-emerald-700">{{ $activeCount }}</p></div>
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">Expiring Soon (30 din)</p><p class="mt-1 text-3xl font-extrabold text-amber-600">{{ $expiringSoonCount }}</p></div>
@@ -22,4 +23,5 @@
 @can('warranty.approve')<form method="POST" action="{{ route('warranties.destroy',$item) }}" onsubmit="return confirm('Warranty delete karen? Claims bhi delete ho jayenge.')">@csrf @method('DELETE')<button class="icon-btn danger" title="Delete"><x-btn-icon name="trash"/></button></form>@endcan
 </div></td></tr>
 @empty<tr><td colspan="9" class="td py-10 text-center text-slate-500">Koi warranty nahi mili. Add Warranty se pehli warranty register karen.</td></tr>@endforelse</tbody></table></div><div class="border-t border-slate-200 p-4">{{ $items->links() }}</div></div>
+</div>
 @endsection

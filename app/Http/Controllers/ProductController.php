@@ -16,7 +16,6 @@ class ProductController extends Controller {
      ->where('name','like','%'.$request->search.'%')
      ->orWhere('model','like','%'.$request->search.'%')
      ->orWhere('sku','like','%'.$request->search.'%')
-     ->orWhere('barcode','like','%'.$request->search.'%')
      ->orWhereHas('brand',fn($b)=>$b->where('name','like','%'.$request->search.'%'))))
    ->when($request->filled('brand_id'), fn($q)=>$q->where('brand_id',$request->brand_id))
    ->when($request->filled('category_id'), fn($q)=>$q->where('category_id',$request->category_id))
@@ -80,7 +79,6 @@ class ProductController extends Controller {
    'technology'=>['nullable','string','max:100'],
    'specifications'=>['nullable','string'],
    'sku'=>['nullable','string','max:100',Rule::unique('products','sku')->ignore($product?->id)],
-   'barcode'=>['nullable','string','max:100',Rule::unique('products','barcode')->ignore($product?->id)],
    'serial_tracking'=>['boolean'],
    'purchase_price'=>['required','numeric','min:0'],
    'retail_price'=>['required','numeric','min:0'],

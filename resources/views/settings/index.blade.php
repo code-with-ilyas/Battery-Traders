@@ -2,7 +2,7 @@
 @section('title', 'Settings')
 @section('content')
 <div class="form-page">
-  <div class="form-head"><div><h2 class="form-title">Company Settings</h2><p class="form-sub">Ye maloomat homepage, invoices aur reports par nazar ati hain — sab ek hi screen par</p></div>@can('settings.edit')<div class="form-actions"><a href="{{ route('dashboard') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="settingsForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Settings</button></div>@endcan</div>
+  <div class="form-head"><div><h2 class="form-title">Company Settings</h2><p class="form-sub">Ye maloomat homepage, invoices aur reports par nazar ati hain — sab ek hi screen par</p></div>@can('settings.edit')<div class="form-actions"><a href="{{ route('dashboard') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="settingsForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Settings</button></div>@endcan</div>
     @cannot('settings.edit')
       <p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Aap settings dekh sakte hain, change sirf Super Admin kar sakta hai.</p>
     @endcannot

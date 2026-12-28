@@ -19,7 +19,6 @@ class InventoryController extends Controller
             ->when($request->filled('search'), fn ($q) => $q->where(fn ($w) => $w
                 ->where('name', 'like', '%'.$request->search.'%')
                 ->orWhere('sku', 'like', '%'.$request->search.'%')
-                ->orWhere('barcode', 'like', '%'.$request->search.'%')
                 ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', '%'.$request->search.'%'))
                 ->orWhereHas('category', fn ($c) => $c->where('name', 'like', '%'.$request->search.'%'))))
             ->when($request->filter === 'low', fn ($q) => $q->where('is_active', true)->whereColumn('current_stock', '<=', 'min_stock'))

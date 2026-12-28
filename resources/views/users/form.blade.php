@@ -2,7 +2,7 @@
 @section('title', $user->exists ? 'Edit User' : 'Add User')
 @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $user->exists ? 'Edit User' : 'Add User' }}</h2><p class="form-sub">User ki maloomat aur role — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('users.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $user->exists ? 'Edit User' : 'Add User' }}</h2><p class="form-sub">User ki maloomat aur role — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('users.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
 
   <form method="POST" action="{{ $user->exists ? route('users.update', $user) : route('users.store') }}" id="mainForm" class="form-card form-grid form-cols-3">
     @csrf @if($user->exists)@method('PUT')@endif

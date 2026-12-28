@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title',$item->exists?'Edit Expense':'Add Expense') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Expense':'Add Expense' }}</h2><p class="form-sub">Kharcha likhen — category, date aur amount lazmi hai. Receipt ki image bhi laga sakte hain.</p></div><div class="form-actions"><a href="{{ route('expenses.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Expense</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Expense':'Add Expense' }}</h2><p class="form-sub">Kharcha likhen — category, date aur amount lazmi hai. Receipt ki image bhi laga sakte hain.</p></div><div class="form-actions"><a href="{{ route('expenses.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Expense</button></div></div>
 
 <form method="POST" enctype="multipart/form-data" action="{{ $item->exists?route('expenses.update',$item):route('expenses.store') }}" id="mainForm" class="form-card form-grid form-cols-3">@csrf @if($item->exists)@method('PUT')@endif
 <div class="grid gap-4 sm:grid-cols-2">

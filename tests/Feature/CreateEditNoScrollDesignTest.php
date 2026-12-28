@@ -55,7 +55,7 @@ class CreateEditNoScrollDesignTest extends TestCase
             $html = $this->actingAs($admin)->get($url)->assertOk()->getContent();
             // Design 1 shell + no-scroll CSS
             $this->assertStringContainsString('form-page', $html, $url);
-            $this->assertStringContainsString('main:has(.form-page){height:calc(100dvh - 66px);overflow:hidden', $html, $url);
+            $this->assertStringContainsString('main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden', $html, $url);
             // Buttons top-right: form-head ke andar red Cancel pehle, phir Save
             preg_match('/<div class="form-head">.*?<\/div><\/div>/s', $html, $head);
             $this->assertNotEmpty($head, $url);

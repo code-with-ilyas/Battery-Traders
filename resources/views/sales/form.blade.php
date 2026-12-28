@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">POS Sale</h2><p class="form-sub">Walk-in ya customer select karen, product search karke add karen — total khud ban jayega, stock auto kam hoga.</p></div><div class="form-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Sale</button></div></div>
+<div class="form-head"><div><h2 class="form-title">POS Sale</h2><p class="form-sub">Walk-in ya customer select karen, product search karke add karen — total khud ban jayega, stock auto kam hoga.</p></div><div class="form-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Sale</button></div></div>
 
 @if($products->isEmpty())<div class="form-span-all rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Pehle product banayen. <a class="underline" href="{{ route('products.create') }}">Add Product</a></div>@endif
 <form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="form-card form-grid form-cols-3">@csrf

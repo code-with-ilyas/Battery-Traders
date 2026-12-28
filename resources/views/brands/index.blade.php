@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Brands')
 @section('content')
+<div class="index-page">
 <div class="card overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5">
     <div><h2 class="font-bold text-[#071f4d]">Brands</h2><p class="text-sm text-slate-500">Battery brands yahan manage karen.</p></div>
@@ -27,5 +28,6 @@
     @empty<tr><td colspan="6" class="td py-10 text-center text-slate-500">Koi brand nahi mila.</td></tr>@endforelse
     </tbody></table></div>
   <div class="border-t border-slate-200 p-4">{{ $items->links() }}</div>
+</div>
 </div>
 @endsection
