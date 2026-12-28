@@ -156,6 +156,21 @@
   .pos-side-actions{display:flex;gap:8px}
   .pos-side-actions .btn-cancel-red{flex:1;padding:.7rem .9rem;font-size:.9rem}
   .pos-save{flex:1.4;justify-content:center;padding:.7rem .9rem;font-size:.95rem;font-weight:800}
+  /* POS side Style 3 White Minimal: sirf side area, colors same navy/emerald */
+  .pos-side-style3{background:#fff;border:1px solid #e2e8f0;border-left:7px solid #059669;border-radius:4px 18px 18px 4px}
+  .pos-side-style3 .pos-side-scroll{gap:13px;padding:18px 18px 8px}
+  .pos-side-title{font-size:23px;font-weight:900;color:#071f4d;line-height:1.15;margin:0 0 2px}
+  .pos-side-style3 .label{font-size:14px;font-weight:800;color:#071f4d;margin-bottom:2px}
+  .pos-side-style3 .pos-side-scroll .input{border:0;border-bottom:2px solid #cbd5e1;border-radius:0;background:transparent;box-shadow:none;padding:7px 2px 8px;font-size:15.5px;font-weight:600;color:#0f172a}
+  .pos-side-style3 .pos-side-scroll .input:focus{outline:none;border-bottom-color:#059669;box-shadow:none}
+  .pos-side-style3 .pos-pay-big .label{font-size:15px}
+  .pos-side-style3 .pos-pay-big .input{border-bottom:3px solid #059669;font-size:18px;font-weight:900;padding:8px 2px 9px}
+  .pos-side-style3 .pos-side-pay{border-top:0;background:#fff;padding:8px 18px 18px;gap:14px}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar{border:0;border-top:2px solid #cbd5e1;border-radius:0;background:#fff;padding:14px 2px 2px;gap:9px}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar span{font-size:14.5px;font-weight:800;color:#64748b}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:20px;font-weight:900}
+  .pos-side-style3 .pos-side-actions{gap:10px;margin-top:2px}
+  .pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:12px;padding:.85rem .9rem;font-size:1rem;font-weight:900}
   @media (max-width:1023px){main:has(.pos-jalil){height:auto;overflow:visible}body:has(.pos-jalil){overflow:auto}.pos-jalil{grid-template-columns:1fr;height:auto}.pos-cart80 .pos-cart{min-height:260px}.pos-side-scroll{overflow:visible}}
   @media (max-width:1023px){.pos-top,.pos-payrow{grid-template-columns:1fr}.pos-totalsbar{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-cart{min-height:220px}}
   @media (min-width:640px){

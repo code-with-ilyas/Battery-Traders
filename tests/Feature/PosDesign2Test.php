@@ -12,7 +12,8 @@ class PosDesign2Test extends TestCase {
   $brand=Brand::create(['name'=>'Power Plus']); $cat=Category::create(['name'=>'Car Battery']);
   Product::create(['name'=>'Pronix P255','model'=>'P255','brand_id'=>$brand->id,'category_id'=>$cat->id,'sku'=>'SBT-255','purchase_price'=>20000,'retail_price'=>25000,'wholesale_price'=>24000,'current_stock'=>12]);
   $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
-   ->assertSee('pos-jalil',false)->assertSee('pos-cart80',false)->assertSee('pos-side20',false)->assertSee('pos-cart',false)
+   ->assertSee('pos-jalil',false)->assertSee('pos-cart80',false)->assertSee('pos-side20',false)->assertSee('pos-side-style3',false)->assertSee('pos-cart',false)
+   ->assertSee('pos-side-title',false)->assertSee('Payment')
    ->assertSee('pos-pay-big',false)->assertSee('pos-totalsbar',false)->assertDontSee('pos-shell',false)->assertDontSee('Add Product')
    ->assertSee('Product Search')->assertSee('product-combo',false)->assertSee('Pronix P255')
    ->assertSee('Walk-in Customer')->assertSee('Price Type')->assertSee('Sale Date')
