@@ -1,0 +1,40 @@
+
+{{-- Same-to-same invoice print sheet (Sale + Claim) — screen par hidden, print par sirf ye --}}
+<style>
+.inv-print{display:none}
+@media print{
+ body *{visibility:hidden!important}
+ .inv-print,.inv-print *{visibility:visible!important}
+ .inv-print{display:block!important;position:absolute;inset:0;padding:18px 22px;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}
+ @page{size:A4;margin:8mm}
+}
+.inv-head{display:flex;align-items:center;gap:18px;border-bottom:3px solid #0a3d91;padding-bottom:10px}
+.inv-logo{width:120px;height:86px;object-fit:contain}
+.inv-title{flex:1;text-align:center}
+.inv-title h1{margin:0;font-size:34px;letter-spacing:1px;color:#07306e;font-weight:900}
+.inv-title h1 span{color:#5aa617}
+.inv-title p{margin:2px 0 0;letter-spacing:6px;color:#5aa617;font-weight:700;font-size:13px}
+.inv-battery{font-size:44px}
+.inv-contact{display:flex;gap:14px;margin:12px 0}
+.inv-contact div{flex:1;border:1px solid #cbd5e1;border-radius:14px;padding:8px 14px;font-size:13px;background:#f8fafc}
+.inv-contact b{color:#07306e}
+.inv-band{background:linear-gradient(90deg,#07306e,#0a4d8c,#07306e);color:#fff;text-align:center;font-size:22px;font-weight:900;letter-spacing:2px;padding:8px;margin:10px 0 14px;clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%)}
+.inv-meta{display:flex;gap:16px;margin-bottom:14px}
+.inv-meta table{border-collapse:collapse;font-size:13px}
+.inv-meta .box{border:1px solid #94a3b8;border-radius:10px;padding:10px 14px}
+.inv-meta .grow{flex:1}
+.inv-meta td{padding:2px 8px 2px 0}
+.inv-meta td:first-child{font-weight:700}
+.inv-table{width:100%;border-collapse:collapse;font-size:13px}
+.inv-table th{background:#07306e;color:#fff;padding:8px;border:1px solid #07306e;text-align:center}
+.inv-table td{padding:7px 8px;border:1px solid #cbd5e1}
+.inv-table .num{text-align:right}
+.inv-table .ctr{text-align:center}
+.inv-words{border:1px solid #cbd5e1;border-top:0;padding:8px;font-size:13px}
+.inv-totals{margin-left:auto;width:340px;border-collapse:collapse;font-size:13px;margin-top:16px}
+.inv-totals td{border:1px solid #cbd5e1;padding:7px 10px}
+.inv-totals td:last-child{text-align:right;font-weight:700}
+.inv-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:70px;font-size:12px}
+.inv-foot .sign{border-top:1px solid #111;padding-top:6px;width:190px;text-align:center;font-weight:700}
+.inv-note{flex:1;text-align:center;padding:0 24px;direction:rtl;font-size:13px;line-height:1.9}
+</style>

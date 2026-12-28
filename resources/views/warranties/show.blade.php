@@ -2,7 +2,7 @@
 <div class="show-page">
 <style>@media print{body *{visibility:hidden}#warranty-card,#warranty-card *{visibility:visible}#warranty-card{position:absolute;inset:0;margin:24px;box-shadow:none!important}}</style>
 <div class="show-head"><div><h2 class="text-xl font-extrabold text-[#071f4d]">Warranty — {{ $item->displayProduct() }}</h2><p class="text-sm text-slate-500">{{ $item->displayCustomer() }} • {{ $item->statusLabel() }} • Expiry {{ $item->expiry_date?->format('d-m-Y') }}</p></div>
-<div class="flex gap-2"><a href="{{ route('warranties.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left"/> Back</a>@can('warranty.create')<a href="{{ route('warranties.edit',$item) }}" class="btn-light btn-sm"><x-btn-icon name="pencil"/> Edit</a>@endcan<button onclick="window.print()" class="btn-primary btn-sm"><x-btn-icon name="photo"/> Print Warranty Card</button></div></div>
+<div class="flex gap-2"><a href="{{ route('warranties.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left"/> Back</a>@can('warranty.create')<a href="{{ route('warranties.edit',$item) }}" class="btn-light btn-sm"><x-btn-icon name="pencil"/> Edit</a>@endcan<button onclick="window.print()" class="btn-light btn-sm"><x-btn-icon name="photo"/> Print Warranty Card</button><button onclick="printClaimInvoice()" class="btn-primary btn-sm"><x-btn-icon name="photo"/> Print Claim Invoice</button></div></div>
 
 <div id="warranty-card" class="card overflow-hidden shadow-sm">
   <div class="flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-[#071f4d] to-emerald-800 p-6 text-white">
@@ -50,4 +50,33 @@
 @empty<tr><td colspan="6" class="td py-10 text-center text-slate-500">Abhi tak koi claim nahi hai.</td></tr>@endforelse</tbody></table></div></div>
 </div>
 </div>
+
+@include('partials.invoice-print-style')
+<style>@media print{body.printing-claim #warranty-card,body.printing-claim #warranty-card *{visibility:hidden!important}body:not(.printing-claim) #claim-invoice-print,body:not(.printing-claim) #claim-invoice-print *{visibility:hidden!important;display:none!important}}</style>
+<script>function printClaimInvoice(){document.body.classList.add('printing-claim');window.print();setTimeout(function(){document.body.classList.remove('printing-claim')},500);}</script>
+<div class="inv-print" id="claim-invoice-print">
+ @include('partials.invoice-print-header')
+ <div class="inv-band">CLAIM INVOICE</div>
+ <div class="inv-meta">
+  <div class="box grow"><table>
+   <tr><td>Customer:</td><td><b>{{ strtoupper($item->displayCustomer()) }}</b></td></tr>
+   <tr><td>Bill Address:</td><td>{{ strtoupper($item->customer?->address ?? '') }}</td></tr>
+   <tr><td>Ref / DC No:</td><td>{{ $item->invoice_no }}</td></tr>
+   <tr><td>Mob No:</td><td>{{ $item->displayPhone() }}</td></tr>
+  </table></div>
+  <div class="box"><table>
+   <tr><td>Claim Invoice No:</td><td>{{ $item->invoice_no ?: 'IV-'.str_pad($item->id,4,'0',STR_PAD_LEFT) }}</td></tr>
+   <tr><td>Date:</td><td>{{ strtoupper(now()->format('d-M-Y')) }}</td></tr>
+   <tr><td>Time:</td><td>{{ now()->format('h:i:s A') }}</td></tr>
+   <tr><td>Salesman:</td><td>{{ auth()->user()?->name }}</td></tr>
+  </table></div>
+ </div>
+ <table class="inv-table"><thead><tr><th>S.no</th><th>Quantity</th><th>Products</th><th>Total Battery</th><th>Claim Issue</th><th>Remaining</th></tr></thead><tbody>
+ @forelse($item->claims as $claim)<tr><td class="ctr">{{ $loop->iteration }}</td><td class="ctr">1</td><td>{{ strtoupper($item->displayProduct()) }}</td><td class="ctr">1</td><td>{{ $claim->problem }} ({{ $claim->statusLabel() }})</td><td></td></tr>
+ @empty<tr><td class="ctr">1</td><td class="ctr">1</td><td>{{ strtoupper($item->displayProduct()) }}</td><td class="ctr">1</td><td></td><td></td></tr>@endforelse
+ <tr><td colspan="6" style="text-align:center"><b>Items: {{ max(1,$item->claims->count()) }}</b></td></tr>
+ </tbody></table>
+ @include('partials.invoice-print-footer')
+</div>
+
 @endsection

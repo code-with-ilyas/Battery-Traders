@@ -392,4 +392,24 @@ document.querySelectorAll('[data-m-group]').forEach(function(d){
   });
 });
 </script>
+
+<script>
+/* Poori software: Enter = next field (form waqt se pehle submit nahi hoga) */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter')return;
+ var t=e.target;
+ if(!t||!t.matches||!t.matches('input,select'))return;
+ var type=(t.getAttribute('type')||'text').toLowerCase();
+ if(['submit','button','checkbox','radio','file','hidden','image','reset'].indexOf(type)>-1)return;
+ e.preventDefault();
+ var scope=t.form||document;
+ var fields=Array.prototype.filter.call(scope.querySelectorAll('input,select,textarea,button[type="submit"],button:not([type])'),function(el){
+  var ty=(el.getAttribute('type')||'').toLowerCase();
+  return !el.disabled&&el.offsetParent!==null&&['hidden','checkbox','radio','file'].indexOf(ty)===-1;
+ });
+ var i=fields.indexOf(t);
+ var next=fields[i+1];
+ if(next){next.focus();if(next.select&&next.tagName==='INPUT')next.select();}
+});
+</script>
 </body></html>

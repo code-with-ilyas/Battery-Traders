@@ -6,4 +6,45 @@
 @if($item->oldBattery)<div class="flex flex-wrap items-center gap-4 border-t border-emerald-100 bg-emerald-50/60 p-5"><x-image-thumb :url="$item->oldBattery->imageUrl()" :alt="$item->oldBattery->displayName()"/><div><p class="font-bold text-[#071f4d]">Old Battery Exchange: {{ $item->oldBattery->displayName() }} — {{ $item->oldBattery->condition }}</p><p class="text-sm text-slate-600">Qty {{ $item->oldBattery->quantity }}{{ $item->oldBattery->plates?' • '.$item->oldBattery->plates:'' }}{{ $item->oldBattery->weight?' • '.rtrim(rtrim(number_format($item->oldBattery->weight,2),'0'),'.').' kg':'' }} • Value Rs {{ number_format($item->oldBattery->exchange_value) }} • {{ $item->oldBattery->isSold()?'Sold Rs '.number_format($item->oldBattery->sold_amount):'Old stock mein hai' }}</p></div></div>@endif
 <div class="border-t border-slate-200 bg-slate-50 p-5 text-right"><span class="font-semibold text-slate-500">Remaining: </span><span class="text-xl font-extrabold {{ $item->remaining()>0?'text-red-600':'text-emerald-700' }}">Rs {{ number_format($item->remaining()) }}</span>@if($item->note)<p class="mt-1 text-sm text-slate-500">{{ $item->note }}</p>@endif</div></div>
 </div>
+
+@include('partials.invoice-print-style')
+@php
+ $gross=(float)$item->subtotal-(float)$item->discount;
+ $bank=str_contains(strtolower((string)$item->payment_method),'bank')?(float)$item->paid_amount:0;
+ $received=(float)$item->paid_amount-$bank;
+ $previous=$item->customer?round($item->customer->balance()-$item->remaining(),2):0;
+ $remaining=round($previous+$gross-(float)$item->exchange_value-(float)$item->paid_amount,2);
+@endphp
+<div class="inv-print" id="sale-invoice-print">
+ @include('partials.invoice-print-header')
+ <div class="inv-band">SALE INVOICE</div>
+ <div class="inv-meta">
+  <div class="box grow"><table>
+   <tr><td>Customer:</td><td><b>{{ strtoupper($item->customerName()) }}</b></td></tr>
+   <tr><td>Bill Address:</td><td>{{ strtoupper($item->customer?->address ?? '') }}</td></tr>
+   <tr><td>Ret / DC No:</td><td></td></tr>
+   <tr><td>Mob No:</td><td>{{ $item->customer?->whatsapp ?: $item->customer?->phone }}</td></tr>
+  </table></div>
+  <div class="box"><table>
+   <tr><td>Invoice No:</td><td>{{ $item->invoice_no ?: 'IV-'.str_pad($item->id,4,'0',STR_PAD_LEFT) }}</td></tr>
+   <tr><td>Date:</td><td>{{ strtoupper($item->sale_date->format('d-M-Y')) }}</td></tr>
+   <tr><td>Time:</td><td>{{ $item->created_at?->format('h:i:s A') }}</td></tr>
+   <tr><td>Salesman:</td><td>{{ $item->user?->name }}</td></tr>
+  </table></div>
+ </div>
+ <table class="inv-table"><thead><tr><th>Sr #</th><th>Product Name</th><th>Brand</th><th>Qty</th><th>Unit Price (PKR)</th><th>Gross Amount (PKR)</th></tr></thead><tbody>
+ @foreach($item->items as $row)<tr><td class="ctr">{{ $loop->iteration }}</td><td>{{ strtoupper($row->product->model ?: $row->product->name) }}</td><td>{{ strtoupper($row->product->brand?->name ?? '') }}</td><td class="ctr">{{ $row->quantity }}</td><td class="num">{{ number_format($row->unit_price,2) }}</td><td class="num">{{ number_format($row->total,2) }}</td></tr>@endforeach
+ </tbody></table>
+ <div class="inv-words"><b>Amount in Words:</b> {{ \App\Support\AmountInWords::make($gross) }}</div>
+ <table class="inv-totals">
+  <tr><td>Total amount</td><td>{{ number_format($gross,2) }}</td></tr>
+  <tr><td>Previous amount</td><td>{{ number_format($previous,2) }}</td></tr>
+  <tr><td>Scrap rate</td><td>{{ number_format($item->exchange_value,2) }}</td></tr>
+  <tr><td>Received amount</td><td>{{ number_format($received,2) }}</td></tr>
+  <tr><td>Bank amount</td><td>{{ number_format($bank,2) }}</td></tr>
+  <tr><td><b>Remaining Amount</b></td><td>{{ number_format($remaining,2) }}</td></tr>
+ </table>
+ @include('partials.invoice-print-footer')
+</div>
+
 @endsection
