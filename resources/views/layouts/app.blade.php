@@ -182,6 +182,16 @@
   .scroll-page thead th{position:sticky;top:0;background:#071f4d!important;color:#fff!important;z-index:3}
   .scroll-page tbody tr:nth-child(even){background:#f8fafc}
   .scroll-page tbody tr:hover{background:#ecfdf5}
+  /* Cash Book Design 7 Floating Rounded: white rounded cards, scroll allowed */
+  .cashbook-page .page-head{background:#fff;color:#0f172a;border-left:8px solid #10b981;border-radius:18px;box-shadow:0 10px 26px rgba(7,31,77,.10)}
+  .cashbook-page .page-head h2{color:#0f172a}
+  .cashbook-page .page-head p{color:#64748b}
+  .cashbook-page .stat-card,.cashbook-page .filter-card{border-radius:18px;box-shadow:0 10px 26px rgba(7,31,77,.08)}
+  .cashbook-page .table-card{border-radius:18px;box-shadow:0 10px 26px rgba(7,31,77,.08)}
+  .btn-whatsapp{display:inline-flex;align-items:center;gap:6px;background:#25d366;border:1px solid #1eb85a;color:#fff;font-weight:800;border-radius:10px;padding:8px 16px;font-size:13px;text-decoration:none}
+  .btn-whatsapp:hover{background:#1eb85a;color:#fff}
+  .icon-btn.whatsapp{background:#e9fbeF;border-color:#25d366;color:#128c4a}
+  @media print{.cashbook-page .no-print{display:none!important}}
   @media print{.index-page,.show-page,.scroll-page{height:auto!important;display:block}main:has(.index-page,.show-page){height:auto!important;overflow:visible!important}}
   @media (max-width:639px){
     .form-actions{margin-left:0;width:100%}
