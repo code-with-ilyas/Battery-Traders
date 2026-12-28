@@ -1,9 +1,11 @@
 @extends('layouts.app')
 @section('title', $product->exists ? 'Edit Product' : 'Add Product')
 @section('content')
-<div class="card mx-auto max-w-4xl p-6">
-  <h2 class="font-bold text-[#071f4d]">{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h2>
-  <form method="POST" enctype="multipart/form-data" action="{{ $product->exists ? route('products.update', $product) : route('products.store') }}" class="mt-5 grid gap-4 sm:grid-cols-2">
+<div class="form-page">
+<div class="form-head"><div><h2 class="form-title">{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h2><p class="form-sub">Naya product add karen — sare fields ek hi screen par, scroll nahi</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save Product</button></div></div>
+
+  
+  <form method="POST" enctype="multipart/form-data" action="{{ $product->exists ? route('products.update', $product) : route('products.store') }}" id="mainForm" class="form-card form-grid form-cols-4">
     @csrf @if($product->exists)@method('PUT')@endif
     <div><label class="label">Product Name *</label><input name="name" value="{{ old('name', $product->name) }}" class="input" required></div>
     <div><label class="label">Model</label><input name="model" value="{{ old('model', $product->model) }}" class="input"></div>
@@ -21,10 +23,10 @@
     <div><label class="label">Minimum Stock Level</label><input type="number" min="0" name="min_stock" value="{{ old('min_stock', $product->min_stock ?? 0) }}" class="input"></div>
     <div><label class="label">Warranty (Months)</label><input type="number" min="0" name="warranty_months" value="{{ old('warranty_months', $product->warranty_months ?? 0) }}" class="input"></div>
     @unless($product->exists)<div><label class="label">Opening Stock</label><input type="number" min="0" name="opening_stock" value="{{ old('opening_stock', 0) }}" class="input"></div>@endunless
+    <div class="form-span-3"><label class="label">Specifications</label><textarea name="specifications" rows="2" class="input">{{ old('specifications', $product->specifications) }}</textarea></div>
     <x-image-field label="Product Image" :url="$product->imageUrl()" :alt="$product->name" />
-    <div class="sm:col-span-2"><label class="label">Specifications</label><textarea name="specifications" rows="3" class="input">{{ old('specifications', $product->specifications) }}</textarea></div>
     <label class="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->exists ? $product->is_active : true)) class="h-4 w-4 accent-emerald-600"> Active</label>
-    <div class="flex gap-2 pt-2 sm:col-span-2"><button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save Product</button><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="x" /> Cancel</a></div>
+    
   </form>
 </div>
 @endsection

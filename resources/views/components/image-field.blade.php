@@ -1,5 +1,5 @@
 @props(['label', 'url' => null, 'alt' => '', 'fit' => 'cover'])
-<div class="img-field">
+<div class="img-field {{ $attributes->get('class') }}">
   <label class="label">{{ $label }}</label>
   <label class="img-box" data-image-box title="Image choose karen">
     <input type="file" name="image" accept="image/*" data-image-input aria-label="{{ $label }}">

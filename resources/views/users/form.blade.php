@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('title', $user->exists ? 'Edit User' : 'Add User')
 @section('content')
-<div class="card mx-auto max-w-2xl p-6">
-  <form method="POST" action="{{ $user->exists ? route('users.update', $user) : route('users.store') }}" class="space-y-4">
+<div class="form-page">
+<div class="form-head"><div><h2 class="form-title">{{ $user->exists ? 'Edit User' : 'Add User' }}</h2><p class="form-sub">User ki maloomat aur role — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('users.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
+
+  <form method="POST" action="{{ $user->exists ? route('users.update', $user) : route('users.store') }}" id="mainForm" class="form-card form-grid form-cols-3">
     @csrf @if($user->exists)@method('PUT')@endif
     <div><label class="label">Name</label><input name="name" value="{{ old('name', $user->name) }}" required class="input"></div>
     <div class="grid gap-4 sm:grid-cols-2">
@@ -18,7 +20,7 @@
         @foreach($roles as $role)<option value="{{ $role }}" @selected(old('role', $user->getRoleNames()->first()) === $role)>{{ $role }}</option>@endforeach
       </select></div>
     <label class="flex items-center gap-2 text-sm font-medium"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $user->is_active ?? true)) class="rounded border-slate-300 text-emerald-600"> Active</label>
-    <div class="flex gap-2 pt-2"><button class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button><a href="{{ route('users.index') }}" class="btn-light btn-sm"><x-btn-icon name="x" /> Cancel</a></div>
+    
   </form>
 </div>
 @endsection
