@@ -133,6 +133,7 @@
   /* Index + Show pages: page scroll nahi, table andar scroll hoga; Show pro level */
   .index-page,.show-page{display:flex;flex-direction:column;gap:10px}
   .show-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #059669;border-radius:14px;padding:10px 16px;color:#071f4d}
+  .show-card-head{border:0;border-left:5px solid #059669;border-bottom:1px solid #e2e8f0;border-radius:0;padding:14px 18px;justify-content:flex-start}
   .show-img{width:88px;height:88px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0;background:#f8fafc;display:block}
   .show-img-empty{width:88px;height:88px;border:2px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#94a3b8}
   .show-img-empty .btn-ic{width:26px;height:26px}

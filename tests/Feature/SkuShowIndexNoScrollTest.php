@@ -92,7 +92,7 @@ class SkuShowIndexNoScrollTest extends TestCase
         foreach (["/products/{$product->id}", "/customers/{$customer->id}", "/suppliers/{$supplier->id}", "/warranties/{$warranty->id}"] as $url) {
             $html = $this->actingAs($admin)->get($url)->assertOk()->getContent();
             $this->assertStringContainsString('class="show-page"', $html, $url);
-            $this->assertStringContainsString('class="show-head"', $html, $url);
+            $this->assertStringContainsString('class="show-head', $html, $url);
         }
     }
 }
