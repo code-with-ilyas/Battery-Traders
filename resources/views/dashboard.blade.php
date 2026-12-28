@@ -29,7 +29,6 @@
     @can('products.view')<a href="{{ route('products.index') }}" class="btn-primary">Products dekhen</a>@endcan
     @can('inventory.view')<a href="{{ route('inventory.index') }}" class="btn-light">Inventory</a>@endcan
     @can('users.view')<a href="{{ route('users.index') }}" class="btn-light">Users dekhen</a>@endcan
-    @can('roles.view')<a href="{{ route('roles.index') }}" class="btn-light">Roles & Permissions</a>@endcan
     <a href="{{ route('home') }}" class="btn-light">Homepage</a>
   </div>
 </div>

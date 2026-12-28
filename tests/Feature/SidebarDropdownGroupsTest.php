@@ -33,8 +33,9 @@ class SidebarDropdownGroupsTest extends TestCase
             $this->assertStringContainsString($group, $nav[0]);
         }
 
-        // Dashboard akela upar, 19 links groups ke andar (Settings/My Profile sidebar me wapas).
-        $this->assertSame(19, substr_count($nav[0], 'class="nav-link'));
+        // Dashboard akela upar, 18 links groups ke andar (Roles link remove, Settings/My Profile sidebar me hain).
+        $this->assertSame(18, substr_count($nav[0], 'class="nav-link'));
+        $this->assertStringNotContainsString('Roles &amp; Permissions', $nav[0]);
         $this->assertStringContainsString('> My Profile</a>', $nav[0]);
         $this->assertStringContainsString('> Settings</a>', $nav[0]);
         // Top-right dropdown me dono links mojood hain.

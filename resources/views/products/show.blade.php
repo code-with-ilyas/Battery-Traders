@@ -5,18 +5,18 @@
 <div class="show-head"><div><h2 class="show-title">{{ $product->name }}</h2><p class="show-sub">{{ $product->brand->name }} · {{ $product->category->name }} · SKU {{ $product->sku }}</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan</div></div>
 <div class="grid gap-4 lg:grid-cols-3 show-body">
   <div class="card p-6">
-    @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="mb-4 h-40 w-full rounded-2xl object-cover" alt="{{ $product->name }}">@else<div class="product-img-empty"><x-btn-icon name="photo" /> Product image nahi lagi</div>@endif
+    @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="show-img mb-3" alt="{{ $product->name }}">@else<div class="show-img-empty mb-3"><x-btn-icon name="photo" /></div>@endif
     <h2 class="text-xl font-extrabold text-[#071f4d]">{{ $product->name }}</h2>
     <p class="text-sm text-slate-500">{{ $product->brand->name }} · {{ $product->category->name }} · {{ $product->model }}</p>
-    <dl class="mt-4 space-y-2 text-sm">
-      <div class="flex justify-between"><dt class="text-slate-500">SKU</dt><dd class="font-bold">{{ $product->sku }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Type / Technology</dt><dd class="font-bold">{{ $product->type }} · {{ $product->technology ?: '—' }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Ah / Voltage</dt><dd class="font-bold">{{ $product->ampere_ah ?: '—' }} / {{ $product->voltage ?: '—' }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Purchase / Retail / Wholesale</dt><dd class="font-bold">Rs {{ number_format($product->purchase_price) }} / {{ number_format($product->retail_price) }} / {{ number_format($product->wholesale_price) }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Current Stock</dt><dd class="font-extrabold {{ $product->is_low_stock ? 'text-red-600' : 'text-emerald-700' }}">{{ $product->current_stock }}{{ $product->is_low_stock ? ' (Low)' : '' }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Stock Value (Purchase)</dt><dd class="font-bold">Rs {{ number_format($product->current_stock * $product->purchase_price) }}</dd></div>
-      <div class="flex justify-between"><dt class="text-slate-500">Warranty</dt><dd class="font-bold">{{ $product->warranty_months }} months</dd></div>
-    </dl>
+    <table class="detail-table mt-3"><tbody>
+      <tr><th>SKU</th><td>{{ $product->sku }}</td></tr>
+      <tr><th>Type / Technology</th><td>{{ $product->type }} · {{ $product->technology ?: '—' }}</td></tr>
+      <tr><th>Ah / Voltage</th><td>{{ $product->ampere_ah ?: '—' }} / {{ $product->voltage ?: '—' }}</td></tr>
+      <tr><th>Purchase / Retail / Wholesale</th><td>Rs {{ number_format($product->purchase_price) }} / {{ number_format($product->retail_price) }} / {{ number_format($product->wholesale_price) }}</td></tr>
+      <tr><th>Current Stock</th><td>{{ $product->current_stock }}{{ $product->is_low_stock ? ' (Low)' : '' }}</td></tr>
+      <tr><th>Stock Value (Purchase)</th><td>Rs {{ number_format($product->current_stock * $product->purchase_price) }}</td></tr>
+      <tr><th>Warranty</th><td>{{ $product->warranty_months }} months</td></tr>
+    </tbody></table>
     @if($product->specifications)<p class="mt-4 text-sm text-slate-600">{{ $product->specifications }}</p>@endif
     <div class="mt-5 flex gap-2"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan
       @can('products.delete')<form method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Product delete karen?')">@csrf @method('DELETE')<button class="btn-light btn-sm text-red-600"><x-btn-icon name="trash" /> Delete</button></form>@endcan</div>

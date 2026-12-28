@@ -1,8 +1,9 @@
 @extends('layouts.app') @section('title','Reports') @section('content')
-<div class="index-page">
+<div class="scroll-page">
 <style>@media print{aside,header,nav,.no-print{display:none!important}main{padding:0!important}.card{box-shadow:none!important;border:1px solid #cbd5e1}body{background:#fff}}</style>
-<div class="card no-print mb-5 p-5"><h2 class="font-bold text-[#071f4d]">Reports</h2><p class="text-sm text-slate-500">Report chunen, date range select karen — totals asal records se ayenge. Print button se A4 print hoga.</p>
-<form method="GET" class="mt-4 flex flex-wrap gap-2">
+<div class="page-head no-print"><div><h2>Reports</h2><p>Report chunen, date range select karen — totals asal records se ayenge. Print button se A4 print hoga.</p></div></div>
+<div class="filter-card no-print">
+<form method="GET" class="flex flex-wrap items-center gap-2">
 <select name="type" class="input w-64" onchange="this.form.submit()">@foreach($types as $k=>$label)<option value="{{ $k }}" @selected($type===$k)>{{ $label }}</option>@endforeach</select>
 <input type="date" name="from" value="{{ $from->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="From date">
 <input type="date" name="to" value="{{ $to->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="To date">
@@ -11,10 +12,10 @@
 <button type="button" onclick="window.print()" class="btn-primary btn-sm"><x-btn-icon name="photo"/> Print A4</button>
 </form></div>
 
-<div class="card overflow-hidden">
+<div class="table-card">
 <div class="border-b border-slate-200 p-5 text-center"><h2 class="text-xl font-extrabold text-[#071f4d]">{{ $company }}</h2><p class="font-bold">{{ $types[$type] }}</p><p class="text-sm text-slate-500">{{ $from->format('d-m-Y') }} se {{ $to->format('d-m-Y') }} tak</p></div>
 <div class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 xl:grid-cols-4">
-@foreach($totals as $label=>$value)<div class="rounded-xl bg-slate-50 p-4"><p class="text-sm font-semibold text-slate-500">{{ $label }}</p><p class="mt-1 text-2xl font-extrabold text-[#071f4d]">{{ str_contains($label,'Products')||str_contains($label,'Stock')&&!str_contains($label,'Value')||in_array($label,['Customers','Suppliers','Active Warranty','Expiring Soon','Expired']) ? number_format($value) : 'Rs '.number_format($value) }}</p></div>@endforeach
+@foreach($totals as $label=>$value)<div class="stat-card"><p class="text-sm font-semibold text-slate-500">{{ $label }}</p><p class="mt-1 text-xl font-extrabold text-[#071f4d]">{{ str_contains($label,'Products')||str_contains($label,'Stock')&&!str_contains($label,'Value')||in_array($label,['Customers','Suppliers','Active Warranty','Expiring Soon','Expired']) ? number_format($value) : 'Rs '.number_format($value) }}</p></div>@endforeach
 </div>
 
 @if($type==='profit' && $profit)

@@ -42,13 +42,14 @@ class SidebarCompactDesignTest extends TestCase
         preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
         $this->assertStringContainsString('Logout', $dd[0]);
 
-        // 19 links sidebar me hain, Homepage nahi, Settings/My Profile wapas hain.
+        // 18 links sidebar me hain, Homepage/Roles nahi, Settings/My Profile hain.
         preg_match('/<nav class="sb-nav.*?<\/nav>/s', $html, $nav);
-        $this->assertSame(19, substr_count($nav[0], 'class="nav-link'));
-        foreach (['Dashboard', 'Products', 'Inventory', 'Suppliers', 'Purchases', 'Customers', 'POS Sale', 'Sales', 'Old Battery Exchange', 'Warranty', 'Expenses', 'Cash Book', 'Reports', 'Brands', 'Categories', 'Users', 'Roles &amp; Permissions', 'My Profile', 'Settings'] as $label) {
+        $this->assertSame(18, substr_count($nav[0], 'class="nav-link'));
+        foreach (['Dashboard', 'Products', 'Inventory', 'Suppliers', 'Purchases', 'Customers', 'POS Sale', 'Sales', 'Old Battery Exchange', 'Warranty', 'Expenses', 'Cash Book', 'Reports', 'Brands', 'Categories', 'Users', 'My Profile', 'Settings'] as $label) {
             $this->assertStringContainsString($label, $nav[0]);
         }
         $this->assertStringNotContainsString('Homepage', $nav[0]);
+        $this->assertStringNotContainsString('Roles &amp; Permissions', $nav[0]);
         $this->assertStringContainsString('> My Profile</a>', $nav[0]);
         $this->assertStringContainsString('> Settings</a>', $nav[0]);
     }

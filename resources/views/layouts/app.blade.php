@@ -62,8 +62,10 @@
   /* Professional small buttons + image fields (har table ke liye ek jaisa style) */
   .btn-sm{padding:.45rem .8rem!important;font-size:.8125rem!important;border-radius:.65rem!important;gap:.4rem!important}
   .btn-sm .btn-ic{width:16px;height:16px;flex:0 0 16px}
-  .actions{display:flex;justify-content:flex-end;gap:6px}
-  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border-radius:9px;border:1px solid #dbe3ee;background:#fff;color:#475569;cursor:pointer;transition:all .15s}
+  .actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:nowrap;min-width:max-content}
+  .index-page td:has(.actions),.show-page td:has(.actions),.scroll-page td:has(.actions){position:sticky;right:0;background:#fff;box-shadow:-10px 0 14px -10px rgba(7,31,77,.25);z-index:2}
+  .index-page tr:hover td:has(.actions),.scroll-page tr:hover td:has(.actions){background:#f8fafc}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;border:1.5px solid #94a3b8;background:#f1f5f9;color:#0f2a52;opacity:1;visibility:visible;cursor:pointer;transition:all .15s}
   .icon-btn .btn-ic{width:16px;height:16px}
   .icon-btn:hover{border-color:#059669;color:#047857;background:#ecfdf5;transform:translateY(-1px);box-shadow:0 4px 10px rgba(5,150,105,.18)}
   .icon-btn.danger{color:#dc2626}
@@ -130,11 +132,18 @@
 
   /* Index + Show pages: page scroll nahi, table andar scroll hoga; Show pro level */
   .index-page,.show-page{display:flex;flex-direction:column;gap:10px}
-  .show-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#071f4d,#065f46);border-radius:16px;padding:12px 16px;color:#fff;box-shadow:0 8px 22px rgba(7,31,77,.18)}
-  .show-head h2,.show-title{font-size:19px;font-weight:800;color:#fff;line-height:1.2}
-  .show-head p,.show-sub{font-size:12.5px;color:#d1fae5;margin-top:2px}
-  .show-head .btn-light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
-  .show-head .btn-light:hover{background:rgba(255,255,255,.22);color:#fff}
+  .show-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #059669;border-radius:14px;padding:10px 16px;color:#071f4d}
+  .show-img{width:88px;height:88px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0;background:#f8fafc;display:block}
+  .show-img-empty{width:88px;height:88px;border:2px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+  .show-img-empty .btn-ic{width:26px;height:26px}
+  .detail-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .detail-table th{text-align:left;font-weight:600;color:#64748b;padding:7px 10px 7px 0;border-bottom:1px solid #f1f5f9;white-space:nowrap;vertical-align:top}
+  .detail-table td{text-align:right;font-weight:700;color:#0f172a;padding:7px 0;border-bottom:1px solid #f1f5f9}
+  .detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+  .show-head h2,.show-title{font-size:19px;font-weight:800;color:#071f4d;line-height:1.2}
+  .show-head p,.show-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+  .show-head .btn-light{background:#f1f5f9;color:#0f2a52;border:1px solid #cbd5e1}
+  .show-head .btn-light:hover{background:#ecfdf5;color:#047857;border-color:#059669}
   .index-page .p-5,.show-page .p-5{padding:12px 16px}
   .index-page .p-6,.show-page .p-6{padding:14px 16px}
   .index-page .mb-4,.index-page .mb-5,.index-page .mt-6,.show-page .mt-4{margin-top:0;margin-bottom:0}
@@ -152,7 +161,20 @@
     .show-body>.card{overflow:auto;scrollbar-width:none}
     .show-body>.card::-webkit-scrollbar{display:none}
   }
-  @media print{.index-page,.show-page{height:auto!important;display:block}main:has(.index-page,.show-page){height:auto!important;overflow:visible!important}}
+  /* Reports/Expenses: scroll allowed, professional redesign */
+  .scroll-page{display:flex;flex-direction:column;gap:14px}
+  .scroll-page .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#071f4d,#065f46);border-radius:16px;padding:14px 18px;color:#fff;box-shadow:0 8px 22px rgba(7,31,77,.16)}
+  .scroll-page .page-head h2{font-size:20px;font-weight:800;color:#fff;line-height:1.2}
+  .scroll-page .page-head p{font-size:12.5px;color:#d1fae5;margin-top:2px}
+  .scroll-page .stat-card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #059669;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
+  .scroll-page .stat-card.red{border-top-color:#dc2626}
+  .scroll-page .stat-card.navy{border-top-color:#071f4d}
+  .scroll-page .filter-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
+  .scroll-page .table-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(7,31,77,.06)}
+  .scroll-page thead th{position:sticky;top:0;background:#071f4d!important;color:#fff!important;z-index:3}
+  .scroll-page tbody tr:nth-child(even){background:#f8fafc}
+  .scroll-page tbody tr:hover{background:#ecfdf5}
+  @media print{.index-page,.show-page,.scroll-page{height:auto!important;display:block}main:has(.index-page,.show-page){height:auto!important;overflow:visible!important}}
   @media (max-width:639px){
     .form-actions{margin-left:0;width:100%}
     .form-actions>*{flex:1}
@@ -221,11 +243,10 @@
       </div>
       @endcanany
       
-      <div class="sb-group {{ (request()->routeIs('users.*','roles.*','profile.*','settings.*')) ? 'open' : '' }}" data-sb-group>
-        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('users.*','roles.*','profile.*','settings.*')) ? 'true' : 'false' }}"><span class="sb-chip">S</span> System <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-group {{ (request()->routeIs('users.*','profile.*','settings.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('users.*','profile.*','settings.*')) ? 'true' : 'false' }}"><span class="sb-chip">S</span> System <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
           @can('users.view')<a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Users</a>@endcan
-          @can('roles.view')<a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg> Roles &amp; Permissions</a>@endcan
           <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> My Profile</a>
           @can('settings.view')<a href="{{ route('settings.index') }}" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
         </div>
@@ -297,7 +318,6 @@
           </div></details>
         <details class="m-group" data-m-group><summary class="btn-light">System ▾</summary><div class="m-group-links">
             @can('users.view')<a href="{{ route('users.index') }}" class="btn-light">Users</a>@endcan
-            @can('roles.view')<a href="{{ route('roles.index') }}" class="btn-light">Roles</a>@endcan
             <a href="{{ route('profile.edit') }}" class="btn-light">My Profile</a>
             @can('settings.view')<a href="{{ route('settings.index') }}" class="btn-light">Settings</a>@endcan
           </div></details>

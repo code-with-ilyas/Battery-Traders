@@ -1,11 +1,12 @@
 @extends('layouts.app') @section('title','Expenses') @section('content')
-<div class="index-page">
-<div class="mb-5 grid gap-4 sm:grid-cols-3">
-<div class="card p-5"><p class="text-sm font-semibold text-slate-500">Today Expense</p><p class="mt-1 text-3xl font-extrabold text-red-600">Rs {{ number_format($todayTotal) }}</p></div>
-<div class="card p-5"><p class="text-sm font-semibold text-slate-500">This Month Expense</p><p class="mt-1 text-3xl font-extrabold text-[#071f4d]">Rs {{ number_format($monthTotal) }}</p></div>
-<div class="card p-5"><p class="text-sm font-semibold text-slate-500">Total Expenses</p><p class="mt-1 text-3xl font-extrabold text-emerald-700">Rs {{ number_format($total) }}</p></div>
+<div class="scroll-page">
+<div class="page-head"><div><h2>Expenses</h2><p>Shop ke roz ke kharche — rent, bijli, salary, transport waghera.</p></div></div>
+<div class="grid gap-4 sm:grid-cols-3">
+<div class="stat-card red"><p class="text-sm font-semibold text-slate-500">Today Expense</p><p class="mt-1 text-2xl font-extrabold text-red-600">Rs {{ number_format($todayTotal) }}</p></div>
+<div class="stat-card navy"><p class="text-sm font-semibold text-slate-500">This Month Expense</p><p class="mt-1 text-2xl font-extrabold text-[#071f4d]">Rs {{ number_format($monthTotal) }}</p></div>
+<div class="stat-card"><p class="text-sm font-semibold text-slate-500">Total Expenses</p><p class="mt-1 text-2xl font-extrabold text-emerald-700">Rs {{ number_format($total) }}</p></div>
 </div>
-<div class="card overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5"><div><h2 class="font-bold text-[#071f4d]">Expenses</h2><p class="text-sm text-slate-500">Shop ke roz ke kharche — rent, bijli, salary, transport waghera.</p></div>
+<div class="table-card"><div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4"><div><h2 class="font-bold text-[#071f4d]">Expense List</h2><p class="text-sm text-slate-500">Search, category ya date se filter karen.</p></div>
 <div class="flex flex-wrap gap-2"><form method="GET" class="flex flex-wrap gap-2"><input name="search" value="{{ request('search') }}" placeholder="Expense search..." class="input w-52" oninput="clearTimeout(this._t);this._t=setTimeout(()=>this.form.submit(),500)"><select name="category" class="input w-44" onchange="this.form.submit()"><option value="">All Categories</option>@foreach($categories as $c)<option @selected($category===$c)>{{ $c }}</option>@endforeach</select><input type="date" name="from" value="{{ request('from') }}" class="input w-40" onchange="this.form.submit()" title="From date"><input type="date" name="to" value="{{ request('to') }}" class="input w-40" onchange="this.form.submit()" title="To date"></form>
 @can('expenses.create')<a href="{{ route('expenses.create') }}" class="btn-primary btn-sm"><x-btn-icon name="plus"/> Add Expense</a>@endcan</div></div>
 <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50"><tr><th class="th">S.No</th><th class="th">Image</th><th class="th">Date</th><th class="th">Category</th><th class="th">Title / Description</th><th class="th">Method</th><th class="th text-right">Amount</th><th class="th text-right">Actions</th></tr></thead><tbody class="divide-y divide-slate-100">
