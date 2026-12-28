@@ -113,6 +113,33 @@
   .form-items::-webkit-scrollbar{display:none}
   .form-totals{padding:10px 14px!important}
   .form-totals .text-lg{font-size:16px}
+
+  /* POS Sale Design 2 Two Column Pro: left products, right navy payment (bold + large) */
+  .pos-shell{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;flex:1;min-height:0;align-items:stretch}
+  .pos-left{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06);display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:none}
+  .pos-left::-webkit-scrollbar,.pos-pay::-webkit-scrollbar{display:none}
+  .pos-table thead th{background:#071f4d;color:#fff;font-weight:800}
+  .product-combo{position:relative}
+  .product-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 14px 34px rgba(7,31,77,.18);max-height:240px;overflow-y:auto;padding:4px}
+  .product-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:#0f172a;background:#fff;border:0;cursor:pointer}
+  .product-item:hover,.product-item.active{background:#ecfdf5;color:#065f46}
+  .product-none{padding:9px 10px;font-size:13px;font-weight:600;color:#94a3b8}
+  .pos-pay{background:#071f4d;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:11px;min-height:0;overflow-y:auto;scrollbar-width:none;box-shadow:0 8px 22px rgba(7,31,77,.18)}
+  .pos-pay .label{color:#bfdbfe;font-size:13.5px;font-weight:800;margin-bottom:5px}
+  .pos-pay .input{background:#0b2a5b;border:1px solid #1d4ed8;color:#fff;font-weight:700;font-size:15px;padding:9px 12px;border-radius:10px;width:100%}
+  .pos-pay .input:focus{outline:2px solid #059669;border-color:#059669}
+  .pos-pay select.input option{color:#0f172a;background:#fff}
+  .pos-pay-big .label{font-size:15px;color:#fff}
+  .pos-pay-big .input{font-size:17px;font-weight:800;padding:11px 13px}
+  .pos-totals{background:#0b2a5b;border-radius:14px;padding:8px 16px;margin-top:2px}
+  .pos-total-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(147,197,253,.18);color:#bfdbfe;font-size:16px;font-weight:800}
+  .pos-total-row:last-child{border-bottom:0}
+  .pos-total-row span:last-child{color:#fff;font-size:17px}
+  .pos-total-main{font-size:17px;color:#fff}
+  .pos-total-main span:last-child{font-size:21px;font-weight:900}
+  .pos-total-row .pos-green{color:#34d399!important}
+  .pos-total-row .pos-red{color:#f87171!important}
+  @media (max-width:1023px){.pos-shell{grid-template-columns:1fr}.pos-left,.pos-pay{overflow:visible}}
   @media (min-width:640px){
     .form-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .form-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
