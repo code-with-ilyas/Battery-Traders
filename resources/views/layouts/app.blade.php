@@ -228,6 +228,8 @@
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
 <div class="flex min-h-screen">
+  @php $hideSidebar = request()->routeIs('sales.create'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
+  @unless($hideSidebar)
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">
       <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
@@ -297,7 +299,6 @@
         </div>
       </div>
     </nav>
-    @php $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
     <div class="sb-user">
       @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="sb-avatar" style="object-fit:cover">@else<span class="sb-avatar">{{ $initials ?: 'U' }}</span>@endif
       <div class="min-w-0">
@@ -308,11 +309,12 @@
       </div>
     </div>
   </aside>
-  <div class="min-w-0 flex-1 lg:pl-64">
+  @endunless
+  <div class="min-w-0 flex-1 {{ $hideSidebar ? '' : 'lg:pl-64' }}">
     <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div class="flex items-center gap-3">
-          <img src="{{ \App\Models\Setting::logoUrl() }}" class="h-11 w-11 rounded-full object-contain lg:hidden" alt="{{ \App\Models\Setting::softwareName() }}">
+          <img src="{{ \App\Models\Setting::logoUrl() }}" class="h-11 w-11 rounded-full object-contain {{ $hideSidebar ? '' : 'lg:hidden' }}" alt="{{ \App\Models\Setting::softwareName() }}">
           <div><h1 class="text-lg font-bold text-[#071f4d]">@yield('title', 'Dashboard')</h1>
           <p class="text-xs text-slate-500">{{ \App\Models\Setting::softwareName() }}</p></div>
         </div>
@@ -335,7 +337,7 @@
           </div>
         </div>
       </div>
-      <nav class="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
+      @unless($hideSidebar)<nav class="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
         <a href="{{ route('dashboard') }}" class="btn-light">Dashboard</a>
         <details class="m-group" data-m-group><summary class="btn-light">Products &amp; Stock ▾</summary><div class="m-group-links">
             @can('products.view')<a href="{{ route('products.index') }}" class="btn-light">Products</a>@endcan
@@ -367,9 +369,9 @@
             @can('settings.view')<a href="{{ route('settings.index') }}" class="btn-light">Settings</a>@endcan
           </div></details>
         <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-light text-red-600">Logout</button></form>
-      </nav>
+      </nav>@endunless
     </header>
-    <main class="mx-auto max-w-[1500px] p-4 sm:p-6">
+    <main class="mx-auto {{ $hideSidebar ? 'max-w-[1700px]' : 'max-w-[1500px]' }} p-4 sm:p-6">
       @if(session('success'))<div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">{{ session('success') }}</div>@endif
       @if($errors->any())<div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $errors->first() }}</div>@endif
       @yield('content')
