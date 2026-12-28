@@ -85,7 +85,7 @@ class PhaseThreeTest extends TestCase
         $this->assertSame(10, $product->current_stock);
         $this->assertDatabaseHas('inventory_transactions', ['product_id' => $product->id, 'type' => 'opening', 'quantity' => 10, 'stock_after' => 10]);
         $this->get('/products?search=P-100')->assertOk()->assertSee('Pronix P-100');
-        $this->get("/products/{$product->id}")->assertOk()->assertSee('Stock History');
+        $this->get("/products/{$product->id}")->assertOk()->assertSee('Current Stock')->assertDontSee('Stock History');
     }
 
     public function test_simple_stock_add_kam_set_and_negative_prevention(): void
