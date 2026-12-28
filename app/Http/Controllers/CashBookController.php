@@ -15,32 +15,42 @@ class CashBookController extends Controller
 {
  public function index(Request $request): View
  {
-  $date=$request->filled('date')?Carbon::parse($request->date):today();
-  $saleReceived=(float)Sale::whereDate('sale_date',$date)->sum('paid_amount');
-  $customerPayments=(float)CustomerPayment::whereDate('payment_date',$date)->sum('amount');
-  $oldBatterySold=(float)OldBattery::whereDate('sold_date',$date)->sum('sold_amount');
-  $purchasePaid=(float)Purchase::whereDate('purchase_date',$date)->sum('paid_amount');
-  $supplierPayments=(float)SupplierPayment::whereDate('payment_date',$date)->sum('amount');
-  $expenses=(float)Expense::whereDate('expense_date',$date)->sum('amount');
+  // Design 7 pills: Today / Yesterday / This Week / This Month, ya date select se ek din.
+  $period = $request->input('period');
+  if ($period === 'yesterday') { $from = today()->subDay(); $to = today()->subDay(); }
+  elseif ($period === 'week') { $from = today()->startOfWeek(); $to = today()->endOfWeek(); }
+  elseif ($period === 'month') { $from = today()->startOfMonth(); $to = today()->endOfMonth(); }
+  elseif ($request->filled('date')) { $from = Carbon::parse($request->date); $to = $from->copy(); $period = $from->isToday() ? 'today' : 'date'; }
+  else { $from = today(); $to = today(); $period = 'today'; }
+  $date = $from->copy();
+  $range = fn($q, $col) => $q->whereDate($col, '>=', $from)->whereDate($col, '<=', $to);
+
+  $saleReceived=(float)$range(Sale::query(),'sale_date')->sum('paid_amount');
+  $customerPayments=(float)$range(CustomerPayment::query(),'payment_date')->sum('amount');
+  $oldBatterySold=(float)$range(OldBattery::query(),'sold_date')->sum('sold_amount');
+  $purchasePaid=(float)$range(Purchase::query(),'purchase_date')->sum('paid_amount');
+  $supplierPayments=(float)$range(SupplierPayment::query(),'payment_date')->sum('amount');
+  $expenses=(float)$range(Expense::query(),'expense_date')->sum('amount');
   $cashIn=$saleReceived+$customerPayments+$oldBatterySold;
   $cashOut=$purchasePaid+$supplierPayments+$expenses;
 
   $entries=collect();
-  foreach(Sale::with('customer')->whereDate('sale_date',$date)->where('paid_amount','>',0)->get() as $s)
-   $entries->push(['type'=>'Sale Received','detail'=>$s->invoice_no.' — '.$s->customerName(),'in'=>(float)$s->paid_amount,'out'=>0]);
-  foreach(CustomerPayment::with('customer')->whereDate('payment_date',$date)->get() as $p)
-   $entries->push(['type'=>'Customer Payment','detail'=>($p->customer?->name??'Customer').' ('.$p->payment_method.')','in'=>(float)$p->amount,'out'=>0]);
-  foreach(OldBattery::whereDate('sold_date',$date)->whereNotNull('sold_amount')->get() as $o)
-   $entries->push(['type'=>'Old Battery Sold','detail'=>$o->displayName(),'in'=>(float)$o->sold_amount,'out'=>0]);
-  foreach(Purchase::with('supplier')->whereDate('purchase_date',$date)->where('paid_amount','>',0)->get() as $p)
-   $entries->push(['type'=>'Purchase Paid','detail'=>($p->invoice_no?:'Purchase').' — '.($p->supplier?->name??''),'in'=>0,'out'=>(float)$p->paid_amount]);
-  foreach(SupplierPayment::with('supplier')->whereDate('payment_date',$date)->get() as $p)
-   $entries->push(['type'=>'Supplier Payment','detail'=>($p->supplier?->name??'Supplier').' ('.$p->payment_method.')','in'=>0,'out'=>(float)$p->amount]);
-  foreach(Expense::whereDate('expense_date',$date)->get() as $e)
-   $entries->push(['type'=>'Expense','detail'=>$e->category.($e->title?' — '.$e->title:''),'in'=>0,'out'=>(float)$e->amount]);
+  foreach($range(Sale::with('customer'),'sale_date')->where('paid_amount','>',0)->get() as $s)
+   $entries->push(['date'=>$s->sale_date,'type'=>'Sale Received','detail'=>$s->invoice_no.' — '.$s->customerName(),'in'=>(float)$s->paid_amount,'out'=>0]);
+  foreach($range(CustomerPayment::with('customer'),'payment_date')->get() as $p)
+   $entries->push(['date'=>$p->payment_date,'type'=>'Customer Payment','detail'=>($p->customer?->name??'Customer').' ('.$p->payment_method.')','in'=>(float)$p->amount,'out'=>0]);
+  foreach($range(OldBattery::query(),'sold_date')->whereNotNull('sold_amount')->get() as $o)
+   $entries->push(['date'=>$o->sold_date,'type'=>'Old Battery Sold','detail'=>$o->displayName(),'in'=>(float)$o->sold_amount,'out'=>0]);
+  foreach($range(Purchase::with('supplier'),'purchase_date')->where('paid_amount','>',0)->get() as $p)
+   $entries->push(['date'=>$p->purchase_date,'type'=>'Purchase Paid','detail'=>($p->invoice_no?:'Purchase').' — '.($p->supplier?->name??''),'in'=>0,'out'=>(float)$p->paid_amount]);
+  foreach($range(SupplierPayment::with('supplier'),'payment_date')->get() as $p)
+   $entries->push(['date'=>$p->payment_date,'type'=>'Supplier Payment','detail'=>($p->supplier?->name??'Supplier').' ('.$p->payment_method.')','in'=>0,'out'=>(float)$p->amount]);
+  foreach($range(Expense::query(),'expense_date')->get() as $e)
+   $entries->push(['date'=>$e->expense_date,'type'=>'Expense','detail'=>$e->category.($e->title?' — '.$e->title:''),'in'=>0,'out'=>(float)$e->amount]);
+  $entries=$entries->sortBy(fn($e)=>$e['date']?->timestamp ?? 0)->values();
 
   return view('cash-book.index',[
-   'date'=>$date,'entries'=>$entries,
+   'date'=>$date,'from'=>$from,'to'=>$to,'period'=>$period,'entries'=>$entries,
    'saleReceived'=>$saleReceived,'customerPayments'=>$customerPayments,'oldBatterySold'=>$oldBatterySold,
    'purchasePaid'=>$purchasePaid,'supplierPayments'=>$supplierPayments,'expenses'=>$expenses,
    'cashIn'=>$cashIn,'cashOut'=>$cashOut,'netCash'=>round($cashIn-$cashOut,2),
