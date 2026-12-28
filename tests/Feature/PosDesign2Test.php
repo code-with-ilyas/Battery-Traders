@@ -24,5 +24,10 @@ class PosDesign2Test extends TestCase {
   // Design 2: products left, payment panel right (DOM mein products pehle, payment baad mein)
   $this->assertLessThan(strpos($html,'pos-pay'),strpos($html,'Product Search'));
   $this->assertLessThan(strpos($html,'Discount (Rs)'),strpos($html,'Old Battery Exchange'));
+  // POS page par sidebar nahi hoga, baaki pages par hoga
+  $this->assertStringNotContainsString('MAIN MENU',$html);
+  $this->assertStringNotContainsString('data-sb-group',$html);
+  $this->assertStringContainsString('Pronix P255',$html);
+  $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('MAIN MENU');
  }
 }

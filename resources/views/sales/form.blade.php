@@ -46,7 +46,8 @@
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
-const PRODUCTS=@json($products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values());
+@php $productsJson = $products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values(); @endphp
+const PRODUCTS=@json($productsJson);
 const rows=document.getElementById('rows'),tpl=document.getElementById('rowTpl');let n=0;
 const fmt=v=>'Rs '+Math.round(v).toLocaleString('en-PK');
 const label=p=>p.name+(p.brand?' — '+p.brand:'')+' (Stock: '+p.stock+')';
