@@ -1,19 +1,17 @@
 @extends('layouts.app')
 @section('title', 'Settings')
 @section('content')
-<div class="mx-auto max-w-4xl">
-  <div class="card p-6">
-    <h2 class="text-lg font-bold text-[#071f4d]">Company Settings</h2>
-    <p class="mt-1 text-sm text-slate-500">Ye maloomat homepage, invoices aur reports par nazar ati hain.</p>
+<div class="form-page">
+  <div class="form-head"><div><h2 class="form-title">Company Settings</h2><p class="form-sub">Ye maloomat homepage, invoices aur reports par nazar ati hain — sab ek hi screen par</p></div>@can('settings.edit')<div class="form-actions"><a href="{{ route('dashboard') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="settingsForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Settings</button></div>@endcan</div>
     @cannot('settings.edit')
-      <p class="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Aap settings dekh sakte hain, change sirf Super Admin kar sakta hai.</p>
+      <p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Aap settings dekh sakte hain, change sirf Super Admin kar sakta hai.</p>
     @endcannot
-    <form method="POST" action="{{ route('settings.update') }}" enctype="multipart/form-data" class="mt-5 grid gap-4 sm:grid-cols-2">
+    <form method="POST" action="{{ route('settings.update') }}" enctype="multipart/form-data" id="settingsForm" class="form-card form-grid form-cols-4">
       @csrf @method('PUT')
-      <div style="grid-column:1/-1;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#041a33,#06332e);border-radius:16px;padding:16px 20px;flex-wrap:wrap">
-        <img id="logoPreview" src="{{ \App\Models\Setting::logoUrl() }}" alt="Software Logo" style="width:84px;height:84px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
+      <div class="form-span-2" style="display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#041a33,#06332e);border-radius:14px;padding:10px 14px;flex-wrap:wrap">
+        <img id="logoPreview" src="{{ \App\Models\Setting::logoUrl() }}" alt="Software Logo" style="width:56px;height:56px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
         <div style="min-width:220px;flex:1">
-          <p style="color:#fff;font-weight:800;font-size:17px">{{ $settings['software_name'] }}</p>
+          <p style="color:#fff;font-weight:800;font-size:15px">{{ $settings['software_name'] }}</p>
           <p style="color:#a7c4e2;font-size:12.5px;margin:3px 0 9px">Software ka logo yahan se change karen — sidebar, homepage aur login page par nazar ayega. PNG/JPG/SVG, max 5 MB, square logo best hai.</p>
           @can('settings.edit')
           <label for="logo" style="display:inline-flex;align-items:center;gap:7px;background:#10b981;color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer">Logo Upload Karen</label>
@@ -24,10 +22,10 @@
           @endcan
         </div>
       </div>
-      <div style="grid-column:1/-1;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#041a33,#06332e);border-radius:16px;padding:16px 20px;flex-wrap:wrap">
-        <img id="faviconPreview" src="{{ \App\Models\Setting::faviconUrl() }}" alt="Favicon" style="width:56px;height:56px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
-        <div style="min-width:220px;flex:1">
-          <p style="color:#fff;font-weight:800;font-size:17px">Favicon (Browser Tab Icon)</p>
+      <div class="form-span-2" style="display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#041a33,#06332e);border-radius:14px;padding:10px 14px;flex-wrap:wrap">
+        <img id="faviconPreview" src="{{ \App\Models\Setting::faviconUrl() }}" alt="Favicon" style="width:44px;height:44px;border-radius:9999px;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.6)">
+        <div style="min-width:180px;flex:1">
+          <p style="color:#fff;font-weight:800;font-size:15px">Favicon (Browser Tab Icon)</p>
           <p style="color:#a7c4e2;font-size:12.5px;margin:3px 0 9px">Browser tab wala chota icon yahan se upload karen — login, homepage aur dashboard teeno par nazar ayega. PNG/SVG/ICO, max 2 MB, square/circle icon best hai. Upload na ho to default circle SBT icon ayega.</p>
           @can('settings.edit')
           <label for="favicon" style="display:inline-flex;align-items:center;gap:7px;background:#10b981;color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer">Favicon Upload Karen</label>
@@ -56,14 +54,7 @@
             <option value="{{ $value }}" @selected(old('date_format', $settings['date_format']) === $value)>{{ $label }}</option>
           @endforeach
         </select></div>
-      @can('settings.edit')
-      <div class="flex items-end gap-3 sm:col-span-2">
-        <button type="submit" class="btn-primary">Save Settings</button>
-        <a href="{{ route('dashboard') }}" class="btn-light">Cancel</a>
-      </div>
-      @endcan
     </form>
-  </div>
 </div>
 <script>
 var logoInput=document.getElementById('logo');

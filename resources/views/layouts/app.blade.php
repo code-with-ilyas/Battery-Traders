@@ -89,6 +89,48 @@
   .img-remove input{width:16px;height:16px;accent-color:#dc2626}
   .product-img-empty{margin-bottom:1rem;height:160px;border:2px dashed #cbd5e1;border-radius:16px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#94a3b8;font-size:13px;font-weight:600}
   .product-img-empty .btn-ic{width:32px;height:32px;color:#cbd5e1}
+
+  /* Create/Edit No-Scroll Design 1 — Classic Navy Card, buttons top-right, Cancel red */
+  .btn-cancel-red{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#dc2626;color:#fff;border:1px solid #dc2626;border-radius:.65rem;padding:.45rem .9rem;font-size:.8125rem;font-weight:700;white-space:nowrap;transition:all .15s}
+  .btn-cancel-red:hover{background:#b91c1c;border-color:#b91c1c}
+  .btn-cancel-red .btn-ic{width:16px;height:16px}
+  .form-page{display:flex;flex-direction:column;gap:10px}
+  .form-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .form-title{font-size:20px;font-weight:800;color:#071f4d;line-height:1.2}
+  .form-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+  .form-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
+  .form-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
+  .form-grid{display:grid;gap:11px 16px;align-content:start}
+  .form-grid>.grid{display:contents}
+  .form-page .input{padding:8px 12px;border-radius:10px;font-size:13.5px}
+  .form-page .label{font-size:12.5px;margin-bottom:4px;color:#334155}
+  .form-page textarea.input{resize:none}
+  .form-page .img-box{min-height:104px}
+  .form-page .img-box>img{height:118px}
+  .form-items{overflow-y:auto;max-height:190px;scrollbar-width:none}
+  .form-items::-webkit-scrollbar{display:none}
+  .form-totals{padding:10px 14px!important}
+  .form-totals .text-lg{font-size:16px}
+  @media (min-width:640px){
+    .form-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .form-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .form-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .form-span-2{grid-column:span 2}
+    .form-span-3{grid-column:span 3}
+    .form-span-all{grid-column:1/-1}
+  }
+  @media (min-width:1024px){
+    main:has(.form-page){height:calc(100dvh - 66px);overflow:hidden;padding:14px 18px}
+    .form-page{height:100%;min-height:0}
+    .form-card{flex:1;min-height:0;overflow:hidden}
+    .form-page .img-field{display:flex;flex-direction:column}
+    .form-page .img-box{flex:1}
+    .form-page .img-box>img{height:100%;min-height:104px}
+  }
+  @media (max-width:639px){
+    .form-actions{margin-left:0;width:100%}
+    .form-actions>*{flex:1}
+  }
 </style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
