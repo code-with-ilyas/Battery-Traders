@@ -1,25 +1,11 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
-<div class="form-page">
-<div class="form-head"><div><h2 class="form-title">POS Sale</h2><p class="form-sub">Walk-in ya customer select karen, product dropdown se select karen — total khud ban jayega, stock auto kam hoga.</p></div><div class="form-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Sale</button></div></div>
-
-<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-card">@csrf
-{{-- Design 1 Classic Navy Card: ek hi card, product sirf dropdown se select, cart area bara --}}
-<div class="pos-top">
-<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
-<div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
-<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
-</div>
-
-<div><label class="label">Product Search</label>
+{{-- Jalil Traders POS jaisa: top header bilkul nahi, cart 80% left, baaki 20% side panel right --}}
+<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-jalil">@csrf
+<section class="pos-cart80">
+<div class="pos-searchbar"><label class="label">Product Search</label>
 <div class="product-combo"><input id="productSearch" class="input product-search" autocomplete="off" placeholder="Product naam / brand / SKU likhen, dropdown se select karen — cart mein add ho jayega..."><div class="product-list" hidden></div></div></div>
 
 <div class="pos-cart overflow-x-auto rounded-xl border border-slate-200"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product *</th><th class="th w-28">Qty *</th><th class="th w-40">Unit Price *</th><th class="th w-40">Total</th><th class="th w-14"></th></tr></thead><tbody id="rows"></tbody></table></div>
-
-<div class="pos-payrow">
-<div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
-</div>
 
 <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
 <label class="flex items-center gap-2 font-bold text-[#071f4d]"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Old Battery Exchange — customer purani battery de raha hai</label>
@@ -35,8 +21,20 @@
 <p class="text-sm font-semibold text-emerald-800">Misal: nayi battery Rs 25,000 − old battery Rs 5,000 = customer payable Rs 20,000. Old battery alag stock mein add ho jayegi.</p>
 </div></div>
 
-<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div>
+</section>
 
+<aside class="pos-side20">
+<div class="pos-side-scroll">
+<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
+<div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
+<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
+<div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
+<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div>
+<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
+<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div>
+</div>
+
+<div class="pos-side-pay">
 <div class="pos-totalsbar">
 <div><span>Subtotal</span><b id="subtotal">Rs 0</b></div>
 <div><span>Old Battery Exchange</span><b id="exchangeShow" class="pos-green">Rs 0</b></div>
@@ -44,7 +42,10 @@
 <div><span>Paid</span><b id="paidShow" class="pos-green">Rs 0</b></div>
 <div><span>Remaining</span><b id="remaining" class="pos-red">Rs 0</b></div>
 </div>
-</form></div>
+<div class="pos-side-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" class="btn-primary pos-save"><x-btn-icon name="check"/> Save Sale</button></div>
+</div>
+</aside>
+</form>
 <template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-11 w-11 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
