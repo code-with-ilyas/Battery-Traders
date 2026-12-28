@@ -162,11 +162,18 @@
     .show-body>.card{overflow:auto;scrollbar-width:none}
     .show-body>.card::-webkit-scrollbar{display:none}
   }
-  /* Reports/Expenses: scroll allowed, professional redesign */
+  /* Reports/Expenses Design 1 Classic Navy Card: scroll allowed */
   .scroll-page{display:flex;flex-direction:column;gap:14px}
-  .scroll-page .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#071f4d,#065f46);border-radius:16px;padding:14px 18px;color:#fff;box-shadow:0 8px 22px rgba(7,31,77,.16)}
-  .scroll-page .page-head h2{font-size:20px;font-weight:800;color:#fff;line-height:1.2}
-  .scroll-page .page-head p{font-size:12.5px;color:#d1fae5;margin-top:2px}
+  .scroll-page .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#071f4d;border-radius:16px;padding:18px 22px;color:#fff;box-shadow:0 8px 22px rgba(7,31,77,.16)}
+  .scroll-page .page-head h2{font-size:26px;font-weight:800;color:#fff;line-height:1.15}
+  .scroll-page .page-head p{font-size:13px;color:#bfdbfe;margin-top:3px}
+  .scroll-page .page-head .btn-primary{background:#059669;border-color:#059669;padding:10px 22px;border-radius:10px;font-size:14px}
+  .scroll-page .pill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .scroll-page .pill{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;color:#0f172a;font-size:13px;font-weight:600;text-decoration:none}
+  .scroll-page .pill:hover{border-color:#059669;color:#047857}
+  .scroll-page .pill.active{background:#059669;border-color:#059669;color:#fff;font-weight:800}
+  .scroll-page .filter-card label{font-size:13px;font-weight:600;color:#334155}
+  .scroll-page .print-head{display:none}
   .scroll-page .stat-card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #059669;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
   .scroll-page .stat-card.red{border-top-color:#dc2626}
   .scroll-page .stat-card.navy{border-top-color:#071f4d}

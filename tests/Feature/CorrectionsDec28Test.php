@@ -93,7 +93,7 @@ class CorrectionsDec28Test extends TestCase
             $this->assertStringContainsString('stat-card', $html, $url);
             $this->assertStringContainsString('table-card', $html, $url);
         }
-        $this->get('/reports')->assertSee('Print A4');
-        $this->get('/expenses')->assertSee('Today Expense')->assertSee('Add Expense');
+        $this->get('/reports')->assertSee('Print A4')->assertSee('pill-row')->assertSee('Live search...');
+        $this->get('/expenses')->assertSee('Total Expense')->assertSee('Entries')->assertSee('Add Expense')->assertSee('pill-row')->assertSee('Live search...');
     }
 }

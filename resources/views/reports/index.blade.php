@@ -1,22 +1,22 @@
 @extends('layouts.app') @section('title','Reports') @section('content')
 <div class="scroll-page">
-<style>@media print{aside,header,nav,.no-print{display:none!important}main{padding:0!important}.card{box-shadow:none!important;border:1px solid #cbd5e1}body{background:#fff}}</style>
-<div class="page-head no-print"><div><h2>Reports</h2><p>Report chunen, date range select karen — totals asal records se ayenge. Print button se A4 print hoga.</p></div></div>
+<style>@media print{aside,header,nav,.no-print{display:none!important}main{padding:0!important}.card{box-shadow:none!important;border:1px solid #cbd5e1}body{background:#fff}.scroll-page .print-head{display:block!important}}</style>
+<div class="page-head no-print"><div><h2>Reports</h2><p>Sales, profit aur stock ki report</p></div><button type="button" onclick="window.print()" class="btn-primary">Print A4</button></div>
+<div class="pill-row no-print">@foreach($types as $k=>$label)<a href="{{ route('reports.index',array_filter(['type'=>$k,'from'=>$from->toDateString(),'to'=>$to->toDateString(),'search'=>$search])) }}" class="pill {{ $type===$k?'active':'' }}">{{ str_replace([' Report',' / Low Stock'],'',$label) }}</a>@endforeach</div>
 <div class="filter-card no-print">
-<form method="GET" class="flex flex-wrap items-center gap-2">
-<select name="type" class="input w-64" onchange="this.form.submit()">@foreach($types as $k=>$label)<option value="{{ $k }}" @selected($type===$k)>{{ $label }}</option>@endforeach</select>
-<input type="date" name="from" value="{{ $from->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="From date">
-<input type="date" name="to" value="{{ $to->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="To date">
-<input name="search" value="{{ $search }}" placeholder="Search..." class="input w-52" oninput="clearTimeout(this._t);this._t=setTimeout(()=>this.form.submit(),500)">
+<form method="GET" class="flex flex-wrap items-center gap-3">
+<input type="hidden" name="type" value="{{ $type }}">
+<label class="flex items-center gap-2">From <input type="date" name="from" value="{{ $from->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="From date"></label>
+<label class="flex items-center gap-2">To <input type="date" name="to" value="{{ $to->toDateString() }}" class="input w-40" onchange="this.form.submit()" title="To date"></label>
+<input name="search" value="{{ $search }}" placeholder="Live search..." class="input min-w-52 flex-1" oninput="clearTimeout(this._t);this._t=setTimeout(()=>this.form.submit(),500)">
 @if($type==='stock')<select name="filter" class="input w-44" onchange="this.form.submit()"><option value="">All Stock</option><option value="low" @selected(request('filter')==='low')>Low Stock Only</option></select>@endif
-<button type="button" onclick="window.print()" class="btn-primary btn-sm"><x-btn-icon name="photo"/> Print A4</button>
 </form></div>
 
-<div class="table-card">
-<div class="border-b border-slate-200 p-5 text-center"><h2 class="text-xl font-extrabold text-[#071f4d]">{{ $company }}</h2><p class="font-bold">{{ $types[$type] }}</p><p class="text-sm text-slate-500">{{ $from->format('d-m-Y') }} se {{ $to->format('d-m-Y') }} tak</p></div>
-<div class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 xl:grid-cols-4">
-@foreach($totals as $label=>$value)<div class="stat-card"><p class="text-sm font-semibold text-slate-500">{{ $label }}</p><p class="mt-1 text-xl font-extrabold text-[#071f4d]">{{ str_contains($label,'Products')||str_contains($label,'Stock')&&!str_contains($label,'Value')||in_array($label,['Customers','Suppliers','Active Warranty','Expiring Soon','Expired']) ? number_format($value) : 'Rs '.number_format($value) }}</p></div>@endforeach
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+@foreach($totals as $label=>$value)<div class="stat-card {{ $loop->even?'navy':'' }}"><p class="text-sm font-semibold text-slate-500">{{ $label }}</p><p class="mt-1 text-2xl font-extrabold text-[#0f172a]">{{ str_contains($label,'Products')||str_contains($label,'Stock')&&!str_contains($label,'Value')||in_array($label,['Customers','Suppliers','Active Warranty','Expiring Soon','Expired']) ? number_format($value) : 'Rs '.number_format($value) }}</p></div>@endforeach
 </div>
+<div class="table-card">
+<div class="print-head border-b border-slate-200 p-5 text-center"><h2 class="text-xl font-extrabold text-[#071f4d]">{{ $company }}</h2><p class="font-bold">{{ $types[$type] }}</p><p class="text-sm text-slate-500">{{ $from->format('d-m-Y') }} se {{ $to->format('d-m-Y') }} tak</p></div>
 
 @if($type==='profit' && $profit)
 <div class="p-5"><table class="w-full text-sm"><tbody class="divide-y divide-slate-100">
