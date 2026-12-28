@@ -1,4 +1,5 @@
 @extends('layouts.app') @section('title','Reports') @section('content')
+<div class="index-page">
 <style>@media print{aside,header,nav,.no-print{display:none!important}main{padding:0!important}.card{box-shadow:none!important;border:1px solid #cbd5e1}body{background:#fff}}</style>
 <div class="card no-print mb-5 p-5"><h2 class="font-bold text-[#071f4d]">Reports</h2><p class="text-sm text-slate-500">Report chunen, date range select karen — totals asal records se ayenge. Print button se A4 print hoga.</p>
 <form method="GET" class="mt-4 flex flex-wrap gap-2">
@@ -50,5 +51,6 @@
 @empty<tr><td colspan="8" class="td py-10 text-center text-slate-500">Is report mein koi record nahi mila.</td></tr>@endforelse
 </tbody></table></div><div class="no-print border-t border-slate-200 p-4">{{ $items->links() }}</div>
 @endif
+</div>
 </div>
 @endsection

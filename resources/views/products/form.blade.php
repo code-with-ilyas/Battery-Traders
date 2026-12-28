@@ -2,7 +2,7 @@
 @section('title', $product->exists ? 'Edit Product' : 'Add Product')
 @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h2><p class="form-sub">Naya product add karen — sare fields ek hi screen par, scroll nahi</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save Product</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h2><p class="form-sub">Naya product add karen — sare fields ek hi screen par, scroll nahi</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save Product</button></div></div>
 
   
   <form method="POST" enctype="multipart/form-data" action="{{ $product->exists ? route('products.update', $product) : route('products.store') }}" id="mainForm" class="form-card form-grid form-cols-4">
@@ -15,8 +15,7 @@
     <div><label class="label">Technology</label><select name="technology" class="input"><option value="">Select karen</option>@foreach(\App\Models\Product::TECHNOLOGIES as $t)<option @selected(old('technology', $product->technology)===$t)>{{ $t }}</option>@endforeach</select></div>
     <div><label class="label">Ampere / Ah</label><input type="number" step="0.01" min="0" name="ampere_ah" value="{{ old('ampere_ah', $product->ampere_ah) }}" class="input"></div>
     <div><label class="label">Voltage</label><input type="number" step="0.01" min="0" name="voltage" value="{{ old('voltage', $product->voltage) }}" class="input"></div>
-    <div><label class="label">SKU (khaali chorne par auto)</label><input name="sku" value="{{ old('sku', $product->sku) }}" class="input"></div>
-    <div><label class="label">Barcode</label><input name="barcode" value="{{ old('barcode', $product->barcode) }}" class="input"></div>
+    <div><label class="label">SKU (Optional — khaali chorne par auto ban jayega)</label><input name="sku" placeholder="Optional" value="{{ old('sku', $product->sku) }}" class="input"></div>
     <div><label class="label">Purchase Price (Rs) *</label><input type="number" step="0.01" min="0" name="purchase_price" value="{{ old('purchase_price', $product->purchase_price) }}" class="input" required></div>
     <div><label class="label">Retail Price (Rs) *</label><input type="number" step="0.01" min="0" name="retail_price" value="{{ old('retail_price', $product->retail_price) }}" class="input" required></div>
     <div><label class="label">Wholesale Price (Rs)</label><input type="number" step="0.01" min="0" name="wholesale_price" value="{{ old('wholesale_price', $product->wholesale_price) }}" class="input"></div>

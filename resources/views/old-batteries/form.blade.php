@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title',$item->exists?'Edit Old Battery':'Add Old Battery') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Old Battery':'Add Old Battery' }}</h2><p class="form-sub">Purani battery jo shop par pehle se pari hai, woh yahan add karen.</p></div><div class="form-actions"><a href="{{ route('old-batteries.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $item->exists?'Edit Old Battery':'Add Old Battery' }}</h2><p class="form-sub">Purani battery jo shop par pehle se pari hai, woh yahan add karen.</p></div><div class="form-actions"><a href="{{ route('old-batteries.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save</button></div></div>
 
 <form method="POST" enctype="multipart/form-data" action="{{ $item->exists?route('old-batteries.update',$item):route('old-batteries.store') }}" id="mainForm" class="form-card form-grid form-cols-3">@csrf @if($item->exists)@method('PUT')@endif
 <div class="grid gap-4 sm:grid-cols-2"><div><label class="label">Brand</label><input name="brand_name" value="{{ old('brand_name',$item->brand_name) }}" class="input" placeholder="Osaka / Phoenix / AGS"></div>

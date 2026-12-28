@@ -1,13 +1,15 @@
 @extends('layouts.app')
 @section('title', $product->name)
 @section('content')
-<div class="grid gap-5 lg:grid-cols-3">
+<div class="show-page">
+<div class="show-head"><div><h2 class="show-title">{{ $product->name }}</h2><p class="show-sub">{{ $product->brand->name }} · {{ $product->category->name }} · SKU {{ $product->sku }}</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan</div></div>
+<div class="grid gap-4 lg:grid-cols-3 show-body">
   <div class="card p-6">
     @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="mb-4 h-40 w-full rounded-2xl object-cover" alt="{{ $product->name }}">@else<div class="product-img-empty"><x-btn-icon name="photo" /> Product image nahi lagi</div>@endif
     <h2 class="text-xl font-extrabold text-[#071f4d]">{{ $product->name }}</h2>
     <p class="text-sm text-slate-500">{{ $product->brand->name }} · {{ $product->category->name }} · {{ $product->model }}</p>
     <dl class="mt-4 space-y-2 text-sm">
-      <div class="flex justify-between"><dt class="text-slate-500">SKU / Barcode</dt><dd class="font-bold">{{ $product->sku }} {{ $product->barcode ? '/ '.$product->barcode : '' }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">SKU</dt><dd class="font-bold">{{ $product->sku }}</dd></div>
       <div class="flex justify-between"><dt class="text-slate-500">Type / Technology</dt><dd class="font-bold">{{ $product->type }} · {{ $product->technology ?: '—' }}</dd></div>
       <div class="flex justify-between"><dt class="text-slate-500">Ah / Voltage</dt><dd class="font-bold">{{ $product->ampere_ah ?: '—' }} / {{ $product->voltage ?: '—' }}</dd></div>
       <div class="flex justify-between"><dt class="text-slate-500">Purchase / Retail / Wholesale</dt><dd class="font-bold">Rs {{ number_format($product->purchase_price) }} / {{ number_format($product->retail_price) }} / {{ number_format($product->wholesale_price) }}</dd></div>
@@ -35,5 +37,6 @@
       <div class="border-t border-slate-200 p-4">{{ $transactions->links() }}</div>
     </div>
   </div>
+</div>
 </div>
 @endsection

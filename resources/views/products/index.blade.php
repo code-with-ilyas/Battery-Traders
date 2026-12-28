@@ -1,12 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Products')
 @section('content')
+<div class="index-page">
 <div class="card overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5">
     <div><h2 class="font-bold text-[#071f4d]">Battery Products</h2><p class="text-sm text-slate-500">Sab battery products, price aur stock.</p></div>
     <div class="flex flex-wrap gap-2">
       <form method="GET" class="flex flex-wrap gap-2">
-        <input name="search" value="{{ request('search') }}" placeholder="Name, model, SKU, barcode search..." class="input" style="width:16rem" oninput="clearTimeout(this._t);this._t=setTimeout(()=>this.form.submit(),500)">
+        <input name="search" value="{{ request('search') }}" placeholder="Name, model, SKU search..." class="input" style="width:16rem" oninput="clearTimeout(this._t);this._t=setTimeout(()=>this.form.submit(),500)">
         <select name="brand_id" class="input" style="width:10rem" onchange="this.form.submit()"><option value="">Sab Brands</option>@foreach($brands as $b)<option value="{{ $b->id }}" @selected(request('brand_id')==$b->id)>{{ $b->name }}</option>@endforeach</select>
         <select name="category_id" class="input" style="width:10rem" onchange="this.form.submit()"><option value="">Sab Categories</option>@foreach($categories as $c)<option value="{{ $c->id }}" @selected(request('category_id')==$c->id)>{{ $c->name }}</option>@endforeach</select>
         <select name="filter" class="input" style="width:9rem" onchange="this.form.submit()"><option value="">Sab Stock</option><option value="low" @selected(request('filter')==='low')>Low Stock</option></select>
@@ -35,5 +36,6 @@
     @empty<tr><td colspan="8" class="td py-10 text-center text-slate-500">Koi product nahi mila. Pehle Brand/Category bana kar product add karen.</td></tr>@endforelse
     </tbody></table></div>
   <div class="border-t border-slate-200 p-4">{{ $products->links() }}</div>
+</div>
 </div>
 @endsection

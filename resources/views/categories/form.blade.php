@@ -2,7 +2,7 @@
 @section('title', $item->exists ? 'Edit Category' : 'Add Category')
 @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">{{ $item->exists ? 'Edit Category' : 'Add Category' }}</h2><p class="form-sub">Category ki maloomat aur image — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('categories.index') }}" class="btn-cancel-red"><x-btn-icon name="x" /> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
+<div class="form-head"><div><h2 class="form-title">{{ $item->exists ? 'Edit Category' : 'Add Category' }}</h2><p class="form-sub">Category ki maloomat aur image — sab ek hi screen par</p></div><div class="form-actions"><a href="{{ route('categories.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check" /> Save</button></div></div>
 
   
   <form method="POST" enctype="multipart/form-data" action="{{ $item->exists ? route('categories.update', $item) : route('categories.store') }}" id="mainForm" class="form-card form-grid form-cols-2">

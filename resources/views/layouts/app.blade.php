@@ -94,18 +94,18 @@
   .btn-cancel-red{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#dc2626;color:#fff;border:1px solid #dc2626;border-radius:.65rem;padding:.45rem .9rem;font-size:.8125rem;font-weight:700;white-space:nowrap;transition:all .15s}
   .btn-cancel-red:hover{background:#b91c1c;border-color:#b91c1c}
   .btn-cancel-red .btn-ic{width:16px;height:16px}
-  .form-page{display:flex;flex-direction:column;gap:10px}
+  .form-page{display:flex;flex-direction:column;gap:8px}
   .form-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .form-title{font-size:20px;font-weight:800;color:#071f4d;line-height:1.2}
   .form-sub{font-size:12.5px;color:#64748b;margin-top:2px}
   .form-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
-  .form-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
-  .form-grid{display:grid;gap:11px 16px;align-content:start}
+  .form-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06)}
+  .form-grid{display:grid;gap:8px 14px;align-content:start}
   .form-grid>.grid{display:contents}
-  .form-page .input{padding:8px 12px;border-radius:10px;font-size:13.5px}
+  .form-page .input{padding:6px 11px;border-radius:10px;font-size:13.5px}
   .form-page .label{font-size:12.5px;margin-bottom:4px;color:#334155}
   .form-page textarea.input{resize:none}
-  .form-page .img-box{min-height:104px}
+  .form-page .img-box{min-height:88px}
   .form-page .img-box>img{height:118px}
   .form-items{overflow-y:auto;max-height:190px;scrollbar-width:none}
   .form-items::-webkit-scrollbar{display:none}
@@ -120,13 +120,39 @@
     .form-span-all{grid-column:1/-1}
   }
   @media (min-width:1024px){
-    main:has(.form-page){height:calc(100dvh - 66px);overflow:hidden;padding:14px 18px}
+    main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden;padding:10px 16px}
     .form-page{height:100%;min-height:0}
     .form-card{flex:1;min-height:0;overflow:hidden}
     .form-page .img-field{display:flex;flex-direction:column}
     .form-page .img-box{flex:1}
     .form-page .img-box>img{height:100%;min-height:104px}
   }
+
+  /* Index + Show pages: page scroll nahi, table andar scroll hoga; Show pro level */
+  .index-page,.show-page{display:flex;flex-direction:column;gap:10px}
+  .show-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#071f4d,#065f46);border-radius:16px;padding:12px 16px;color:#fff;box-shadow:0 8px 22px rgba(7,31,77,.18)}
+  .show-head h2,.show-title{font-size:19px;font-weight:800;color:#fff;line-height:1.2}
+  .show-head p,.show-sub{font-size:12.5px;color:#d1fae5;margin-top:2px}
+  .show-head .btn-light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .show-head .btn-light:hover{background:rgba(255,255,255,.22);color:#fff}
+  .index-page .p-5,.show-page .p-5{padding:12px 16px}
+  .index-page .p-6,.show-page .p-6{padding:14px 16px}
+  .index-page .mb-4,.index-page .mb-5,.index-page .mt-6,.show-page .mt-4{margin-top:0;margin-bottom:0}
+  .index-page .text-3xl,.show-page .text-3xl{font-size:22px}
+  .index-page .text-xl,.show-page .text-xl{font-size:17px}
+  @media (min-width:1024px){
+    body:has(.form-page,.index-page,.show-page){overflow:hidden}
+    .index-page,.show-page{height:100%;min-height:0}
+    .index-page>.card:last-child,.show-page>.card:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
+    .index-page .overflow-x-auto,.show-page .overflow-x-auto{overflow:auto;min-height:0;flex:1;scrollbar-width:none}
+    .index-page .overflow-x-auto::-webkit-scrollbar,.show-page .overflow-x-auto::-webkit-scrollbar{display:none}
+    .index-page thead th,.show-page thead th{position:sticky;top:0;background:#f8fafc;z-index:1}
+    .show-page>.grid{min-height:0}
+    .show-body{flex:1;min-height:0}
+    .show-body>.card{overflow:auto;scrollbar-width:none}
+    .show-body>.card::-webkit-scrollbar{display:none}
+  }
+  @media print{.index-page,.show-page{height:auto!important;display:block}main:has(.index-page,.show-page){height:auto!important;overflow:visible!important}}
   @media (max-width:639px){
     .form-actions{margin-left:0;width:100%}
     .form-actions>*{flex:1}

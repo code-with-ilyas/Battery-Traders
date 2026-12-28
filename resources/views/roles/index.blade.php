@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Roles & Permissions')
 @section('content')
+<div class="index-page">
 <div class="grid gap-5 lg:grid-cols-2">
 @foreach($roles as $role)
   <div class="card p-6">
@@ -15,5 +16,6 @@
     </div>
   </div>
 @endforeach
+</div>
 </div>
 @endsection

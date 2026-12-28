@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Users')
 @section('content')
+<div class="index-page">
 <div class="card overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5">
     <div><h2 class="font-bold text-[#071f4d]">Staff Users</h2><p class="text-sm text-slate-500">Har user ka ek role hai.</p></div>
@@ -28,5 +29,6 @@
     @empty<tr><td colspan="8" class="td py-10 text-center text-slate-500">Koi user nahi mila.</td></tr>@endforelse
     </tbody></table></div>
   <div class="border-t border-slate-200 p-4">{{ $users->links() }}</div>
+</div>
 </div>
 @endsection

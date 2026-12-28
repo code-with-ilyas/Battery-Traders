@@ -1,4 +1,5 @@
 @extends('layouts.app') @section('title','Old Battery Exchange') @section('content')
+<div class="index-page">
 <div class="mb-5 grid gap-4 sm:grid-cols-3">
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">Old Battery Stock</p><p class="mt-1 text-3xl font-extrabold text-[#071f4d]">{{ $stockQty }}</p></div>
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">Old Stock Value</p><p class="mt-1 text-3xl font-extrabold text-[#071f4d]">Rs {{ number_format($stockValue) }}</p></div>
@@ -24,4 +25,5 @@
 @if(!$item->sale_id)@can('exchanges.delete')<form method="POST" action="{{ route('old-batteries.destroy',$item) }}" onsubmit="return confirm('Old battery delete karen?')">@csrf @method('DELETE')<button class="icon-btn danger" title="Delete"><x-btn-icon name="trash"/></button></form>@endcan @endif
 </div></td></tr>
 @empty<tr><td colspan="12" class="td py-10 text-center text-slate-500">Koi old battery nahi mili. POS Sale mein exchange karen ya Add Old Battery se add karen.</td></tr>@endforelse</tbody></table></div><div class="border-t border-slate-200 p-4">{{ $items->links() }}</div></div>
+</div>
 @endsection

@@ -1,6 +1,6 @@
 @extends('layouts.app') @section('title','New Purchase') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">New Purchase</h2><p class="form-sub">Product choose karen, quantity aur price likhen — total khud ban jayega, stock auto add hoga.</p></div><div class="form-actions"><a href="{{ route('purchases.index') }}" class="btn-cancel-red"><x-btn-icon name="x"/> Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Purchase</button></div></div>
+<div class="form-head"><div><h2 class="form-title">New Purchase</h2><p class="form-sub">Product choose karen, quantity aur price likhen — total khud ban jayega, stock auto add hoga.</p></div><div class="form-actions"><a href="{{ route('purchases.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Purchase</button></div></div>
 
 @if($suppliers->isEmpty())<div class="form-span-all rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Pehle supplier banayen. <a class="underline" href="{{ route('suppliers.create') }}">Add Supplier</a></div>@endif
 @if($products->isEmpty())<div class="form-span-all rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">Pehle product banayen. <a class="underline" href="{{ route('products.create') }}">Add Product</a></div>@endif

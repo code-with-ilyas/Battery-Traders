@@ -1,4 +1,5 @@
 @extends('layouts.app') @section('title','Expenses') @section('content')
+<div class="index-page">
 <div class="mb-5 grid gap-4 sm:grid-cols-3">
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">Today Expense</p><p class="mt-1 text-3xl font-extrabold text-red-600">Rs {{ number_format($todayTotal) }}</p></div>
 <div class="card p-5"><p class="text-sm font-semibold text-slate-500">This Month Expense</p><p class="mt-1 text-3xl font-extrabold text-[#071f4d]">Rs {{ number_format($monthTotal) }}</p></div>
@@ -19,4 +20,5 @@
 @can('expenses.delete')<form method="POST" action="{{ route('expenses.destroy',$item) }}" onsubmit="return confirm('Expense delete karen?')">@csrf @method('DELETE')<button class="icon-btn danger" title="Delete"><x-btn-icon name="trash"/></button></form>@endcan
 </div></td></tr>
 @empty<tr><td colspan="8" class="td py-10 text-center text-slate-500">Koi expense nahi mila. Add Expense se pehla kharcha likhen.</td></tr>@endforelse</tbody></table></div><div class="border-t border-slate-200 p-4">{{ $items->links() }}</div></div>
+</div>
 @endsection
