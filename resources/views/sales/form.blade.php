@@ -1,14 +1,25 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
 <div class="form-page">
-<div class="form-head"><div><h2 class="form-title">POS Sale</h2><p class="form-sub">Walk-in ya customer select karen, product search karke add karen — total khud ban jayega, stock auto kam hoga.</p></div><div class="form-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Sale</button></div></div>
+<div class="form-head"><div><h2 class="form-title">POS Sale</h2><p class="form-sub">Walk-in ya customer select karen, product dropdown se select karen — total khud ban jayega, stock auto kam hoga.</p></div><div class="form-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" form="mainForm" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save Sale</button></div></div>
 
-<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-shell">@csrf
-{{-- Design 2 Two Column Pro: left Products + Exchange, right navy Payment panel --}}
-<section class="pos-left">
-<div class="pos-search-wrap"><label class="label">Product Search</label>
-<div class="product-combo"><input id="productSearch" class="input product-search" autocomplete="off" placeholder="Product naam / brand / SKU likhen, list se select karen..."><div class="product-list" hidden></div></div></div>
-<div class="form-items overflow-x-auto rounded-xl border border-slate-200"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product *</th><th class="th w-24">Qty *</th><th class="th w-36">Unit Price *</th><th class="th w-36">Total</th><th class="th w-14"></th></tr></thead><tbody id="rows"></tbody></table></div>
-<button type="button" id="addRow" class="btn-light btn-sm" style="justify-self:start"><x-btn-icon name="plus"/> Add Product</button>
+<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-card">@csrf
+{{-- Design 1 Classic Navy Card: ek hi card, product sirf dropdown se select, cart area bara --}}
+<div class="pos-top">
+<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
+<div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
+<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
+</div>
+
+<div><label class="label">Product Search</label>
+<div class="product-combo"><input id="productSearch" class="input product-search" autocomplete="off" placeholder="Product naam / brand / SKU likhen, dropdown se select karen — cart mein add ho jayega..."><div class="product-list" hidden></div></div></div>
+
+<div class="pos-cart overflow-x-auto rounded-xl border border-slate-200"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product *</th><th class="th w-28">Qty *</th><th class="th w-40">Unit Price *</th><th class="th w-40">Total</th><th class="th w-14"></th></tr></thead><tbody id="rows"></tbody></table></div>
+
+<div class="pos-payrow">
+<div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
+<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div>
+<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
+</div>
 
 <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
 <label class="flex items-center gap-2 font-bold text-[#071f4d]"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Old Battery Exchange — customer purani battery de raha hai</label>
@@ -23,26 +34,18 @@
 <div><label class="label">Old Battery Image</label><input type="file" name="exchange_image" id="exchangeImage" accept="image/*" class="input"></div></div>
 <p class="text-sm font-semibold text-emerald-800">Misal: nayi battery Rs 25,000 − old battery Rs 5,000 = customer payable Rs 20,000. Old battery alag stock mein add ho jayegi.</p>
 </div></div>
-</section>
 
-<aside class="pos-pay">
-<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
-<div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
-<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
-<div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
 <div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div>
-<div class="pos-totals">
-<div class="pos-total-row"><span>Subtotal</span><span id="subtotal">Rs 0</span></div>
-<div class="pos-total-row"><span>Old Battery Exchange</span><span id="exchangeShow" class="pos-green">Rs 0</span></div>
-<div class="pos-total-row pos-total-main"><span>Payable Total</span><span id="grand">Rs 0</span></div>
-<div class="pos-total-row"><span>Paid</span><span id="paidShow" class="pos-green">Rs 0</span></div>
-<div class="pos-total-row pos-total-main"><span>Remaining</span><span id="remaining" class="pos-red">Rs 0</span></div>
+
+<div class="pos-totalsbar">
+<div><span>Subtotal</span><b id="subtotal">Rs 0</b></div>
+<div><span>Old Battery Exchange</span><b id="exchangeShow" class="pos-green">Rs 0</b></div>
+<div><span>Payable Total</span><b id="grand">Rs 0</b></div>
+<div><span>Paid</span><b id="paidShow" class="pos-green">Rs 0</b></div>
+<div><span>Remaining</span><b id="remaining" class="pos-red">Rs 0</b></div>
 </div>
-</aside>
 </form></div>
-<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-10 w-10 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><x-btn-icon name="photo"/></span></td>
+<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-11 w-11 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
@@ -94,7 +97,6 @@ combo(document.getElementById('productSearch'),p=>{
  setProduct(r,p);document.getElementById('productSearch').value='';delete document.getElementById('productSearch').dataset.picked;
  const q=r.querySelector('.qty');q.focus();q.select()});
 document.getElementById('priceType').addEventListener('change',e=>{document.querySelectorAll('#rows .row').forEach(r=>{if(r.querySelector('.product-id').value)r.querySelector('.price').value=r.dataset[e.target.value]||0});calc()});
-document.getElementById('addRow').addEventListener('click',()=>addRow(true));
 document.querySelectorAll('form .calc').forEach(el=>el.addEventListener('input',calc));
 const hasExchange=document.getElementById('hasExchange');
 hasExchange.addEventListener('change',e=>{document.getElementById('exchangeBox').hidden=!e.target.checked;calc()});
@@ -102,7 +104,7 @@ hasExchange.addEventListener('change',e=>{document.getElementById('exchangeBox')
 hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
  hasExchange.checked=!hasExchange.checked;hasExchange.dispatchEvent(new Event('change'));
  (hasExchange.checked?document.querySelector('[name=exchange_brand]'):document.getElementById('discount')).focus()});
-document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('.pos-pay select[name=customer_id]').focus()});
+document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('select[name=customer_id]').focus()});
 addRow(false);
 </script>
 @endsection
