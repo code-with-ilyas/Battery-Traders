@@ -35,8 +35,7 @@ class ProductController extends Controller {
  }
  public function show(Product $product): View {
   $product->load(['brand','category']);
-  $transactions=$product->transactions()->with('user')->paginate(100);
-  return view('products.show', compact('product','transactions'));
+  return view('products.show', compact('product'));
  }
  public function edit(Product $product): View { return view('products.form', $this->formData($product)); }
  public function update(Request $request, Product $product): RedirectResponse {

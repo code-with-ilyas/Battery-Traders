@@ -92,7 +92,7 @@ class CategoryProductImageTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())->get("/products/{$product->id}")
-            ->assertOk()->assertSee('Current Stock')->assertSee('Stock History')
+            ->assertOk()->assertSee('Current Stock')->assertDontSee('Stock History')
             ->assertDontSee('Location Stock')->assertDontSee('Serial Numbers')
             ->assertDontSee('Damaged / Returned');
     }

@@ -16,7 +16,7 @@
     </div>
   </div>
   <div class="overflow-x-auto"><table class="w-full">
-    <thead class="bg-slate-50"><tr><th class="th">S.No</th><th class="th">Image</th><th class="th">Product</th><th class="th">Brand / Category</th><th class="th">Ah / Volt</th><th class="th">Prices (P / R / W)</th><th class="th">Stock</th><th class="th text-right">Actions</th></tr></thead>
+    <thead class="bg-slate-50"><tr><th class="th">S.No</th><th class="th">Image</th><th class="th">Product</th><th class="th">Brand / Category</th><th class="th">Ah / Volt</th><th class="th"><span class="block text-center leading-tight">Prices</span><span class="block text-center text-[11px] font-semibold leading-tight text-slate-500">P / R / W</span></th><th class="th">Stock</th><th class="th text-right">Actions</th></tr></thead>
     <tbody class="divide-y divide-slate-100">
     @forelse($products as $product)
       <tr class="hover:bg-slate-50">
