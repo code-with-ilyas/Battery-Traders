@@ -1,7 +1,7 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
-{{-- Jalil Traders POS jaisa: top header bilkul nahi, cart 80% left, baaki 20% side panel right --}}
+{{-- Jalil Traders POS jaisa: top header bilkul nahi, cart 70% left, baaki 30% side panel right, upar fields side-by-side (scroll nahi) --}}
 <form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-jalil">@csrf
-<section class="pos-cart80">
+<section class="pos-cart70">
 <div class="pos-searchbar"><label class="label">Product Search</label>
 <div class="product-combo"><input id="productSearch" class="input product-search" autocomplete="off" placeholder="Product naam / brand / SKU likhen, dropdown se select karen — cart mein add ho jayega..."><div class="product-list" hidden></div></div></div>
 
@@ -23,16 +23,16 @@
 
 </section>
 
-<aside class="pos-side20 pos-side-style3">
+<aside class="pos-side30 pos-side-style3">
 <div class="pos-side-scroll">
 <h2 class="pos-side-title">Payment</h2>
 <div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
-<div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
-<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
-<div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
-<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div>
+<div class="pos-pair"><div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
+<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div></div>
+<div class="pos-pair"><div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
+<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div></div>
+<div class="pos-pair"><div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
+<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div></div>
 </div>
 
 <div class="pos-side-pay">
