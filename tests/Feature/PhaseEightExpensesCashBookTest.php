@@ -22,7 +22,7 @@ class PhaseEightExpensesCashBookTest extends TestCase
  public function test_expense_crud_search_and_image(): void
  {
   $admin=$this->admin();
-  $this->actingAs($admin)->get('/expenses')->assertOk()->assertSee('Today Expense')->assertSee('>Image<',false);
+  $this->actingAs($admin)->get('/expenses')->assertOk()->assertSee('Total Expense')->assertSee('>Image<',false);
   $this->get('/expenses/create')->assertOk()->assertSee('Add Expense')->assertSee('Receipt / Image');
   $this->post('/expenses',[
    'category'=>'Rent','title'=>'December shop rent','expense_date'=>now()->toDateString(),
