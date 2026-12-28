@@ -136,6 +136,27 @@
   .pos-totalsbar b{display:block;font-size:20px;font-weight:900;color:#071f4d;margin-top:2px}
   .pos-totalsbar .pos-green{color:#059669}
   .pos-totalsbar .pos-red{color:#dc2626}
+
+  /* POS Jalil Traders jaisa: top header bilkul nahi, cart 80% left, baaki 20% side right */
+  main:has(.pos-jalil){height:100dvh;overflow:hidden;padding:10px!important;max-width:none!important}
+  body:has(.pos-jalil){overflow:hidden}
+  .pos-jalil{display:grid;grid-template-columns:minmax(0,4fr) minmax(270px,1fr);gap:12px;height:100%;min-height:0}
+  .pos-cart80{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06);display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+  .pos-searchbar .input{padding:11px 14px;font-size:15.5px;font-weight:700}
+  .pos-cart80 .pos-cart{flex:1 1 auto;min-height:0}
+  .pos-side20{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 3px rgba(7,31,77,.06);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+  .pos-side-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;padding:14px}
+  .pos-side-scroll::-webkit-scrollbar{display:none}
+  .pos-side-scroll .input{padding:9px 11px;font-size:14.5px;font-weight:600;width:100%}
+  .pos-side-pay{flex:0 0 auto;border-top:2px solid #071f4d;background:#f8fafc;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .pos-side-pay .pos-totalsbar{grid-template-columns:1fr;text-align:left;padding:10px 14px;gap:6px;background:#fff;border:1px solid #e2e8f0}
+  .pos-side-pay .pos-totalsbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pos-side-pay .pos-totalsbar span{font-size:13.5px}
+  .pos-side-pay .pos-totalsbar b{font-size:19px;margin-top:0;white-space:nowrap}
+  .pos-side-actions{display:flex;gap:8px}
+  .pos-side-actions .btn-cancel-red{flex:1;padding:.7rem .9rem;font-size:.9rem}
+  .pos-save{flex:1.4;justify-content:center;padding:.7rem .9rem;font-size:.95rem;font-weight:800}
+  @media (max-width:1023px){main:has(.pos-jalil){height:auto;overflow:visible}body:has(.pos-jalil){overflow:auto}.pos-jalil{grid-template-columns:1fr;height:auto}.pos-cart80 .pos-cart{min-height:260px}.pos-side-scroll{overflow:visible}}
   @media (max-width:1023px){.pos-top,.pos-payrow{grid-template-columns:1fr}.pos-totalsbar{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-cart{min-height:220px}}
   @media (min-width:640px){
     .form-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -308,7 +329,7 @@
   </aside>
   @endunless
   <div class="min-w-0 flex-1 {{ $hideSidebar ? '' : 'lg:pl-64' }}">
-    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    @unless($hideSidebar)<header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div class="flex items-center gap-3">
           <img src="{{ \App\Models\Setting::logoUrl() }}" class="h-11 w-11 rounded-full object-contain {{ $hideSidebar ? '' : 'lg:hidden' }}" alt="{{ \App\Models\Setting::softwareName() }}">
@@ -367,7 +388,7 @@
           </div></details>
         <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-light text-red-600">Logout</button></form>
       </nav>@endunless
-    </header>
+    </header>@endunless
     <main class="mx-auto {{ $hideSidebar ? 'max-w-[1700px]' : 'max-w-[1500px]' }} p-4 sm:p-6">
       @if(session('success'))<div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">{{ session('success') }}</div>@endif
       @if($errors->any())<div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $errors->first() }}</div>@endif
