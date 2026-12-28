@@ -39,6 +39,11 @@ class PricesShowPageTest extends TestCase
             ->assertDontSee('Prices (P / R / W)');
 
         // Show page simple professional: detail table hai, Stock History nahi.
+        // Header area (naam, brand/category/SKU, Back/Edit) main show card ke andar hai.
+        $showHtml = $this->get("/products/{$product->id}")->assertOk()->getContent();
+        $this->assertStringContainsString('class="show-head show-card-head"', $showHtml);
+        $this->assertLessThan(strpos($showHtml, 'show-card-head'), strpos($showHtml, 'card show-body'));
+        $this->assertSame(1, substr_count($showHtml, '<h2 class="show-title">Pronix Show Battery</h2>'));
         $this->get("/products/{$product->id}")->assertOk()
             ->assertSee('Pronix Show Battery')
             ->assertSee('Purchase Price')->assertSee('Retail Price')->assertSee('Wholesale Price')

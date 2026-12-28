@@ -75,7 +75,7 @@ class CorrectionsDec28Test extends TestCase
             'purchase_price' => 10000, 'retail_price' => 12500, 'is_active' => 1, 'current_stock' => 5,
         ]);
         $this->get("/products/{$product->id}")->assertOk()
-            ->assertSee('class="show-head"', false)
+            ->assertSee('class="show-head show-card-head"', false)
             ->assertSee('detail-table', false)
             ->assertDontSee('h-40 w-full');
         $this->assertStringContainsString('.show-img{width:88px;height:88px', $html);

@@ -2,15 +2,17 @@
 @section('title', $product->name)
 @section('content')
 <div class="show-page">
-<div class="show-head"><div><h2 class="show-title">{{ $product->name }}</h2><p class="show-sub">{{ $product->brand->name }} · {{ $product->category->name }} · SKU {{ $product->sku }}</p></div><div class="form-actions"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan</div></div>
 <div class="card show-body overflow-hidden">
-  <div class="flex flex-wrap items-center gap-4 border-b border-slate-200 p-5">
+  <div class="show-head show-card-head">
     @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" class="show-img" alt="{{ $product->name }}">@else<div class="show-img-empty"><x-btn-icon name="photo" /></div>@endif
     <div class="min-w-0 flex-1">
-      <h2 class="text-xl font-extrabold text-[#071f4d]">{{ $product->name }}</h2>
-      <p class="text-sm text-slate-500">{{ $product->brand->name }} · {{ $product->category->name }}{{ $product->model ? ' · '.$product->model : '' }}</p>
+      <h2 class="show-title">{{ $product->name }}</h2>
+      <p class="show-sub">{{ $product->brand->name }} · {{ $product->category->name }} · SKU {{ $product->sku }}{{ $product->model ? ' · '.$product->model : '' }}</p>
     </div>
-    <span class="rounded-full px-3 py-1 text-sm font-bold {{ $product->is_low_stock ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700' }}">Current Stock: {{ $product->current_stock }}{{ $product->is_low_stock ? ' Low' : '' }}</span>
+    <div class="flex flex-col items-end gap-2">
+      <div class="form-actions"><a href="{{ route('products.index') }}" class="btn-light btn-sm"><x-btn-icon name="arrow-left" /> Back</a>@can('products.edit')<a href="{{ route('products.edit', $product) }}" class="btn-primary btn-sm"><x-btn-icon name="pencil" /> Edit</a>@endcan</div>
+      <span class="rounded-full px-3 py-1 text-sm font-bold {{ $product->is_low_stock ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700' }}">Current Stock: {{ $product->current_stock }}{{ $product->is_low_stock ? ' Low' : '' }}</span>
+    </div>
   </div>
   <div class="grid gap-x-10 gap-y-1 p-5 md:grid-cols-2">
     <table class="detail-table"><tbody>
