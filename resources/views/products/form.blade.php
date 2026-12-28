@@ -15,7 +15,7 @@
     <div><label class="label">Technology</label><select name="technology" class="input"><option value="">Select karen</option>@foreach(\App\Models\Product::TECHNOLOGIES as $t)<option @selected(old('technology', $product->technology)===$t)>{{ $t }}</option>@endforeach</select></div>
     <div><label class="label">Ampere / Ah</label><input type="number" step="0.01" min="0" name="ampere_ah" value="{{ old('ampere_ah', $product->ampere_ah) }}" class="input"></div>
     <div><label class="label">Voltage</label><input type="number" step="0.01" min="0" name="voltage" value="{{ old('voltage', $product->voltage) }}" class="input"></div>
-    <div><label class="label">SKU (Optional — khaali chorne par auto ban jayega)</label><input name="sku" placeholder="Optional" value="{{ old('sku', $product->sku) }}" class="input"></div>
+    <div><label class="label">SKU</label><input name="sku" value="{{ old('sku', $product->sku) }}" class="input"></div>
     <div><label class="label">Purchase Price (Rs) *</label><input type="number" step="0.01" min="0" name="purchase_price" value="{{ old('purchase_price', $product->purchase_price) }}" class="input" required></div>
     <div><label class="label">Retail Price (Rs) *</label><input type="number" step="0.01" min="0" name="retail_price" value="{{ old('retail_price', $product->retail_price) }}" class="input" required></div>
     <div><label class="label">Wholesale Price (Rs)</label><input type="number" step="0.01" min="0" name="wholesale_price" value="{{ old('wholesale_price', $product->wholesale_price) }}" class="input"></div>

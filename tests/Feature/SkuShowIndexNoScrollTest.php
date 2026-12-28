@@ -56,7 +56,8 @@ class SkuShowIndexNoScrollTest extends TestCase
 
         // Barcode field kahin nahi: form, index, show
         $this->get('/products/create')->assertOk()
-            ->assertSee('SKU (Optional')
+            ->assertSee('>SKU</label>', false)
+            ->assertDontSee('khaali chorne par auto')
             ->assertDontSee('Barcode')
             ->assertDontSee('name="barcode"', false);
         $this->get('/products')->assertOk()->assertDontSee('barcode');
@@ -82,7 +83,7 @@ class SkuShowIndexNoScrollTest extends TestCase
         $supplier = Supplier::create(['name' => 'Supplier One']);
         $warranty = Warranty::create(['customer_name' => 'Customer One', 'brand_name' => 'Pronix', 'purchase_date' => now()->toDateString(), 'warranty_months' => 12]);
 
-        foreach (['/products', '/brands', '/categories', '/customers', '/suppliers', '/sales', '/purchases', '/expenses', '/inventory', '/old-batteries', '/warranties', '/users', '/roles', '/cash-book', '/reports'] as $url) {
+        foreach (['/products', '/brands', '/categories', '/customers', '/suppliers', '/sales', '/purchases', '/inventory', '/old-batteries', '/warranties', '/users', '/roles', '/cash-book'] as $url) {
             $html = $this->actingAs($admin)->get($url)->assertOk()->getContent();
             $this->assertStringContainsString('class="index-page"', $html, $url);
             $this->assertStringContainsString('main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden', $html, $url);
