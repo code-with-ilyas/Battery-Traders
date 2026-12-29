@@ -33,4 +33,19 @@ class InvoicePrintEnterTest extends TestCase {
    ->assertSee('CLAIM INVOICE')->assertSee('Claim Invoice No')->assertSee('Total Battery')
    ->assertSee('Claim Issue')->assertSee('Items: 1')->assertSee('Print Claim Invoice');
  }
+
+ public function test_pos_save_and_save_print_buttons_flow(): void {
+  $admin=$this->admin();
+  $brand=Brand::create(['name'=>'Pronix']); $cat=Category::create(['name'=>'Car Battery']);
+  $product=Product::create(['name'=>'P-65','model'=>'P-65','brand_id'=>$brand->id,'category_id'=>$cat->id,'sku'=>'SBT-065','purchase_price'=>14000,'retail_price'=>17500,'wholesale_price'=>16000,'current_stock'=>5]);
+  $this->actingAs($admin)->get(route('sales.create'))->assertOk()
+   ->assertSee('name="action" value="save"',false)->assertSee('name="action" value="save_print"',false)
+   ->assertSee('Save + Print')->assertDontSee('target="_blank"',false);
+  $payload=['sale_date'=>now()->toDateString(),'price_type'=>'retail','paid_amount'=>17500,'payment_method'=>'Cash','items'=>[['product_id'=>$product->id,'quantity'=>1,'unit_price'=>17500]]];
+  $this->actingAs($admin)->post(route('sales.store'),$payload+['action'=>'save'])->assertRedirect(route('sales.create'));
+  $this->actingAs($admin)->post(route('sales.store'),$payload+['action'=>'save_print'])
+   ->assertRedirect(route('sales.show',[Sale::latest('id')->first(),'auto_print'=>1]));
+  $this->actingAs($admin)->get(route('sales.show',[Sale::latest('id')->first(),'auto_print'=>1]))->assertOk()
+   ->assertSee('afterprint',false)->assertSee(route('sales.create'),false)->assertSee('window.print()',false);
+ }
 }

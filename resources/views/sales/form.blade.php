@@ -47,7 +47,7 @@
 <div><span>Paid</span><b id="paidShow">Rs 0</b></div>
 <div class="pos3-remaining"><span>Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
-<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" class="btn-primary pos-save">Save Sale</button></div>
+<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
 </div>
 </aside>
 </form>

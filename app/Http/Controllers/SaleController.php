@@ -35,6 +35,7 @@ class SaleController extends Controller
             'discount'=>['nullable','numeric','min:0'],'paid_amount'=>['nullable','numeric','min:0'],
             'payment_method'=>['required',Rule::in(['Cash','Bank','JazzCash','Easypaisa','Other'])],
             'note'=>['nullable','string','max:255'],
+            'action'=>['nullable',Rule::in(['save','save_print'])],
             'has_exchange'=>['boolean'],
             'exchange_brand'=>['nullable','string','max:100'],'exchange_model'=>['nullable','string','max:100'],
             'exchange_condition'=>['nullable',Rule::in(['Good','Used','Weak','Dead','Damaged'])],
@@ -82,7 +83,9 @@ class SaleController extends Controller
             }
             return $sale;
         });
-        return redirect()->route('sales.show',$sale)->with('success',$exchange>0?'Sale save ho gayi — old battery exchange stock mein add ho gayi hai.':'Sale save ho gayi, stock kam ho gaya hai.');
+        $message=$exchange>0?'Sale save ho gayi — old battery exchange stock mein add ho gayi hai.':'Sale save ho gayi, stock kam ho gaya hai.';
+        if(($data['action']??'save')==='save_print') return redirect()->route('sales.show',[$sale,'auto_print'=>1])->with('success',$message);
+        return redirect()->route('sales.create')->with('success',$message);
     }
     public function show(Sale $sale): View { $sale->load(['customer','items.product.brand','user','oldBattery']); return view('sales.show',['item'=>$sale]); }
     public function destroy(Request $request, Sale $sale, InventoryService $inventory): RedirectResponse
