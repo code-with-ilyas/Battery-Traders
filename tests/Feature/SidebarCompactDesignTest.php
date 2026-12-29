@@ -23,7 +23,7 @@ class SidebarCompactDesignTest extends TestCase
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
 
         // Compact links: 13px bold white text, 17px icons, kam padding.
-        $this->assertStringContainsString('padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
+        $this->assertStringContainsString('padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
         $this->assertStringContainsString('.sb .nav-link svg{width:17px;height:17px', $html);
 
         // Scrollbar ka nishan hidden, scroll phir bhi chalega (overflow-y-auto).
@@ -31,12 +31,15 @@ class SidebarCompactDesignTest extends TestCase
         $this->assertStringContainsString('.sb-nav::-webkit-scrollbar{display:none}', $html);
         $this->assertStringContainsString('class="sb-nav flex-1 space-y-1 overflow-y-auto', $html);
 
-        // Sidebar footer / bottom user card wapas hai.
-        $this->assertStringContainsString('sb-user', $html);
+        // Sidebar footer / bottom user card remove hai; links mein thora space hai.
+        $this->assertStringNotContainsString('sb-user', $html);
+        $this->assertStringNotContainsString('sb-avatar', $html);
+        $this->assertStringContainsString('.sb-nav>*+*{margin-top:8px}', $html);
+        $this->assertStringContainsString('.sb-group-btn{', $html);
+        $this->assertStringContainsString('padding:9px 10px;color:#fff', $html);
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
         $this->assertNotEmpty($aside);
-        $this->assertStringContainsString('Online', $aside[0]);
-        $this->assertStringContainsString('Logout', $aside[0]);
+        $this->assertStringNotContainsString('Logout', $aside[0]);
 
         // Logout top-right profile dropdown me hai.
         preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
