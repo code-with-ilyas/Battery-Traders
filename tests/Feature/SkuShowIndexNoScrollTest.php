@@ -75,7 +75,7 @@ class SkuShowIndexNoScrollTest extends TestCase
         $this->assertStringNotContainsString('<svg', $m[1]);
     }
 
-    public function test_index_and_show_pages_no_scroll_pro_shell(): void
+    public function test_index_and_show_pages_normal_scroll_pro_shell(): void
     {
         $admin = $this->admin();
         $product = Product::create($this->payload(['sku' => 'SBT-SHOW-1']) + ['current_stock' => 5]);
@@ -86,7 +86,10 @@ class SkuShowIndexNoScrollTest extends TestCase
         foreach (['/products', '/brands', '/categories', '/customers', '/suppliers', '/sales', '/purchases', '/inventory', '/old-batteries', '/warranties', '/users', '/roles', '/cash-book'] as $url) {
             $html = $this->actingAs($admin)->get($url)->assertOk()->getContent();
             $this->assertStringContainsString('class="index-page"', $html, $url);
-            $this->assertStringContainsString('main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden', $html, $url);
+            // Normal professional scroll: page scroll band nahi, table scrollbar chhupa nahi
+            $this->assertStringContainsString('body:has(.form-page,.index-page,.show-page){overflow-y:auto}', $html, $url);
+            $this->assertStringNotContainsString('body:has(.form-page,.index-page,.show-page){overflow:hidden}', $html, $url);
+            $this->assertStringNotContainsString('.index-page .overflow-x-auto::-webkit-scrollbar{display:none}', $html, $url);
         }
 
         foreach (["/products/{$product->id}", "/customers/{$customer->id}", "/suppliers/{$supplier->id}", "/warranties/{$warranty->id}"] as $url) {
@@ -94,5 +97,20 @@ class SkuShowIndexNoScrollTest extends TestCase
             $this->assertStringContainsString('class="show-page"', $html, $url);
             $this->assertStringContainsString('class="show-head', $html, $url);
         }
+    }
+
+    public function test_customer_edit_save_buttons_and_enter_reaches_save(): void
+    {
+        $admin = $this->admin();
+        $customer = Customer::create(['name' => 'Customer Save', 'phone' => '0300']);
+        $html = $this->actingAs($admin)->get("/customers/{$customer->id}/edit")->assertOk()->getContent();
+        // Save upar bhi hai aur form ke andar neeche bhi, taake scroll karke hamesha mile
+        $this->assertGreaterThanOrEqual(2, substr_count($html, '> Save</button>'));
+        // Enter flow form ke bahar wale Save button tak bhi pohnchta hai
+        $this->assertStringContainsString('button[form="', $html);
+        // Asal save kaam karta hai
+        $this->put("/customers/{$customer->id}", ['name' => 'Customer Saved', 'phone' => '0311', 'is_active' => 1])
+            ->assertRedirect(route('customers.index'));
+        $this->assertDatabaseHas('customers', ['id' => $customer->id, 'name' => 'Customer Saved', 'phone' => '0311']);
     }
 }
