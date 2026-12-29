@@ -24,7 +24,7 @@ class InvoicePrintEnterTest extends TestCase {
    ->assertSee('SALE INVOICE')->assertSee('SANAN BATTERY')->assertSee('Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar')
    ->assertSee('03336268019')->assertSee('03139777379')->assertSee('Amount in Words')
    ->assertSee('Scrap rate')->assertSee('Remaining Amount')->assertSee('Authorized Signature')->assertSee('Official Our Stamp')
-   ->assertSee('Enter = next field',false);
+   ->assertSee('Enter dabane par agla field',false);
  }
  public function test_claim_invoice_print_same_to_same(): void {
   $admin=$this->admin();
