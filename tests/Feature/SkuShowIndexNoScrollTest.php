@@ -102,15 +102,15 @@ class SkuShowIndexNoScrollTest extends TestCase
     public function test_customer_edit_save_buttons_and_enter_reaches_save(): void
     {
         $admin = $this->admin();
-        $customer = Customer::create(['name' => 'Customer Save', 'phone' => '0300']);
+        $customer = Customer::create(['name' => 'Customer Save', 'whatsapp' => '0300']);
         $html = $this->actingAs($admin)->get("/customers/{$customer->id}/edit")->assertOk()->getContent();
         // Save upar bhi hai aur form ke andar neeche bhi, taake scroll karke hamesha mile
         $this->assertGreaterThanOrEqual(2, substr_count($html, '> Save</button>'));
         // Enter flow form ke bahar wale Save button tak bhi pohnchta hai
         $this->assertStringContainsString('button[form="', $html);
         // Asal save kaam karta hai
-        $this->put("/customers/{$customer->id}", ['name' => 'Customer Saved', 'phone' => '0311', 'is_active' => 1])
+        $this->put("/customers/{$customer->id}", ['name' => 'Customer Saved', 'whatsapp' => '0311', 'is_active' => 1])
             ->assertRedirect(route('customers.index'));
-        $this->assertDatabaseHas('customers', ['id' => $customer->id, 'name' => 'Customer Saved', 'phone' => '0311']);
+        $this->assertDatabaseHas('customers', ['id' => $customer->id, 'name' => 'Customer Saved', 'whatsapp' => '0311']);
     }
 }

@@ -103,7 +103,7 @@ class DemoDataSeeder extends Seeder
             ['Exide Battery Center', '0300-1234505', 'Charsadda Road, Peshawar'],
         ] as [$name, $phone, $address]) {
             $suppliers[] = Supplier::firstOrCreate(['name' => $name], [
-                'phone' => $phone, 'whatsapp' => $phone, 'address' => $address, 'is_active' => true,
+                'whatsapp' => $phone, 'address' => $address, 'is_active' => true,
             ]);
         }
 
@@ -117,7 +117,7 @@ class DemoDataSeeder extends Seeder
             ['Imran Shah', '0321-1234505', 'Ring Road, Peshawar'],
         ] as [$name, $phone, $address]) {
             $customers[] = Customer::firstOrCreate(['name' => $name], [
-                'phone' => $phone, 'whatsapp' => $phone, 'address' => $address, 'is_active' => true,
+                'whatsapp' => $phone, 'address' => $address, 'is_active' => true,
             ]);
         }
 
@@ -191,7 +191,7 @@ class DemoDataSeeder extends Seeder
                 'customer_id' => $customers[$i]->id, 'product_id' => $product->id,
                 'user_id' => $userId,
                 'customer_name' => $customers[$i]->name,
-                'customer_phone' => $customers[$i]->phone,
+                'customer_phone' => $customers[$i]->whatsapp ?: $customers[$i]->phone,
                 'brand_name' => $product->brand?->name, 'model' => $product->model,
                 'invoice_no' => 'DEMO-INV-00'.($i + 1),
                 'purchase_date' => today()->subDays(10 - $i),
