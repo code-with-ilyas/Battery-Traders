@@ -70,11 +70,22 @@ class PosDesign2Test extends TestCase {
    ->assertSee('id="subtotal"',false)->assertSee('id="exchangeShow"',false)->assertSee('id="grand"',false)
    ->assertSee('id="paidShow"',false)->assertSee('id="remaining"',false);
  }
- public function test_pos_exchange_fields_visible_and_auto_check(): void {
+ public function test_pos_exchange_hidden_by_default_click_to_open_and_auto_check(): void {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
-  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()->getContent();
-  // Exchange fields image ki tarah hamesha nazar ayenge, bharte hi checkbox auto on
+  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
+   ->assertSee('id="exchangeToggle"',false)->assertSee('click karen, open hoga')
+   ->assertSee('aria-expanded="false"',false)
+   ->getContent();
+  // Old Battery Exchange by default hide, heading click par open/close
+  $this->assertStringContainsString('id="exchangeBox" class="pos3-exchange-grid"  hidden',$html);
+  $this->assertStringContainsString('.pos3-exchange-grid[hidden]{display:none}',$html);
+  $this->assertStringContainsString("exchangeToggle.addEventListener('click',()=>setExchangeOpen(exchangeBox.hidden))",$html);
+  $this->assertStringContainsString('if(hasExchange.checked)setExchangeOpen(true)',$html);
+  // Exchange fields bharte hi checkbox auto on, totals mein minus
   $this->assertStringContainsString("document.querySelectorAll('#exchangeBox input,#exchangeBox select')",$html);
-  $this->assertStringNotContainsString('@if(!old',$html);
+  // Cart area mein zyada items: compact rows, choti thumb, kam padding
+  $this->assertStringContainsString('.pos-3cards .pos-cart .td{padding:5px 12px;vertical-align:middle}',$html);
+  $this->assertStringContainsString('h-9 w-9',$html);
+  $this->assertStringContainsString('.pos3-cartwrap{flex:1 1 auto;min-height:0;overflow-y:auto;',$html);
  }
 }

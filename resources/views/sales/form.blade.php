@@ -10,8 +10,8 @@
 <div class="pos3-empty" id="posCartEmpty">Cart area — aur products yahan add honge</div></div>
 
 <div class="pos3-exchange">
-<div class="pos3-exchange-head"><h3>Old Battery Exchange</h3><label class="pos3-exchange-check"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Customer purani battery de raha hai</label></div>
-<div id="exchangeBox" class="pos3-exchange-grid">
+<div class="pos3-exchange-head"><button type="button" id="exchangeToggle" class="pos3-exchange-toggle" aria-expanded="{{ old('has_exchange') ? 'true' : 'false' }}" aria-controls="exchangeBox"><h3>Old Battery Exchange</h3><span class="pos3-exchange-hint">click karen, open hoga</span><span class="pos3-exchange-chev" aria-hidden="true">⌄</span></button><label class="pos3-exchange-check"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Customer purani battery de raha hai</label></div>
+<div id="exchangeBox" class="pos3-exchange-grid" @if(!old('has_exchange')) hidden @endif>
 <div><label class="label">Brand</label><input name="exchange_brand" value="{{ old('exchange_brand') }}" class="input" placeholder="Pronix"></div>
 <div><label class="label">Model</label><input name="exchange_model" value="{{ old('exchange_model') }}" class="input" placeholder="65Ah"></div>
 <div><label class="label">Condition</label><select name="exchange_condition" class="input">@foreach(['Good','Used','Weak','Dead','Damaged'] as $c)<option @selected(old('exchange_condition','Used')===$c)>{{ $c }}</option>@endforeach</select></div>
@@ -52,7 +52,7 @@
 </div>
 </aside>
 </form>
-<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-11 w-11 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-11 w-11 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
+<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-9 w-9 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-9 w-9 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
@@ -107,7 +107,10 @@ combo(document.getElementById('productSearch'),p=>{
 document.getElementById('priceType').addEventListener('change',e=>{document.querySelectorAll('#rows .row').forEach(r=>{if(r.querySelector('.product-id').value)r.querySelector('.price').value=r.dataset[e.target.value]||0});calc()});
 document.querySelectorAll('form .calc').forEach(el=>el.addEventListener('input',calc));
 const hasExchange=document.getElementById('hasExchange');
-hasExchange.addEventListener('change',calc);
+const exchangeBox=document.getElementById('exchangeBox'),exchangeToggle=document.getElementById('exchangeToggle');
+function setExchangeOpen(open){exchangeBox.hidden=!open;exchangeToggle.setAttribute('aria-expanded',open?'true':'false')}
+exchangeToggle.addEventListener('click',()=>setExchangeOpen(exchangeBox.hidden));
+hasExchange.addEventListener('change',()=>{if(hasExchange.checked)setExchangeOpen(true);calc()});
 document.querySelectorAll('#exchangeBox input,#exchangeBox select').forEach(el=>el.addEventListener('input',()=>{hasExchange.checked=true;calc()}));
 document.getElementById('posCartEmpty').addEventListener('click',()=>document.getElementById('productSearch').focus());
 /* Enter har field par: checkbox/file par bhi next field (global script baaki fields sambhalta hai) */
