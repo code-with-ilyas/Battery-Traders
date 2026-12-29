@@ -212,15 +212,16 @@
     .form-span-all{grid-column:1/-1}
   }
   @media (min-width:1024px){
-    main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden;padding:10px 16px}
-    .form-page{height:100%;min-height:0}
-    .form-card{flex:1;min-height:0;overflow:hidden}
+    /* Normal professional scroll: page khud scroll hoga, kuch kata/chhupa nahi rahega */
+    main:has(.form-page,.index-page,.show-page){height:auto;min-height:calc(100dvh - 69px);overflow:visible;padding:10px 16px}
+    .form-page{min-height:0}
+    .form-card{overflow:visible}
     .form-page .img-field{display:flex;flex-direction:column}
-    .form-page .img-box{flex:1}
-    .form-page .img-box>img{height:100%;min-height:104px}
+    .form-page .img-box{min-height:104px}
+    .form-page .img-box>img{height:118px;min-height:104px}
   }
 
-  /* Index + Show pages: page scroll nahi, table andar scroll hoga; Show pro level */
+  /* Index + Show pages: normal page scroll, table sirf side par (horizontal) scroll; Show pro level */
   .index-page,.show-page{display:flex;flex-direction:column;gap:10px}
   .show-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #059669;border-radius:14px;padding:10px 16px;color:#071f4d}
   .show-card-head{border:0;border-left:5px solid #059669;border-bottom:1px solid #e2e8f0;border-radius:0;padding:14px 18px;justify-content:flex-start}
@@ -241,16 +242,12 @@
   .index-page .text-3xl,.show-page .text-3xl{font-size:22px}
   .index-page .text-xl,.show-page .text-xl{font-size:17px}
   @media (min-width:1024px){
-    body:has(.form-page,.index-page,.show-page){overflow:hidden}
-    .index-page,.show-page{height:100%;min-height:0}
-    .index-page>.card:last-child,.show-page>.card:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
-    .index-page .overflow-x-auto,.show-page .overflow-x-auto{overflow:auto;min-height:0;flex:1;scrollbar-width:none}
-    .index-page .overflow-x-auto::-webkit-scrollbar,.show-page .overflow-x-auto::-webkit-scrollbar{display:none}
-    .index-page thead th,.show-page thead th{position:sticky;top:0;background:#f8fafc;z-index:1}
-    .show-page>.grid{min-height:0}
-    .show-body{flex:1;min-height:0}
-    .show-body>.card{overflow:auto;scrollbar-width:none}
-    .show-body>.card::-webkit-scrollbar{display:none}
+    body:has(.form-page,.index-page,.show-page){overflow-y:auto}
+    .index-page,.show-page{height:auto;min-height:0}
+    .index-page>.card:last-child,.show-page>.card:last-child{display:flex;flex-direction:column}
+    .index-page .overflow-x-auto,.show-page .overflow-x-auto{overflow-x:auto;overflow-y:visible;scrollbar-width:auto}
+    .index-page thead th,.show-page thead th{background:#f8fafc}
+    .show-body>.card{overflow:visible}
   }
   /* Reports/Expenses Design 1 Classic Navy Card: scroll allowed */
   .scroll-page{display:flex;flex-direction:column;gap:14px}
@@ -487,7 +484,9 @@ document.addEventListener('keydown',function(e){
  if(['submit','button','checkbox','radio','file','hidden','image','reset'].indexOf(type)>-1)return;
  e.preventDefault();
  var scope=t.form||document;
- var fields=Array.prototype.filter.call(scope.querySelectorAll('input,select,textarea,button[type="submit"],button:not([type])'),function(el){
+ var els=Array.prototype.slice.call(scope.querySelectorAll('input,select,textarea,button[type="submit"],button:not([type])'));
+ if(t.form&&t.form.id){Array.prototype.forEach.call(document.querySelectorAll('button[form="'+t.form.id+'"]'),function(b){if(els.indexOf(b)===-1)els.push(b);});}
+ var fields=Array.prototype.filter.call(els,function(el){
   var ty=(el.getAttribute('type')||'').toLowerCase();
   return !el.disabled&&el.offsetParent!==null&&['hidden','checkbox','radio','file'].indexOf(ty)===-1;
  });

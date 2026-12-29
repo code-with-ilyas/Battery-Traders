@@ -25,7 +25,7 @@ class CreateEditNoScrollDesignTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_all_create_edit_pages_use_design1_no_scroll_top_right_red_cancel(): void
+    public function test_all_create_edit_pages_use_design1_normal_scroll_top_right_red_cancel(): void
     {
         $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
         $brand = Brand::firstOrCreate(['name' => 'Pronix']);
@@ -53,9 +53,10 @@ class CreateEditNoScrollDesignTest extends TestCase
 
         foreach ($pages as $url) {
             $html = $this->actingAs($admin)->get($url)->assertOk()->getContent();
-            // Design 1 shell + no-scroll CSS
+            // Design 1 shell + normal scroll CSS (fields/Save kata nahi rahega)
             $this->assertStringContainsString('form-page', $html, $url);
-            $this->assertStringContainsString('main:has(.form-page,.index-page,.show-page){height:calc(100dvh - 69px);overflow:hidden', $html, $url);
+            $this->assertStringContainsString('main:has(.form-page,.index-page,.show-page){height:auto', $html, $url);
+            $this->assertStringNotContainsString('body:has(.form-page,.index-page,.show-page){overflow:hidden}', $html, $url);
             // Buttons top-right: form-head ke andar red Cancel pehle, phir Save
             preg_match('/<div class="form-head">.*?<\/div><\/div>/s', $html, $head);
             $this->assertNotEmpty($head, $url);

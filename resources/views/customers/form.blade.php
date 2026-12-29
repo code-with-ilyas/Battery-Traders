@@ -9,5 +9,6 @@
 <div><label class="label">Opening Balance — pehle se lena hai (Rs)</label><input type="number" step="0.01" min="0" name="opening_balance" value="{{ old('opening_balance',$item->opening_balance??0) }}" class="input"></div>
 <x-image-field class="form-span-2" label="Customer Image" :url="$item->imageUrl()" :alt="$item->name" fit="contain"/>
 <label class="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$item->exists?$item->is_active:true)) class="h-4 w-4 accent-emerald-600"> Active</label>
+<div class="form-span-all" style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:12px"><a href="{{ route('customers.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" class="btn-primary btn-sm"><x-btn-icon name="check"/> Save</button></div>
 </form></div>
 @endsection
