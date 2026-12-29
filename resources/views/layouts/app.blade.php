@@ -142,33 +142,39 @@
   body:has(.pos-3cards){overflow:hidden}
   .pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);gap:14px;height:100%;min-height:0}
   .pos3-card{background:#fff;border:1px solid #dbe4ee;border-radius:18px;box-shadow:0 2px 8px rgba(7,31,77,.07);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
-  .pos3-head{flex:0 0 auto;background:#062a45;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px}
+  .pos3-head{flex:0 0 auto;background:#062a45;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px}
   .pos3-head h2{font-size:19px;font-weight:800;margin:0;line-height:1.2;white-space:nowrap}
   .pos3-pct{color:#10b981;font-size:14px;font-weight:800}
-  .pos3-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 18px;min-width:0}
+  .pos3-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 18px;min-width:0}
   .pos3-search{flex:0 0 auto;min-width:0}
-  .pos3-search .input{width:100%;height:46px;border:2px solid #059669;border-radius:10px;padding:10px 38px 10px 14px;font-size:14.5px;font-weight:600;background:#fff}
+  .pos3-search .input{width:100%;height:42px;border:2px solid #059669;border-radius:10px;padding:10px 38px 10px 14px;font-size:14.5px;font-weight:600;background:#fff}
   .pos3-search .input:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15)}
   .pos3-chev{position:absolute;right:14px;top:50%;transform:translateY(-58%);color:#059669;font-size:20px;font-weight:900;pointer-events:none}
   .pos3-cartwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:auto;scrollbar-width:none}
   .pos3-cartwrap::-webkit-scrollbar{display:none}
-  .pos-3cards .pos-table thead th{background:#062a45;color:#fff;font-size:13.5px;font-weight:800;padding:11px 12px;text-align:left}
+  .pos-3cards .pos-table thead th{background:#062a45;color:#fff;font-size:13.5px;font-weight:800;padding:8px 12px;text-align:left}
   .pos-3cards .pos-table thead th:first-child{border-radius:10px 0 0 10px}
   .pos-3cards .pos-table thead th:last-child{border-radius:0 10px 10px 0}
   .pos-3cards .pos-table tbody tr:nth-child(odd){background:#f4f8fb}
-  .pos-3cards .pos-cart .td{padding:8px 12px;vertical-align:middle}
+  .pos-3cards .pos-cart .td{padding:5px 12px;vertical-align:middle}
   .pos3-thumbempty{background:#062a45;color:#10b981}
   .pos-3cards .pos-cart .product-search{border:0;background:transparent;box-shadow:none;padding:2px 0;font-size:15px;font-weight:800;color:#0f172a;width:100%;min-width:0}
   .pos-3cards .pos-cart .product-search:focus{outline:none}
   .product-sub{font-size:12.5px;color:#64748b;font-weight:600;margin-top:1px}
-  .pos-3cards .pos-cart .qty{width:72px;text-align:center;border:1px solid #dbe4ee;border-radius:9px;padding:8px 6px;font-size:15px;font-weight:800;background:#fff}
-  .pos-3cards .pos-cart .price{width:110px;border:0;background:transparent;box-shadow:none;padding:8px 2px;font-size:14.5px;font-weight:600;color:#0f172a}
+  .pos-3cards .pos-cart .qty{width:72px;text-align:center;border:1px solid #dbe4ee;border-radius:9px;padding:5px 6px;font-size:15px;font-weight:800;background:#fff}
+  .pos-3cards .pos-cart .price{width:110px;border:0;background:transparent;box-shadow:none;padding:5px 2px;font-size:14.5px;font-weight:600;color:#0f172a}
   .pos-3cards .pos-cart .price:focus{outline:none;border-bottom:2px solid #059669}
   .pos-3cards .pos-cart .line{font-size:15px;font-weight:900;color:#062a45;white-space:nowrap}
   .pos-3cards .pos-cart .remove{color:#dc2626}
-  .pos3-empty{border:1px solid #dbe4ee;border-radius:12px;padding:26px 16px;text-align:center;color:#64748b;font-weight:600;font-size:14px;margin-top:10px;cursor:pointer;background:#fff}
-  .pos3-exchange{flex:0 0 auto;border-top:1px solid #e2e8f0;padding-top:12px}
-  .pos3-exchange-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .pos3-empty{border:1px solid #dbe4ee;border-radius:12px;padding:14px 16px;text-align:center;color:#64748b;font-weight:600;font-size:14px;margin-top:10px;cursor:pointer;background:#fff}
+  .pos3-exchange{flex:0 0 auto;border-top:1px solid #e2e8f0;padding-top:8px}
+  .pos3-exchange-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:0}
+  .pos3-exchange-toggle{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
+  .pos3-exchange-hint{font-size:12.5px;font-weight:700;color:#059669}
+  .pos3-exchange-chev{color:#059669;font-size:18px;font-weight:900;line-height:1;transition:transform .15s}
+  .pos3-exchange-toggle[aria-expanded="true"] .pos3-exchange-chev{transform:rotate(180deg)}
+  .pos3-exchange-grid{margin-top:10px}
+  .pos3-exchange-grid[hidden]{display:none}
   .pos3-exchange-head h3{font-size:16.5px;font-weight:900;color:#062a45;margin:0}
   .pos3-exchange-check{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#64748b;cursor:pointer}
   .pos3-exchange-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
