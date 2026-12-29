@@ -1,6 +1,18 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
 {{-- POS Style 1 Classic Navy Header: 3 cards — Cart, Payments, Subtotal (same-to-same design image) --}}
 <form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-3cards">@csrf
+<style>
+.product-combo{position:relative}
+.pos3-chev{cursor:pointer}
+.product-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.22);max-height:320px;overflow:auto;padding:6px}
+.product-list[hidden]{display:none}
+.product-item{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:#fff;cursor:pointer;font:inherit}
+.product-item:hover,.product-item.active{background:#ecfdf5}
+.product-none{padding:10px 12px;color:#64748b}
+.pos3-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pos3-actions>*{flex:1 1 30%;min-width:max-content;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+.pos-cancel svg{width:16px;height:16px;flex:none}
+</style>
 <section class="pos3-card pos3-cartcard">
 <div class="pos3-head"><h2>POS Sale — Cart</h2></div>
 <div class="pos3-body">
@@ -47,7 +59,7 @@
 <div><span>Paid</span><b id="paidShow">Rs 0</b></div>
 <div class="pos3-remaining"><span>Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
-<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
+<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
 </div>
 </aside>
 </form>
@@ -80,6 +92,8 @@ function combo(input,onPick){
   list.querySelectorAll('.product-item').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();pick(items[+b.dataset.i])}))}
  function pick(p){if(!p)return;list.hidden=true;input.dataset.picked=label(p);onPick(p)}
  input.addEventListener('focus',render);
+ input.addEventListener('click',render);
+ const chev=input.parentElement.querySelector('.pos3-chev');if(chev)chev.addEventListener('mousedown',e=>{e.preventDefault();input.focus();render()});
  input.addEventListener('input',()=>{delete input.dataset.picked;hi=0;render()});
  input.addEventListener('blur',()=>setTimeout(()=>list.hidden=true,150));
  input.addEventListener('keydown',e=>{
