@@ -1,10 +1,10 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
-{{-- POS Style 1 Classic Navy Header: 3 cards — Cart 60%, Payments 20%, Subtotal 20% (same-to-same design image) --}}
+{{-- POS Style 1 Classic Navy Header: 3 cards — Cart, Payments, Subtotal (same-to-same design image) --}}
 <form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-3cards">@csrf
 <section class="pos3-card pos3-cartcard">
-<div class="pos3-head"><h2>POS Sale — Cart</h2><span class="pos3-pct">60%</span></div>
+<div class="pos3-head"><h2>POS Sale — Cart</h2></div>
 <div class="pos3-body">
-<div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" aria-label="Product Search" placeholder="Product Search — battery name / SKU likhen, dropdown se select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
+<div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" autofocus aria-label="Product Search" placeholder="Product Search — battery name / SKU likhen, dropdown se select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
 
 <div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table>
 <div class="pos3-empty" id="posCartEmpty">Cart area — aur products yahan add honge</div></div>
@@ -25,7 +25,7 @@
 </section>
 
 <aside class="pos3-card pos3-paycard">
-<div class="pos3-head"><h2>Payments</h2><span class="pos3-pct">20%</span></div>
+<div class="pos3-head"><h2>Payments</h2></div>
 <div class="pos3-body pos3-paybody">
 <div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
 <div><label class="label">Price Type</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale</option></select></div>
@@ -34,12 +34,11 @@
 <div class="pos-pay-big"><label class="label">Paid Amount</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div></div>
 <div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
 <div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input" placeholder="—"></div>
-<p class="pos3-enter">Enter = next field</p>
 </div>
 </aside>
 
 <aside class="pos3-card pos3-totalcard">
-<div class="pos3-head"><h2>Subtotal</h2><span class="pos3-pct">20%</span></div>
+<div class="pos3-head"><h2>Subtotal</h2></div>
 <div class="pos3-body pos3-totalbody">
 <div class="pos-totalsbar">
 <div><span>Subtotal</span><b id="subtotal">Rs 0</b></div>
@@ -119,5 +118,9 @@ hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDe
  (hasExchange.checked?document.querySelector('[name=exchange_brand]'):document.getElementById('discount')).focus()});
 document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('select[name=customer_id]').focus()});
 addRow(false);
+/* Page open hotay hi cursor Product Select field par */
+const productSearchInput=document.getElementById('productSearch');
+productSearchInput.focus();
+productSearchInput.parentElement.querySelector('.product-list').hidden=true;
 </script>
 @endsection

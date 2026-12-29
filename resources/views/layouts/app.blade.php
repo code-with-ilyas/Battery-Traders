@@ -137,14 +137,13 @@
   .pos-totalsbar .pos-green{color:#059669}
   .pos-totalsbar .pos-red{color:#dc2626}
 
-  /* POS Style 1 Classic Navy Header: 3 cards — Cart 60%, Payments 20%, Subtotal 20% */
+  /* POS Style 1 Classic Navy Header: 3 cards — Cart, Payments, Subtotal */
   main:has(.pos-3cards){height:100dvh;overflow:hidden;padding:14px!important;max-width:none!important;background:#e8eff5}
   body:has(.pos-3cards){overflow:hidden}
   .pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);gap:14px;height:100%;min-height:0}
   .pos3-card{background:#fff;border:1px solid #dbe4ee;border-radius:18px;box-shadow:0 2px 8px rgba(7,31,77,.07);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
   .pos3-head{flex:0 0 auto;background:#062a45;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px}
   .pos3-head h2{font-size:19px;font-weight:800;margin:0;line-height:1.2;white-space:nowrap}
-  .pos3-pct{color:#10b981;font-size:14px;font-weight:800}
   .pos3-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 18px;min-width:0}
   .pos3-search{flex:0 0 auto;min-width:0}
   .pos3-search .input{width:100%;height:42px;border:2px solid #059669;border-radius:10px;padding:10px 38px 10px 14px;font-size:14.5px;font-weight:600;background:#fff}
@@ -191,7 +190,6 @@
   .pos3-money span{font-size:14px;font-weight:700;color:#64748b}
   .pos3-money .input{border:0!important;box-shadow:none!important;height:auto!important;padding:8px 0!important;flex:1;min-width:0;background:transparent}
   .pos3-money .input:focus{outline:none}
-  .pos3-enter{margin-top:auto;color:#94a3b8;font-size:13px;font-weight:600}
   .pos3-totalbody{gap:0}
   .pos-3cards .pos-totalsbar{display:flex;flex-direction:column;background:transparent;border-radius:0;padding:0;text-align:left;gap:0}
   .pos-3cards .pos-totalsbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #e2e8f0}
@@ -489,7 +487,7 @@ document.querySelectorAll('[data-m-group]').forEach(function(d){
 </script>
 
 <script>
-/* Poori software: Enter = next field (form waqt se pehle submit nahi hoga) */
+/* Poori software: Enter dabane par agla field (form waqt se pehle submit nahi hoga) */
 document.addEventListener('keydown',function(e){
  if(e.key!=='Enter')return;
  var t=e.target;

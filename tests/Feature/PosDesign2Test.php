@@ -14,14 +14,14 @@ class PosDesign2Test extends TestCase {
   $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
    ->assertSee('pos-3cards',false)->assertSee('pos3-cartcard',false)->assertSee('pos3-paycard',false)->assertSee('pos3-totalcard',false)
    ->assertSee('POS Sale — Cart')->assertSee('Payments')->assertSee('Subtotal')
-   ->assertSee('60%')->assertSee('20%')
+   ->assertDontSee('60%')->assertDontSee('20%')->assertDontSee('pos3-pct',false)
    ->assertDontSee('Add Product')
    ->assertSee('Product Search')->assertSee('product-combo',false)->assertSee('Pronix P255')
    ->assertSee('Walk-in Customer')->assertSee('Price Type')->assertSee('Sale Date')
    ->assertSee('Old Battery Exchange')->assertSee('Exchange Value')
    ->assertSee('Discount')->assertSee('Paid Amount')->assertSee('Payment Method')->assertSee('Note')
    ->assertSee('Payable Total')->assertSee('Remaining')
-   ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Enter = next field')
+   ->assertSee('Cancel')->assertSee('Save Sale')->assertDontSee('Enter = next field')->assertDontSee('pos3-enter',false)
    ->getContent();
   // 3 cards order: Cart 60% pehle, phir Payments 20%, phir Subtotal 20%
   $this->assertStringContainsString('.pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);',$html);
@@ -44,9 +44,10 @@ class PosDesign2Test extends TestCase {
    ->assertSee('pos3-head',false)->assertSee('pos3-payable',false)->assertSee('pos3-remaining',false)
    ->assertSee('Cart area — aur products yahan add honge')
    ->getContent();
-  // Teeno cards white, upar navy header bar, percentage emerald
+  // Teeno cards white, upar navy header bar, percent text nahi
   $this->assertStringContainsString('.pos3-head{flex:0 0 auto;background:#062a45;color:#fff;',$html);
-  $this->assertStringContainsString('.pos3-pct{color:#10b981;',$html);
+  $this->assertStringNotContainsString('.pos3-pct{',$html);
+  $this->assertStringNotContainsString('.pos3-enter{',$html);
   $this->assertStringContainsString('.pos3-card{background:#fff;',$html);
   // Payable Total emerald box, Remaining halka red box, amounts bare bold
   $this->assertStringContainsString('background:#059669;border:0;border-radius:12px;',$html);
@@ -87,5 +88,20 @@ class PosDesign2Test extends TestCase {
   $this->assertStringContainsString('.pos-3cards .pos-cart .td{padding:5px 12px;vertical-align:middle}',$html);
   $this->assertStringContainsString('h-9 w-9',$html);
   $this->assertStringContainsString('.pos3-cartwrap{flex:1 1 auto;min-height:0;overflow-y:auto;',$html);
+ }
+ public function test_pos_no_percent_or_enter_text_and_cursor_on_product_search(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
+   ->assertDontSee('Enter = next field')
+   ->assertDontSee('60%')->assertDontSee('20%')
+   ->assertSee('id="productSearch"',false)->assertSee('autofocus',false)
+   ->getContent();
+  // Page open hotay hi cursor Product Select/Search field par
+  $this->assertStringContainsString('id="productSearch" class="input product-search" autocomplete="off" autofocus',$html);
+  $this->assertStringContainsString("productSearchInput.focus()",$html);
+  // Card widths waisi hi, sirf percent labels gaye
+  $this->assertStringContainsString('.pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);',$html);
+  $this->assertStringNotContainsString('pos3-pct',$html);
+  $this->assertStringNotContainsString('pos3-enter',$html);
  }
 }
