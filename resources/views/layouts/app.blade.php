@@ -137,46 +137,69 @@
   .pos-totalsbar .pos-green{color:#059669}
   .pos-totalsbar .pos-red{color:#dc2626}
 
-  /* POS Jalil Traders jaisa: top header bilkul nahi, cart 70% left, baaki 30% side right, upar fields side-by-side scroll nahi */
-  main:has(.pos-jalil){height:100dvh;overflow:hidden;padding:10px!important;max-width:none!important}
-  body:has(.pos-jalil){overflow:hidden}
-  .pos-jalil{display:grid;grid-template-columns:minmax(0,7fr) minmax(350px,3fr);gap:12px;height:100%;min-height:0}
-  .pos-cart70{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 16px;box-shadow:0 1px 3px rgba(7,31,77,.06);display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}
-  .pos-searchbar{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}.pos-searchbar .label{margin:0;white-space:nowrap;font-size:13.5px}.pos-searchbar .product-combo{flex:1;min-width:0}.pos-searchbar .input{padding:8px 12px;font-size:14px;font-weight:700;height:38px;width:100%}
-  .pos-cart70 .pos-cart{flex:1 1 auto;min-height:0}
-  .pos-side30{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 3px rgba(7,31,77,.06);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
-  .pos-side-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;padding:14px}
-  .pos-side-scroll::-webkit-scrollbar{display:none}
-  .pos-side-scroll .input{padding:9px 11px;font-size:14.5px;font-weight:600;width:100%}
-  .pos-side-pay{flex:0 0 auto;border-top:2px solid #071f4d;background:#f8fafc;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-  .pos-side-pay .pos-totalsbar{grid-template-columns:1fr;text-align:left;padding:10px 14px;gap:6px;background:#fff;border:1px solid #e2e8f0}
-  .pos-side-pay .pos-totalsbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .pos-side-pay .pos-totalsbar span{font-size:13.5px}
-  .pos-side-pay .pos-totalsbar b{font-size:19px;margin-top:0;white-space:nowrap}
-  .pos-side-actions{display:flex;gap:8px;align-items:center}
-  .pos-side-actions .btn-cancel-red{flex:1;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25}
-  .pos-save{flex:1.4;justify-content:center;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25}
-  /* POS side Style 3 White Minimal: sirf side area, colors same navy/emerald */
-  .pos-side-style3{background:#fff;border:1px solid #e2e8f0;border-left:7px solid #059669;border-radius:4px 18px 18px 4px}
-  .pos-side-style3 .pos-side-scroll{flex:1 1 65%;gap:8px;padding:12px 18px 4px;overflow:hidden;min-width:0;min-height:0}
-  .pos-side-style3 .pos-side-scroll>div{min-width:0}
-  .pos-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .pos-pair>div{min-width:0}
-  .pos-side-title{font-size:23px;font-weight:900;color:#071f4d;line-height:1.15;margin:0 0 2px}
-  .pos-side-style3 .label{font-size:14px;font-weight:800;color:#071f4d;margin-bottom:2px}
-  .pos-side-style3 .pos-side-scroll .input{border:0;border-bottom:2px solid #cbd5e1;border-radius:0;background:transparent;box-shadow:none;padding:7px 2px 8px;font-size:15.5px;font-weight:600;color:#0f172a}
-  .pos-side-style3 .pos-side-scroll .input:focus{outline:none;border-bottom-color:#059669;box-shadow:none}
-  .pos-side-style3 .pos-pay-big .label{font-size:15px}
-  .pos-side-style3 .pos-pay-big .input{border-bottom:3px solid #059669;font-size:18px;font-weight:900;padding:8px 2px 9px}
-  /* Totals/buttons area side ki height ka 35%, baaki upper 65% payment detail ke liye */
-  .pos-side-style3 .pos-side-pay{flex:0 0 35%;border-top:0;background:#fff;padding:6px 18px 14px;gap:8px;justify-content:flex-end;min-height:0}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar{border:0;border-top:2px solid #cbd5e1;border-radius:0;background:#fff;padding:10px 2px 2px;gap:5px}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar span{font-size:13px;font-weight:800;color:#64748b}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:16px;font-weight:900}
-  .pos-side-style3 .pos-side-actions{gap:8px;margin-top:0}
-  .pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:8px;padding:.35rem .7rem;font-size:.8125rem;font-weight:800;line-height:1.2;min-height:34px}
-  @media (max-width:1023px){main:has(.pos-jalil){height:auto;overflow:visible}body:has(.pos-jalil){overflow:auto}.pos-jalil{grid-template-columns:1fr;height:auto}.pos-cart70 .pos-cart{min-height:260px}.pos-side-scroll{overflow:visible}.pos-side-style3 .pos-side-scroll,.pos-side-style3 .pos-side-pay{flex:0 0 auto}}
-  @media (max-width:1023px){.pos-top,.pos-payrow{grid-template-columns:1fr}.pos-totalsbar{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-cart{min-height:220px}}
+  /* POS Style 1 Classic Navy Header: 3 cards — Cart 60%, Payments 20%, Subtotal 20% */
+  main:has(.pos-3cards){height:100dvh;overflow:hidden;padding:14px!important;max-width:none!important;background:#e8eff5}
+  body:has(.pos-3cards){overflow:hidden}
+  .pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);gap:14px;height:100%;min-height:0}
+  .pos3-card{background:#fff;border:1px solid #dbe4ee;border-radius:18px;box-shadow:0 2px 8px rgba(7,31,77,.07);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+  .pos3-head{flex:0 0 auto;background:#062a45;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px}
+  .pos3-head h2{font-size:19px;font-weight:800;margin:0;line-height:1.2;white-space:nowrap}
+  .pos3-pct{color:#10b981;font-size:14px;font-weight:800}
+  .pos3-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 18px;min-width:0}
+  .pos3-search{flex:0 0 auto;min-width:0}
+  .pos3-search .input{width:100%;height:46px;border:2px solid #059669;border-radius:10px;padding:10px 38px 10px 14px;font-size:14.5px;font-weight:600;background:#fff}
+  .pos3-search .input:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+  .pos3-chev{position:absolute;right:14px;top:50%;transform:translateY(-58%);color:#059669;font-size:20px;font-weight:900;pointer-events:none}
+  .pos3-cartwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:auto;scrollbar-width:none}
+  .pos3-cartwrap::-webkit-scrollbar{display:none}
+  .pos-3cards .pos-table thead th{background:#062a45;color:#fff;font-size:13.5px;font-weight:800;padding:11px 12px;text-align:left}
+  .pos-3cards .pos-table thead th:first-child{border-radius:10px 0 0 10px}
+  .pos-3cards .pos-table thead th:last-child{border-radius:0 10px 10px 0}
+  .pos-3cards .pos-table tbody tr:nth-child(odd){background:#f4f8fb}
+  .pos-3cards .pos-cart .td{padding:8px 12px;vertical-align:middle}
+  .pos3-thumbempty{background:#062a45;color:#10b981}
+  .pos-3cards .pos-cart .product-search{border:0;background:transparent;box-shadow:none;padding:2px 0;font-size:15px;font-weight:800;color:#0f172a;width:100%;min-width:0}
+  .pos-3cards .pos-cart .product-search:focus{outline:none}
+  .product-sub{font-size:12.5px;color:#64748b;font-weight:600;margin-top:1px}
+  .pos-3cards .pos-cart .qty{width:72px;text-align:center;border:1px solid #dbe4ee;border-radius:9px;padding:8px 6px;font-size:15px;font-weight:800;background:#fff}
+  .pos-3cards .pos-cart .price{width:110px;border:0;background:transparent;box-shadow:none;padding:8px 2px;font-size:14.5px;font-weight:600;color:#0f172a}
+  .pos-3cards .pos-cart .price:focus{outline:none;border-bottom:2px solid #059669}
+  .pos-3cards .pos-cart .line{font-size:15px;font-weight:900;color:#062a45;white-space:nowrap}
+  .pos-3cards .pos-cart .remove{color:#dc2626}
+  .pos3-empty{border:1px solid #dbe4ee;border-radius:12px;padding:26px 16px;text-align:center;color:#64748b;font-weight:600;font-size:14px;margin-top:10px;cursor:pointer;background:#fff}
+  .pos3-exchange{flex:0 0 auto;border-top:1px solid #e2e8f0;padding-top:12px}
+  .pos3-exchange-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .pos3-exchange-head h3{font-size:16.5px;font-weight:900;color:#062a45;margin:0}
+  .pos3-exchange-check{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#64748b;cursor:pointer}
+  .pos3-exchange-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .pos3-exchange-grid .label,.pos3-paybody .label{font-size:12.5px;font-weight:700;color:#64748b;margin-bottom:5px;display:block}
+  .pos3-exchange-grid .input{width:100%;height:40px;border:1px solid #dbe4ee;border-radius:9px;padding:8px 11px;font-size:14.5px;font-weight:700;background:#fff;min-width:0}
+  .pos3-exchange-grid input[type=file].input{padding:7px 11px;font-size:13px;font-weight:600}
+  .pos3-paybody{gap:13px;overflow-y:auto;scrollbar-width:none}
+  .pos3-paybody::-webkit-scrollbar{display:none}
+  .pos3-paybody>div{min-width:0}
+  .pos3-paybody .input{width:100%;height:44px;border:1px solid #dbe4ee;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:800;color:#0f172a;background:#fff;min-width:0}
+  .pos3-paybody .pos-pay-big .input{font-size:16px;font-weight:900}
+  .pos3-money{display:flex;align-items:center;gap:6px;border:1px solid #dbe4ee;border-radius:10px;background:#fff;padding:0 12px;height:44px;min-width:0}
+  .pos3-exchange-grid .pos3-money{height:40px;border-radius:9px}
+  .pos3-money span{font-size:14px;font-weight:700;color:#64748b}
+  .pos3-money .input{border:0!important;box-shadow:none!important;height:auto!important;padding:8px 0!important;flex:1;min-width:0;background:transparent}
+  .pos3-money .input:focus{outline:none}
+  .pos3-enter{margin-top:auto;color:#94a3b8;font-size:13px;font-weight:600}
+  .pos3-totalbody{gap:0}
+  .pos-3cards .pos-totalsbar{display:flex;flex-direction:column;background:transparent;border-radius:0;padding:0;text-align:left;gap:0}
+  .pos-3cards .pos-totalsbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #e2e8f0}
+  .pos-3cards .pos-totalsbar span{font-size:14.5px;font-weight:600;color:#64748b}
+  .pos-3cards .pos-totalsbar b{font-size:16.5px;font-weight:900;color:#0f172a;margin-top:0;white-space:nowrap}
+  .pos-3cards .pos-totalsbar>.pos3-payable{flex-direction:column;align-items:flex-start;gap:2px;background:#059669;border:0;border-radius:12px;padding:13px 16px;margin:12px 0 2px}
+  .pos-3cards .pos-totalsbar>.pos3-payable span{color:#fff;font-size:14px;font-weight:700}
+  .pos-3cards .pos-totalsbar>.pos3-payable b{color:#fff;font-size:24px;font-weight:900}
+  .pos-3cards .pos-totalsbar>.pos3-remaining{flex-direction:column;align-items:flex-start;gap:2px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:13px 16px;margin-top:12px}
+  .pos-3cards .pos-totalsbar>.pos3-remaining span{color:#dc2626;font-size:14px;font-weight:700}
+  .pos-3cards .pos-totalsbar>.pos3-remaining b{color:#dc2626;font-size:24px;font-weight:900}
+  .pos3-actions{display:flex;gap:10px;margin-top:auto;padding-top:16px}
+  .pos3-actions .btn-cancel-red,.pos3-actions .pos-save{flex:1;justify-content:center;min-height:42px;border-radius:10px;padding:.55rem .9rem;font-size:15px;font-weight:800;line-height:1.2}
+  @media (max-width:1023px){main:has(.pos-3cards){height:auto;overflow:visible}body:has(.pos-3cards){overflow:auto}.pos-3cards{grid-template-columns:1fr;height:auto}.pos3-cartwrap{min-height:300px}.pos3-exchange-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pos3-paybody{overflow:visible}}
   @media (min-width:640px){
     .form-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .form-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -1,57 +1,62 @@
 @extends('layouts.app') @section('title','POS Sale') @section('content')
-{{-- Jalil Traders POS jaisa: top header bilkul nahi, cart 70% left, baaki 30% side panel right, upar fields side-by-side (scroll nahi) --}}
-<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-jalil">@csrf
-<section class="pos-cart70">
-<div class="pos-searchbar"><label class="label">Product Search</label>
-<div class="product-combo"><input id="productSearch" class="input product-search" autocomplete="off" placeholder="Product naam / brand / SKU likhen, dropdown se select karen — cart mein add ho jayega..."><div class="product-list" hidden></div></div></div>
+{{-- POS Style 1 Classic Navy Header: 3 cards — Cart 60%, Payments 20%, Subtotal 20% (same-to-same design image) --}}
+<form method="POST" enctype="multipart/form-data" action="{{ route('sales.store') }}" id="mainForm" class="pos-3cards">@csrf
+<section class="pos3-card pos3-cartcard">
+<div class="pos3-head"><h2>POS Sale — Cart</h2><span class="pos3-pct">60%</span></div>
+<div class="pos3-body">
+<div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" aria-label="Product Search" placeholder="Product Search — battery name / SKU likhen, dropdown se select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
 
-<div class="pos-cart overflow-x-auto rounded-xl border border-slate-200"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product *</th><th class="th w-28">Qty *</th><th class="th w-40">Unit Price *</th><th class="th w-40">Total</th><th class="th w-14"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="pos3-empty" id="posCartEmpty">Cart area — aur products yahan add honge</div></div>
 
-<div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
-<label class="flex items-center gap-2 font-bold text-[#071f4d]"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Old Battery Exchange — customer purani battery de raha hai</label>
-<div id="exchangeBox" class="mt-3 space-y-3" @if(!old('has_exchange')) hidden @endif>
-<div class="grid gap-3 sm:grid-cols-4"><div><label class="label">Old Battery Brand</label><input name="exchange_brand" value="{{ old('exchange_brand') }}" class="input" placeholder="Osaka / Phoenix / AGS"></div>
-<div><label class="label">Model</label><input name="exchange_model" value="{{ old('exchange_model') }}" class="input"></div>
+<div class="pos3-exchange">
+<div class="pos3-exchange-head"><h3>Old Battery Exchange</h3><label class="pos3-exchange-check"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Customer purani battery de raha hai</label></div>
+<div id="exchangeBox" class="pos3-exchange-grid">
+<div><label class="label">Brand</label><input name="exchange_brand" value="{{ old('exchange_brand') }}" class="input" placeholder="Pronix"></div>
+<div><label class="label">Model</label><input name="exchange_model" value="{{ old('exchange_model') }}" class="input" placeholder="65Ah"></div>
 <div><label class="label">Condition</label><select name="exchange_condition" class="input">@foreach(['Good','Used','Weak','Dead','Damaged'] as $c)<option @selected(old('exchange_condition','Used')===$c)>{{ $c }}</option>@endforeach</select></div>
-<div><label class="label">Plates</label><input name="exchange_plates" value="{{ old('exchange_plates') }}" class="input" placeholder="13 Plates"></div></div>
-<div class="grid gap-3 sm:grid-cols-4"><div><label class="label">Weight (kg)</label><input type="number" step="0.01" min="0" name="exchange_weight" value="{{ old('exchange_weight') }}" class="input"></div>
-<div><label class="label">Old Battery Qty</label><input type="number" min="1" name="exchange_quantity" value="{{ old('exchange_quantity',1) }}" class="input"></div>
-<div><label class="label">Exchange Value (Rs) *</label><input type="number" step="0.01" min="0" name="exchange_value" id="exchangeValue" value="{{ old('exchange_value',0) }}" class="input calc"></div>
-<div><label class="label">Old Battery Image</label><input type="file" name="exchange_image" id="exchangeImage" accept="image/*" class="input"></div></div>
-<p class="text-sm font-semibold text-emerald-800">Misal: nayi battery Rs 25,000 − old battery Rs 5,000 = customer payable Rs 20,000. Old battery alag stock mein add ho jayegi.</p>
+<div><label class="label">Plates</label><input name="exchange_plates" value="{{ old('exchange_plates') }}" class="input" placeholder="11"></div>
+<div><label class="label">Weight</label><input type="number" step="0.01" min="0" name="exchange_weight" value="{{ old('exchange_weight') }}" class="input" placeholder="18 kg"></div>
+<div><label class="label">Qty</label><input type="number" min="1" name="exchange_quantity" value="{{ old('exchange_quantity',1) }}" class="input"></div>
+<div><label class="label">Exchange Value</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="exchange_value" id="exchangeValue" value="{{ old('exchange_value',0) }}" class="input calc"></div></div>
+<div><label class="label">Image</label><input type="file" name="exchange_image" id="exchangeImage" accept="image/*" class="input"></div>
 </div></div>
-
+</div>
 </section>
 
-<aside class="pos-side30 pos-side-style3">
-<div class="pos-side-scroll">
-<h2 class="pos-side-title">Payment</h2>
+<aside class="pos3-card pos3-paycard">
+<div class="pos3-head"><h2>Payments</h2><span class="pos3-pct">20%</span></div>
+<div class="pos3-body pos3-paybody">
 <div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
-<div class="pos-pair"><div><label class="label">Price Type *</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail Price</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale Price</option></select></div>
-<div><label class="label">Sale Date *</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div></div>
-<div class="pos-pair"><div class="pos-pay-big"><label class="label">Discount (Rs)</label><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div>
-<div class="pos-pay-big"><label class="label">Paid Amount (Rs)</label><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div></div>
-<div class="pos-pair"><div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
-<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input"></div></div>
+<div><label class="label">Price Type</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale</option></select></div>
+<div><label class="label">Sale Date</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
+<div class="pos-pay-big"><label class="label">Discount</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div></div>
+<div class="pos-pay-big"><label class="label">Paid Amount</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="paid_amount" id="paid" value="{{ old('paid_amount',0) }}" class="input calc"></div></div>
+<div class="pos-pay-big"><label class="label">Payment Method</label><select name="payment_method" class="input">@foreach(['Cash','Bank','JazzCash','Easypaisa','Other'] as $m)<option @selected(old('payment_method')===$m)>{{ $m }}</option>@endforeach</select></div>
+<div><label class="label">Note</label><input name="note" value="{{ old('note') }}" class="input" placeholder="—"></div>
+<p class="pos3-enter">Enter = next field</p>
 </div>
+</aside>
 
-<div class="pos-side-pay">
+<aside class="pos3-card pos3-totalcard">
+<div class="pos3-head"><h2>Subtotal</h2><span class="pos3-pct">20%</span></div>
+<div class="pos3-body pos3-totalbody">
 <div class="pos-totalsbar">
 <div><span>Subtotal</span><b id="subtotal">Rs 0</b></div>
-<div><span>Old Battery Exchange</span><b id="exchangeShow" class="pos-green">Rs 0</b></div>
-<div><span>Payable Total</span><b id="grand">Rs 0</b></div>
-<div><span>Paid</span><b id="paidShow" class="pos-green">Rs 0</b></div>
-<div><span>Remaining</span><b id="remaining" class="pos-red">Rs 0</b></div>
+<div><span>Old Battery Exchange</span><b id="exchangeShow">− Rs 0</b></div>
+<div class="pos3-payable"><span>Payable Total</span><b id="grand">Rs 0</b></div>
+<div><span>Paid</span><b id="paidShow">Rs 0</b></div>
+<div class="pos3-remaining"><span>Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
-<div class="pos-side-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" class="btn-primary pos-save"><x-btn-icon name="check"/> Save Sale</button></div>
+<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red">Cancel</a><button type="submit" class="btn-primary pos-save">Save Sale</button></div>
 </div>
 </aside>
 </form>
-<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-11 w-11 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><x-btn-icon name="photo"/></span></td>
-<td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div></td>
+<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-11 w-11 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-11 w-11 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
+<td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
-@php $productsJson = $products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values(); @endphp
+@php $productsJson = $products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','category'=>$p->category?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values(); @endphp
 const PRODUCTS=@json($productsJson);
 const rows=document.getElementById('rows'),tpl=document.getElementById('rowTpl');let n=0;
 const fmt=v=>'Rs '+Math.round(v).toLocaleString('en-PK');
@@ -64,6 +69,7 @@ subtotal.textContent=fmt(sub);exchangeShow.textContent='− '+fmt(exch);document
 function setProduct(r,p){r.dataset.retail=p.retail;r.dataset.wholesale=p.wholesale;
 r.querySelector('.product-id').value=p.id;r.querySelector('.product-search').value=label(p);
 r.querySelector('.price').value=p[document.getElementById('priceType').value]||0;
+const sub=r.querySelector('.product-sub');if(sub)sub.textContent=[p.brand,p.category].filter(Boolean).join(' · ');
 const img=r.querySelector('.thumb'),empty=r.querySelector('.thumbEmpty');
 if(p.image){img.src=p.image;img.classList.remove('hidden');empty.classList.add('hidden')}else{img.classList.add('hidden');empty.classList.remove('hidden')}calc()}
 /* Searchable product dropdown: type karen, list ayegi, Enter/click se select */
@@ -101,7 +107,9 @@ combo(document.getElementById('productSearch'),p=>{
 document.getElementById('priceType').addEventListener('change',e=>{document.querySelectorAll('#rows .row').forEach(r=>{if(r.querySelector('.product-id').value)r.querySelector('.price').value=r.dataset[e.target.value]||0});calc()});
 document.querySelectorAll('form .calc').forEach(el=>el.addEventListener('input',calc));
 const hasExchange=document.getElementById('hasExchange');
-hasExchange.addEventListener('change',e=>{document.getElementById('exchangeBox').hidden=!e.target.checked;calc()});
+hasExchange.addEventListener('change',calc);
+document.querySelectorAll('#exchangeBox input,#exchangeBox select').forEach(el=>el.addEventListener('input',()=>{hasExchange.checked=true;calc()}));
+document.getElementById('posCartEmpty').addEventListener('click',()=>document.getElementById('productSearch').focus());
 /* Enter har field par: checkbox/file par bhi next field (global script baaki fields sambhalta hai) */
 hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
  hasExchange.checked=!hasExchange.checked;hasExchange.dispatchEvent(new Event('change'));

@@ -7,61 +7,74 @@ use Tests\TestCase;
 class PosDesign2Test extends TestCase {
  use RefreshDatabase;
  protected function setUp(): void { parent::setUp(); $this->seed(DatabaseSeeder::class); }
- public function test_pos_jalil_style_no_top_header_cart_70_side_30_side_by_side_no_scroll(): void {
+ public function test_pos_style1_three_cards_cart_60_payments_20_subtotal_20(): void {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
   $brand=Brand::create(['name'=>'Power Plus']); $cat=Category::create(['name'=>'Car Battery']);
   Product::create(['name'=>'Pronix P255','model'=>'P255','brand_id'=>$brand->id,'category_id'=>$cat->id,'sku'=>'SBT-255','purchase_price'=>20000,'retail_price'=>25000,'wholesale_price'=>24000,'current_stock'=>12]);
   $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
-   ->assertSee('pos-jalil',false)->assertSee('pos-cart70',false)->assertSee('pos-side30',false)->assertSee('pos-side-style3',false)->assertSee('pos-cart',false)
-   ->assertSee('pos-side-title',false)->assertSee('pos-pair',false)->assertSee('Payment')
-   ->assertSee('pos-pay-big',false)->assertSee('pos-totalsbar',false)->assertDontSee('pos-shell',false)->assertDontSee('Add Product')
+   ->assertSee('pos-3cards',false)->assertSee('pos3-cartcard',false)->assertSee('pos3-paycard',false)->assertSee('pos3-totalcard',false)
+   ->assertSee('POS Sale — Cart')->assertSee('Payments')->assertSee('Subtotal')
+   ->assertSee('60%')->assertSee('20%')
+   ->assertDontSee('Add Product')
    ->assertSee('Product Search')->assertSee('product-combo',false)->assertSee('Pronix P255')
    ->assertSee('Walk-in Customer')->assertSee('Price Type')->assertSee('Sale Date')
    ->assertSee('Old Battery Exchange')->assertSee('Exchange Value')
-   ->assertSee('Discount (Rs)')->assertSee('Paid Amount (Rs)')->assertSee('Payment Method')->assertSee('Note')
-   ->assertSee('Subtotal')->assertSee('Payable Total')->assertSee('Remaining')
-   ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Enter = next field',false)
+   ->assertSee('Discount')->assertSee('Paid Amount')->assertSee('Payment Method')->assertSee('Note')
+   ->assertSee('Payable Total')->assertSee('Remaining')
+   ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Enter = next field')
    ->getContent();
-  // Jalil style: cart 70% left (search, cart, exchange), baaki 30% side right, upar fields side-by-side (customer, payment, totals)
-  $this->assertLessThan(strpos($html,'pos-side30'),strpos($html,'pos-cart70'));
+  // 3 cards order: Cart 60% pehle, phir Payments 20%, phir Subtotal 20%
+  $this->assertStringContainsString('.pos-3cards{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);',$html);
+  $this->assertLessThan(strpos($html,'pos3-paycard'),strpos($html,'pos3-cartcard'));
+  $this->assertLessThan(strpos($html,'pos3-totalcard'),strpos($html,'pos3-paycard'));
   $this->assertLessThan(strpos($html,'pos-cart'),strpos($html,'Product Search'));
-  $this->assertLessThan(strpos($html,'pos-side30'),strpos($html,'Old Battery Exchange'));
-  $this->assertLessThan(strpos($html,'Customer'),strpos($html,'pos-side30'));
-  $this->assertLessThan(strpos($html,'pos-totalsbar'),strpos($html,'Note'));
+  $this->assertLessThan(strpos($html,'pos3-paycard'),strpos($html,'Old Battery Exchange'));
+  $this->assertLessThan(strpos($html,'Customer'),strpos($html,'pos3-paycard'));
+  $this->assertLessThan(strpos($html,'pos3-totalcard'),strpos($html,'Note'));
+  $this->assertLessThan(strpos($html,'Cancel'),strpos($html,'Remaining'));
   // POS page par sidebar bhi nahi, top header bhi bilkul nahi; baaki pages par dono honge
   $this->assertStringNotContainsString('MAIN MENU',$html);
   $this->assertStringNotContainsString('userDropdown',$html);
   $this->assertStringNotContainsString('data-sb-group',$html);
-  $this->assertStringContainsString('Pronix P255',$html);
   $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('MAIN MENU')->assertSee('userDropdown',false);
  }
- public function test_pos_buttons_normal_size_no_header_conflict(): void {
+ public function test_pos_style1_navy_headers_payable_emerald_remaining_red(): void {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
   $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
-   ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Product Search')
-   ->assertSee('Customer')->assertSee('Price Type')->assertSee('Sale Date')
+   ->assertSee('pos3-head',false)->assertSee('pos3-payable',false)->assertSee('pos3-remaining',false)
+   ->assertSee('Cart area — aur products yahan add honge')
    ->getContent();
-  // Buttons normal size: bare padding/font nahi, 34px normal height
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:8px;padding:.35rem .7rem;font-size:.8125rem;font-weight:800;line-height:1.2;min-height:34px}',$html);
+  // Teeno cards white, upar navy header bar, percentage emerald
+  $this->assertStringContainsString('.pos3-head{flex:0 0 auto;background:#062a45;color:#fff;',$html);
+  $this->assertStringContainsString('.pos3-pct{color:#10b981;',$html);
+  $this->assertStringContainsString('.pos3-card{background:#fff;',$html);
+  // Payable Total emerald box, Remaining halka red box, amounts bare bold
+  $this->assertStringContainsString('background:#059669;border:0;border-radius:12px;',$html);
+  $this->assertStringContainsString('background:#fef2f2;border:1px solid #fecaca;border-radius:12px;',$html);
+  // Buttons normal size, neeche pinned
+  $this->assertStringContainsString('.pos3-actions .btn-cancel-red,.pos3-actions .pos-save{flex:1;justify-content:center;min-height:42px;',$html);
   $this->assertStringNotContainsString('padding:.85rem .9rem;font-size:1rem;font-weight:900',$html);
-  // Start waly headers conflict nahi: searchbar fixed height, combo min-width 0, side fields min-width 0
-  $this->assertStringContainsString('.pos-searchbar{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}',$html);
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-scroll>div{min-width:0}',$html);
  }
- public function test_pos_totals_area_35_percent_upper_payment_detail(): void {
+ public function test_pos_all_current_fields_preserved_in_three_cards(): void {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
-  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
-   ->assertSee('Subtotal')->assertSee('Old Battery Exchange')->assertSee('Payable Total')
-   ->assertSee('Paid')->assertSee('Remaining')->assertSee('Cancel')->assertSee('Save Sale')
-   ->assertSee('Customer')->assertSee('Discount (Rs)')->assertSee('Paid Amount (Rs)')
-   ->assertSee('Payment Method')->assertSee('Note')
-   ->getContent();
-  // Totals/buttons area side ki height ka 35%, upper payment detail 65%
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-pay{flex:0 0 35%;',$html);
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-scroll{flex:1 1 65%;',$html);
-  // Buttons aur chotay/normal, totals font bhi normal
-  $this->assertStringContainsString('min-height:34px}',$html);
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:16px;font-weight:900}',$html);
-  $this->assertStringNotContainsString('font-size:.875rem;font-weight:800;line-height:1.25;min-height:38px',$html);
+  $this->actingAs($admin)->get('/sales/create')->assertOk()
+   // Cart card fields
+   ->assertSee('name="has_exchange"',false)->assertSee('name="exchange_brand"',false)->assertSee('name="exchange_model"',false)
+   ->assertSee('name="exchange_condition"',false)->assertSee('name="exchange_plates"',false)->assertSee('name="exchange_weight"',false)
+   ->assertSee('name="exchange_quantity"',false)->assertSee('name="exchange_value"',false)->assertSee('name="exchange_image"',false)
+   ->assertSee('Brand')->assertSee('Model')->assertSee('Condition')->assertSee('Plates')->assertSee('Weight')->assertSee('Image')
+   // Payments card fields
+   ->assertSee('name="customer_id"',false)->assertSee('name="price_type"',false)->assertSee('name="sale_date"',false)
+   ->assertSee('name="discount"',false)->assertSee('name="paid_amount"',false)->assertSee('name="payment_method"',false)->assertSee('name="note"',false)
+   // Subtotal card totals
+   ->assertSee('id="subtotal"',false)->assertSee('id="exchangeShow"',false)->assertSee('id="grand"',false)
+   ->assertSee('id="paidShow"',false)->assertSee('id="remaining"',false);
+ }
+ public function test_pos_exchange_fields_visible_and_auto_check(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()->getContent();
+  // Exchange fields image ki tarah hamesha nazar ayenge, bharte hi checkbox auto on
+  $this->assertStringContainsString("document.querySelectorAll('#exchangeBox input,#exchangeBox select')",$html);
+  $this->assertStringNotContainsString('@if(!old',$html);
  }
 }
