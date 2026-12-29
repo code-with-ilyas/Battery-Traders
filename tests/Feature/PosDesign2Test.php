@@ -41,11 +41,27 @@ class PosDesign2Test extends TestCase {
    ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Product Search')
    ->assertSee('Customer')->assertSee('Price Type')->assertSee('Sale Date')
    ->getContent();
-  // Buttons normal size: bare padding/font nahi, 38px normal height
-  $this->assertStringContainsString('.pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:10px;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25;min-height:38px}',$html);
+  // Buttons normal size: bare padding/font nahi, 34px normal height
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:8px;padding:.35rem .7rem;font-size:.8125rem;font-weight:800;line-height:1.2;min-height:34px}',$html);
   $this->assertStringNotContainsString('padding:.85rem .9rem;font-size:1rem;font-weight:900',$html);
   // Start waly headers conflict nahi: searchbar fixed height, combo min-width 0, side fields min-width 0
   $this->assertStringContainsString('.pos-searchbar{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}',$html);
   $this->assertStringContainsString('.pos-side-style3 .pos-side-scroll>div{min-width:0}',$html);
+ }
+ public function test_pos_totals_area_35_percent_upper_payment_detail(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
+   ->assertSee('Subtotal')->assertSee('Old Battery Exchange')->assertSee('Payable Total')
+   ->assertSee('Paid')->assertSee('Remaining')->assertSee('Cancel')->assertSee('Save Sale')
+   ->assertSee('Customer')->assertSee('Discount (Rs)')->assertSee('Paid Amount (Rs)')
+   ->assertSee('Payment Method')->assertSee('Note')
+   ->getContent();
+  // Totals/buttons area side ki height ka 35%, upper payment detail 65%
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-pay{flex:0 0 35%;',$html);
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-scroll{flex:1 1 65%;',$html);
+  // Buttons aur chotay/normal, totals font bhi normal
+  $this->assertStringContainsString('min-height:34px}',$html);
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:16px;font-weight:900}',$html);
+  $this->assertStringNotContainsString('font-size:.875rem;font-weight:800;line-height:1.25;min-height:38px',$html);
  }
 }

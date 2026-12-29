@@ -158,7 +158,7 @@
   .pos-save{flex:1.4;justify-content:center;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25}
   /* POS side Style 3 White Minimal: sirf side area, colors same navy/emerald */
   .pos-side-style3{background:#fff;border:1px solid #e2e8f0;border-left:7px solid #059669;border-radius:4px 18px 18px 4px}
-  .pos-side-style3 .pos-side-scroll{gap:10px;padding:14px 18px 4px;overflow:hidden;min-width:0}
+  .pos-side-style3 .pos-side-scroll{flex:1 1 65%;gap:8px;padding:12px 18px 4px;overflow:hidden;min-width:0;min-height:0}
   .pos-side-style3 .pos-side-scroll>div{min-width:0}
   .pos-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .pos-pair>div{min-width:0}
@@ -168,13 +168,14 @@
   .pos-side-style3 .pos-side-scroll .input:focus{outline:none;border-bottom-color:#059669;box-shadow:none}
   .pos-side-style3 .pos-pay-big .label{font-size:15px}
   .pos-side-style3 .pos-pay-big .input{border-bottom:3px solid #059669;font-size:18px;font-weight:900;padding:8px 2px 9px}
-  .pos-side-style3 .pos-side-pay{border-top:0;background:#fff;padding:8px 18px 18px;gap:14px}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar{border:0;border-top:2px solid #cbd5e1;border-radius:0;background:#fff;padding:14px 2px 2px;gap:9px}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar span{font-size:14.5px;font-weight:800;color:#64748b}
-  .pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:20px;font-weight:900}
+  /* Totals/buttons area side ki height ka 35%, baaki upper 65% payment detail ke liye */
+  .pos-side-style3 .pos-side-pay{flex:0 0 35%;border-top:0;background:#fff;padding:6px 18px 14px;gap:8px;justify-content:flex-end;min-height:0}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar{border:0;border-top:2px solid #cbd5e1;border-radius:0;background:#fff;padding:10px 2px 2px;gap:5px}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar span{font-size:13px;font-weight:800;color:#64748b}
+  .pos-side-style3 .pos-side-pay .pos-totalsbar b{font-size:16px;font-weight:900}
   .pos-side-style3 .pos-side-actions{gap:8px;margin-top:0}
-  .pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:10px;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25;min-height:38px}
-  @media (max-width:1023px){main:has(.pos-jalil){height:auto;overflow:visible}body:has(.pos-jalil){overflow:auto}.pos-jalil{grid-template-columns:1fr;height:auto}.pos-cart70 .pos-cart{min-height:260px}.pos-side-scroll{overflow:visible}}
+  .pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:8px;padding:.35rem .7rem;font-size:.8125rem;font-weight:800;line-height:1.2;min-height:34px}
+  @media (max-width:1023px){main:has(.pos-jalil){height:auto;overflow:visible}body:has(.pos-jalil){overflow:auto}.pos-jalil{grid-template-columns:1fr;height:auto}.pos-cart70 .pos-cart{min-height:260px}.pos-side-scroll{overflow:visible}.pos-side-style3 .pos-side-scroll,.pos-side-style3 .pos-side-pay{flex:0 0 auto}}
   @media (max-width:1023px){.pos-top,.pos-payrow{grid-template-columns:1fr}.pos-totalsbar{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-cart{min-height:220px}}
   @media (min-width:640px){
     .form-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
