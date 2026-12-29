@@ -35,4 +35,17 @@ class PosDesign2Test extends TestCase {
   $this->assertStringContainsString('Pronix P255',$html);
   $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('MAIN MENU')->assertSee('userDropdown',false);
  }
+ public function test_pos_buttons_normal_size_no_header_conflict(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $html=$this->actingAs($admin)->get('/sales/create')->assertOk()
+   ->assertSee('Cancel')->assertSee('Save Sale')->assertSee('Product Search')
+   ->assertSee('Customer')->assertSee('Price Type')->assertSee('Sale Date')
+   ->getContent();
+  // Buttons normal size: bare padding/font nahi, 38px normal height
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-actions .btn-cancel-red,.pos-side-style3 .pos-save{border-radius:10px;padding:.5rem .9rem;font-size:.875rem;font-weight:800;line-height:1.25;min-height:38px}',$html);
+  $this->assertStringNotContainsString('padding:.85rem .9rem;font-size:1rem;font-weight:900',$html);
+  // Start waly headers conflict nahi: searchbar fixed height, combo min-width 0, side fields min-width 0
+  $this->assertStringContainsString('.pos-searchbar{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}',$html);
+  $this->assertStringContainsString('.pos-side-style3 .pos-side-scroll>div{min-width:0}',$html);
+ }
 }
