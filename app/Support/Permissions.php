@@ -24,6 +24,7 @@ class Permissions
             'users.view', 'users.create', 'users.edit', 'users.delete',
             'roles.view', 'roles.edit',
             'settings.view', 'settings.edit',
+            'backup.manage',
         ];
     }
 
@@ -34,7 +35,7 @@ class Permissions
         return [
             'Super Admin' => $all,
             'Manager' => array_values(array_diff($all, [
-                'users.delete', 'roles.edit', 'settings.edit',
+                'users.delete', 'roles.edit', 'settings.edit', 'backup.manage',
             ])),
             'Salesman' => [
                 'dashboard.view',
