@@ -19,6 +19,7 @@ use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +48,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/roles', [RoleController::class, 'index'])->middleware('permission:roles.view')->name('roles.index');
     Route::get('/settings', [SettingController::class, 'index'])->middleware('permission:settings.view')->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->middleware('permission:settings.edit')->name('settings.update');
+    // Backup: sirf Super Admin / backup.manage (controller mein check hai, taake
+    // purana Super Admin bina seeder dobara chalaye bhi backup le sakay).
+    Route::get('/backup', [BackupController::class, 'index'])->name('backup.index');
+    Route::post('/backup', [BackupController::class, 'store'])->name('backup.store');
+    Route::put('/backup/settings', [BackupController::class, 'updateSettings'])->name('backup.settings');
+    Route::get('/backup/{file}/download', [BackupController::class, 'download'])->name('backup.download');
+    Route::delete('/backup/{file}', [BackupController::class, 'destroy'])->name('backup.destroy');
 
     // Phase 3: Brands, Categories, Products, Inventory
     foreach ([['brands', BrandController::class, 'brand'], ['categories', CategoryController::class, 'category']] as [$prefix, $ctrl, $param]) {
