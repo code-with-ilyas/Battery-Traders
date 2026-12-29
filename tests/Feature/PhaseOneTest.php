@@ -208,7 +208,7 @@ class PhaseOneTest extends TestCase
         $this->assertStringContainsString('> Settings</a>', $nav[0]);
         $this->assertStringContainsString('> My Profile</a>', $nav[0]);
         // Bold white text and bold white SVG icons, emerald pill active.
-        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
+        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
         $this->assertStringContainsString('linear-gradient(90deg,#059669,#10b981)', $html);
         $this->assertGreaterThanOrEqual(5, substr_count($nav[0], 'stroke-width="2.6"'));
         // Subtitle comes from Settings, not hardcoded.

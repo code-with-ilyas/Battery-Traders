@@ -51,13 +51,19 @@ class SidebarDropdownGroupsTest extends TestCase
         $this->assertStringContainsString('data-sb-group-btn', $html);
         $this->assertStringContainsString("querySelectorAll('[data-sb-group].open')", $html);
 
-        // Scrollbar hidden lekin scroll on, footer card wapas hai.
+        // Scrollbar hidden lekin scroll on; sidebar footer card remove hai,
+        // links mein thora space hai.
         $this->assertStringContainsString('.sb-nav{scrollbar-width:none', $html);
         $this->assertStringContainsString('overflow-y-auto', $nav[0]);
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
-        $this->assertStringContainsString('sb-user', $aside[0]);
-        $this->assertStringContainsString('Online', $aside[0]);
-        $this->assertStringContainsString('Logout', $aside[0]);
+        $this->assertStringNotContainsString('sb-user', $aside[0]);
+        $this->assertStringNotContainsString('sb-avatar', $html);
+        $this->assertStringNotContainsString('Logout', $aside[0]);
+        $this->assertStringContainsString('.sb-nav>*+*{margin-top:8px}', $html);
+        $this->assertStringContainsString('padding:8.5px 12px;color:#fff', $html);
+        $this->assertStringContainsString('.sb-group .nav-link{padding:7.5px 10px 7.5px 14px', $html);
+        // Logout top-right dropdown aur mobile menu mein waisa hi hai.
+        $this->assertStringContainsString('Logout', $dd[0]);
 
         // Mobile menu mein bhi wahi grouping.
         $this->assertSame(6, substr_count($html, '<details class="m-group" data-m-group>'));

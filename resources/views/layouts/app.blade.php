@@ -12,28 +12,25 @@
   .sb-name{color:#fff;font-weight:800;font-size:16px;line-height:1.25}
   .sb-sub{color:#fff;font-weight:800;font-size:13px;line-height:1.35}
   .sb-menu{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:14px 20px 6px}
-  .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
+  .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
   .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
   .sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
   .sb .nav-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(16,185,129,.35)}
   /* Sidebar scroll chalega, scrollbar ka nishan nahi dikhega */
   .sb-nav{scrollbar-width:none;-ms-overflow-style:none}
+  .sb-nav>*+*{margin-top:8px}
   .sb-nav::-webkit-scrollbar{display:none}
-  .sb-user{margin:12px;background:#0a2c52;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:11px 13px;display:flex;align-items:center;gap:11px}
-  .sb-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .sb-logout{color:#fca5a5;font-size:12px;font-weight:800;background:none;border:0;padding:0;cursor:pointer}
-  .sb-logout:hover{color:#fff;text-decoration:underline}
 
   /* Sidebar Dropdown Groups Design 2 — Navy Group Card */
-  .sb-group{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:4px}
-  .sb-group-btn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;cursor:pointer;border-radius:10px;padding:7px 10px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;text-align:left;white-space:nowrap}
+  .sb-group{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:6px}
+  .sb-group-btn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;cursor:pointer;border-radius:10px;padding:9px 10px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;text-align:left;white-space:nowrap}
   .sb-group-btn:hover{background:rgba(255,255,255,.08)}
   .sb-chip{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-size:11px;font-weight:800}
   .sb-group-btn .sb-chev{width:15px;height:15px;flex:0 0 15px;margin-left:auto;color:#a7f3d0;transition:transform .18s}
   .sb-group.open .sb-chev{transform:rotate(180deg)}
-  .sb-group-links{display:none;padding:2px 2px 4px}
+  .sb-group-links{display:none;padding:4px 2px 6px}
   .sb-group.open .sb-group-links{display:block}
-  .sb-group .nav-link{padding:5.5px 10px 5.5px 14px;font-size:12.5px;gap:9px}
+  .sb-group .nav-link{padding:7.5px 10px 7.5px 14px;font-size:12.5px;gap:9px}
   .sb-group .nav-link svg{width:15px;height:15px;flex:0 0 15px;color:#34d399}
   .sb-group .nav-link.active svg{color:#fff}
   .m-group{display:inline-block;vertical-align:top}
@@ -363,15 +360,6 @@
         </div>
       </div>
     </nav>
-    <div class="sb-user">
-      @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="sb-avatar" style="object-fit:cover">@else<span class="sb-avatar">{{ $initials ?: 'U' }}</span>@endif
-      <div class="min-w-0">
-        <p class="truncate text-sm font-bold text-white">{{ auth()->user()->name }}</p>
-        <form method="POST" action="{{ route('logout') }}" class="text-xs font-bold" style="color:#fff">@csrf
-          <span style="color:#34d399">●</span> Online • <button type="submit" class="sb-logout">Logout</button>
-        </form>
-      </div>
-    </div>
   </aside>
   @endunless
   <div class="min-w-0 flex-1 {{ $hideSidebar ? '' : 'lg:pl-64' }}">
