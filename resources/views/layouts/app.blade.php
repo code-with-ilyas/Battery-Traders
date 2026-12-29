@@ -7,10 +7,11 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}
-  .sb-brand{margin:14px 16px 2px;display:flex;align-items:center;gap:10px}
-  .sb-logo{width:48px;height:48px;flex:0 0 48px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981,0 6px 16px rgba(0,0,0,.35)}
-  .sb-name{color:#fff;font-weight:800;font-size:16px;line-height:1.25}
-  .sb-sub{color:#fff;font-weight:800;font-size:13px;line-height:1.35}
+  /* Top Logo Style 3 — White Brand Card: white card ke andar logo + naam navy, subtitle emerald */
+  .sb-brand{margin:14px 14px 4px;display:flex;align-items:center;gap:11px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .sb-logo{width:54px;height:54px;flex:0 0 54px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
+  .sb-name{color:#071f4d;font-weight:800;font-size:16.5px;line-height:1.2}
+  .sb-sub{color:#059669;font-weight:700;font-size:11.5px;line-height:1.3;margin-top:2px}
   .sb-menu{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:14px 20px 6px}
   .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
   .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
@@ -38,13 +39,16 @@
   .m-group summary::-webkit-details-marker{display:none}
   .m-group-links{display:flex;gap:6px;padding:6px 2px 2px}
 
+  /* Top Right Style 5 — Modern Card: white card, navy square avatar, emerald circle chevron */
   .dd-wrap{position:relative}
-  .dd-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:6px 12px 6px 6px;cursor:pointer;box-shadow:0 1px 3px rgba(7,31,77,.08)}
+  .dd-btn{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:7px 10px 7px 7px;cursor:pointer;box-shadow:0 4px 14px rgba(7,31,77,.08)}
   .dd-btn:hover{border-color:#059669}
-  .dd-avatar{width:38px;height:38px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
-  .dd-name{font-weight:800;font-size:14px;color:#071f4d;line-height:1.15;text-align:left;white-space:nowrap}
+  .dd-avatar{width:42px;height:42px;border-radius:9999px;background:#059669;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .dd-btn .dd-avatar{border-radius:12px;background:#041a33}
+  .dd-name{font-weight:800;font-size:15px;color:#071f4d;line-height:1.15;text-align:left;white-space:nowrap}
   .dd-role{font-size:11.5px;color:#059669;font-weight:700;text-align:left;white-space:nowrap}
-  .dd-chev{width:16px;height:16px;color:#64748b;transition:transform .15s}
+  .dd-chev-wrap{width:28px;height:28px;border-radius:9999px;background:#059669;display:flex;align-items:center;justify-content:center;flex:0 0 28px;margin-left:6px}
+  .dd-chev{width:15px;height:15px;color:#fff;transition:transform .15s}
   .dd-wrap.open .dd-chev{transform:rotate(180deg)}
   .dd-menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 40px rgba(7,31,77,.18);padding:8px;display:none;z-index:50}
   .dd-wrap.open .dd-menu{display:block}
@@ -295,6 +299,7 @@
     <div class="sb-brand">
       <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
       <div class="min-w-0">
+        <p class="sb-name">{{ \App\Models\Setting::softwareName() }}</p>
         <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
       </div>
     </div>
@@ -374,7 +379,7 @@
           <button type="button" class="dd-btn" id="userDropdownBtn" aria-haspopup="true" aria-expanded="false">
             @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="dd-avatar" style="object-fit:cover">@else<span class="dd-avatar">{{ $initials ?: 'U' }}</span>@endif
             <span class="hidden sm:block"><span class="dd-name">{{ auth()->user()->name }}</span><br><span class="dd-role">{{ auth()->user()->getRoleNames()->first() ?? 'User' }} • <span style="color:#10b981">●</span> Online</span></span>
-            <svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="dd-chev-wrap"><svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div class="dd-menu" role="menu">
             <div class="dd-head">

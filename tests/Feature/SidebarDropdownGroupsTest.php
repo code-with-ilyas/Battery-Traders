@@ -69,6 +69,36 @@ class SidebarDropdownGroupsTest extends TestCase
         $this->assertSame(6, substr_count($html, '<details class="m-group" data-m-group>'));
     }
 
+    public function test_top_logo_style3_white_card_and_top_right_style5_modern_card(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+        // Top Logo Style 3 — White Brand Card: white card, navy naam, emerald subtitle.
+        $this->assertStringContainsString('.sb-brand{margin:14px 14px 4px;display:flex;align-items:center;gap:11px;background:#fff;border-radius:18px', $html);
+        $this->assertStringContainsString('.sb-name{color:#071f4d', $html);
+        $this->assertStringContainsString('.sb-sub{color:#059669', $html);
+        preg_match('/<aside.*?<\/aside>/s', $html, $aside);
+        $this->assertStringContainsString('class="sb-name">Sanan Battery Traders</p>', $aside[0]);
+        $this->assertStringContainsString('class="sb-sub">Battery Management System</p>', $aside[0]);
+        $this->assertStringContainsString('class="sb-logo"', $aside[0]);
+
+        // Top Right Style 5 — Modern Card: white card, navy square avatar, emerald circle chevron.
+        $this->assertStringContainsString('.dd-btn{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #cbd5e1;border-radius:16px', $html);
+        $this->assertStringContainsString('.dd-btn .dd-avatar{border-radius:12px;background:#041a33}', $html);
+        $this->assertStringContainsString('.dd-chev-wrap{width:28px;height:28px;border-radius:9999px;background:#059669', $html);
+        preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
+        $this->assertStringContainsString('class="dd-chev-wrap"', $dd[0]);
+        $this->assertStringContainsString('Online', $dd[0]);
+        foreach (['> My Profile</a>', '> Settings</a>', '> Homepage</a>', 'Logout'] as $link) {
+            $this->assertStringContainsString($link, $dd[0]);
+        }
+
+        // Sidebar footer remove wala haal waisa hi hai.
+        $this->assertStringNotContainsString('sb-user', $aside[0]);
+        $this->assertStringNotContainsString('Logout', $aside[0]);
+    }
+
     public function test_active_page_group_opens_automatically(): void
     {
         $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
