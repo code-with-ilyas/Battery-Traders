@@ -11,7 +11,6 @@
   .sb-brand{margin:12px 14px 4px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
   .sb-logo{width:44px;height:44px;flex:0 0 44px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
   .sb-sub{color:#059669;font-weight:800;font-size:13px;line-height:1.25}
-  .sb-menu{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:14px 20px 6px}
   .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
   .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
   .sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -301,8 +300,7 @@
         <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
       </div>
     </div>
-    <p class="sb-menu">MAIN MENU</p>
-    <nav class="sb-nav flex-1 space-y-1 overflow-y-auto px-3 pb-3">
+    <nav class="sb-nav flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-3">
       @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</a>@endcan
       @canany(['products.view','inventory.view','brands.view','categories.view'])
       <div class="sb-group {{ (request()->routeIs('products.*','inventory.*','brands.*','categories.*')) ? 'open' : '' }}" data-sb-group>

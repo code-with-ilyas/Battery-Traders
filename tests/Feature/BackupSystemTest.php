@@ -38,9 +38,14 @@ class BackupSystemTest extends TestCase
         $this->assertTrue($admin->can('backup.manage'));
 
         $this->actingAs($admin)->get('/backup')->assertOk()
-            ->assertSee('Database Backup')
+            ->assertSee('Database backup')
             ->assertSee('Abhi Backup Banayen')
-            ->assertSee('Backup Email');
+            ->assertSee('Daily Auto Backup')
+            ->assertSee('Last Backup')
+            ->assertSee('Backup Email Settings')
+            ->assertSee('Purani Backups')
+            ->assertSee('Restore hidayat')
+            ->assertDontSee('MAIN MENU');
 
         $this->actingAs($admin)->post('/backup')->assertRedirect()->assertSessionHas('success');
 
@@ -68,7 +73,7 @@ class BackupSystemTest extends TestCase
         $this->actingAs($salesman)->get('/dashboard')->assertOk()->assertDontSee('> Backup</a>', false);
 
         // Super Admin ko sidebar mein Backup link nazar ayega.
-        $this->actingAs($this->admin())->get('/dashboard')->assertOk()->assertSee('> Backup</a>', false);
+        $this->actingAs($this->admin())->get('/dashboard')->assertOk()->assertSee('> Backup</a>', false)->assertDontSee('MAIN MENU');
     }
 
     public function test_backup_email_settings_save_and_old_backups_prune_to_keep_limit(): void
