@@ -14,7 +14,7 @@ class CustomerController extends Controller
     public function index(Request $request): View
     {
         $items = Customer::withCount('sales')
-            ->when($request->filled('search'), fn($q)=>$q->where(fn($w)=>$w->where('name','like','%'.$request->search.'%')->orWhere('phone','like','%'.$request->search.'%')))
+            ->when($request->filled('search'), fn($q)=>$q->where(fn($w)=>$w->where('name','like','%'.$request->search.'%')->orWhere('whatsapp','like','%'.$request->search.'%')->orWhere('phone','like','%'.$request->search.'%')))
             ->orderBy('name')->paginate(100)->withQueryString();
         return view('customers.index', ['items'=>$items,'totalReceivable'=>Customer::all()->sum(fn($s)=>max($s->balance(),0))]);
     }
@@ -60,8 +60,8 @@ class CustomerController extends Controller
     }
     private function validated(Request $request, ?Customer $item=null): array
     {
-        $data=$request->validate(['name'=>['required','string','max:255'],'phone'=>['nullable','string','max:30'],'whatsapp'=>['nullable','string','max:30'],'address'=>['nullable','string','max:255'],'opening_balance'=>['nullable','numeric','min:0'],'is_active'=>['boolean'],'image'=>['nullable','image','max:5120'],'remove_image'=>['boolean']]);
-        $data['opening_balance']=$data['opening_balance']??0; $data['is_active']=$request->boolean('is_active');
+        $data=$request->validate(['name'=>['required','string','max:255'],'whatsapp'=>['nullable','string','max:30'],'address'=>['nullable','string','max:255'],'opening_balance'=>['nullable','numeric','min:0'],'is_active'=>['boolean'],'image'=>['nullable','image','max:5120'],'remove_image'=>['boolean']]);
+        $data['phone']=$data['whatsapp']??null; $data['opening_balance']=$data['opening_balance']??0; $data['is_active']=$request->boolean('is_active');
         unset($data['image'],$data['remove_image']); return $data;
     }
 }
