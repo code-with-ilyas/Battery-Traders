@@ -74,12 +74,14 @@ class SidebarDropdownGroupsTest extends TestCase
         $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
 
-        // Top Logo Style 3 — White Brand Card: white card, navy naam, emerald subtitle.
-        $this->assertStringContainsString('.sb-brand{margin:14px 14px 4px;display:flex;align-items:center;gap:11px;background:#fff;border-radius:18px', $html);
-        $this->assertStringContainsString('.sb-name{color:#071f4d', $html);
-        $this->assertStringContainsString('.sb-sub{color:#059669', $html);
+        // Top Logo Style 3 — White Brand Card: white card, naam wala text remove,
+        // card size baaki text ke hisaab se compact, emerald subtitle.
+        $this->assertStringContainsString('.sb-brand{margin:12px 14px 4px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px', $html);
+        $this->assertStringContainsString('.sb-logo{width:44px;height:44px;flex:0 0 44px', $html);
+        $this->assertStringNotContainsString('.sb-name{', $html);
+        $this->assertStringContainsString('.sb-sub{color:#059669;font-weight:800;font-size:13px', $html);
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
-        $this->assertStringContainsString('class="sb-name">Sanan Battery Traders</p>', $aside[0]);
+        $this->assertStringNotContainsString('class="sb-name">Sanan Battery Traders</p>', $aside[0]);
         $this->assertStringContainsString('class="sb-sub">Battery Management System</p>', $aside[0]);
         $this->assertStringContainsString('class="sb-logo"', $aside[0]);
 
