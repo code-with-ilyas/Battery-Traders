@@ -40,7 +40,9 @@ class InvoicePrintEnterTest extends TestCase {
   $product=Product::create(['name'=>'P-65','model'=>'P-65','brand_id'=>$brand->id,'category_id'=>$cat->id,'sku'=>'SBT-065','purchase_price'=>14000,'retail_price'=>17500,'wholesale_price'=>16000,'current_stock'=>5]);
   $this->actingAs($admin)->get(route('sales.create'))->assertOk()
    ->assertSee('name="action" value="save"',false)->assertSee('name="action" value="save_print"',false)
-   ->assertSee('Save + Print')->assertDontSee('target="_blank"',false);
+   ->assertSee('Save + Print')->assertDontSee('target="_blank"',false)
+   ->assertSee("addEventListener('click',render)",false)->assertSee('pos-cancel',false)
+   ->assertSee('.pos3-actions>*',false)->assertSee('.product-list{position:absolute',false);
   $payload=['sale_date'=>now()->toDateString(),'price_type'=>'retail','paid_amount'=>17500,'payment_method'=>'Cash','items'=>[['product_id'=>$product->id,'quantity'=>1,'unit_price'=>17500]]];
   $this->actingAs($admin)->post(route('sales.store'),$payload+['action'=>'save'])->assertRedirect(route('sales.create'));
   $this->actingAs($admin)->post(route('sales.store'),$payload+['action'=>'save_print'])
