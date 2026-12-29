@@ -47,4 +47,10 @@
  @include('partials.invoice-print-footer')
 </div>
 
+@if(request()->boolean('auto_print'))
+<script>
+window.addEventListener('afterprint',function(){window.location.href='{{ route('sales.create') }}';});
+window.addEventListener('load',function(){setTimeout(function(){window.print();},300);});
+</script>
+@endif
 @endsection
