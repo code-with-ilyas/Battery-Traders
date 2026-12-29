@@ -7,11 +7,10 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   .sb{background:#041a33;border-right:2px solid #059669}
-  /* Top Logo Style 3 — White Brand Card: white card ke andar logo + naam navy, subtitle emerald */
-  .sb-brand{margin:14px 14px 4px;display:flex;align-items:center;gap:11px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
-  .sb-logo{width:54px;height:54px;flex:0 0 54px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
-  .sb-name{color:#071f4d;font-weight:800;font-size:16.5px;line-height:1.2}
-  .sb-sub{color:#059669;font-weight:700;font-size:11.5px;line-height:1.3;margin-top:2px}
+  /* Top Logo Style 3 — White Brand Card: white card ke andar logo + subtitle emerald, card size text ke hisaab se compact */
+  .sb-brand{margin:12px 14px 4px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .sb-logo{width:44px;height:44px;flex:0 0 44px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
+  .sb-sub{color:#059669;font-weight:800;font-size:13px;line-height:1.25}
   .sb-menu{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:14px 20px 6px}
   .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
   .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
@@ -299,7 +298,6 @@
     <div class="sb-brand">
       <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
       <div class="min-w-0">
-        <p class="sb-name">{{ \App\Models\Setting::softwareName() }}</p>
         <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
       </div>
     </div>
