@@ -17,12 +17,11 @@
 @endphp
 <div class="inv-print inv-bw" id="sale-invoice-print">
  @include('partials.invoice-print-header',['urduName'=>true])
- <div class="inv-band">SALE INVOICE</div>
+ <div class="inv-band-wrap"><span class="inv-band-line"></span><span class="inv-band-hatch"></span><div class="inv-band">SALE INVOICE</div><span class="inv-band-barcode"></span><span class="inv-band-line"></span></div>
  <div class="inv-meta">
   <div class="box grow"><table>
    <tr><td>Customer:</td><td><b>{{ strtoupper($item->customerName()) }}</b></td></tr>
    <tr><td>Bill Address:</td><td>{{ strtoupper($item->customer?->address ?? '') }}</td></tr>
-   <tr><td>Ret / DC No:</td><td></td></tr>
    <tr><td>Mob No:</td><td>{{ $item->customer?->whatsapp ?: $item->customer?->phone }}</td></tr>
   </table></div>
   <div class="box"><table>
@@ -32,7 +31,7 @@
    <tr><td>Salesman:</td><td>{{ $item->user?->name }}</td></tr>
   </table></div>
  </div>
- <table class="inv-table"><thead><tr><th>Sr #</th><th>Product Name</th><th>Brand</th><th>Qty</th><th>Unit Price (PKR)</th><th>Gross Amount (PKR)</th></tr></thead><tbody>
+ <table class="inv-table"><thead><tr><th>S.No</th><th>Product Name</th><th>Brand</th><th>Qty</th><th>Unit Price (PKR)</th><th>Gross Amount (PKR)</th></tr></thead><tbody>
  @foreach($item->items as $row)<tr><td class="ctr">{{ $loop->iteration }}</td><td>{{ strtoupper($row->product->model ?: $row->product->name) }}</td><td>{{ strtoupper($row->product->brand?->name ?? '') }}</td><td class="ctr">{{ $row->quantity }}</td><td class="num">{{ number_format($row->unit_price,2) }}</td><td class="num">{{ number_format($row->total,2) }}</td></tr>@endforeach
  </tbody></table>
  <div class="inv-words"><b>Amount in Words:</b> {{ \App\Support\AmountInWords::make($gross) }}</div>
