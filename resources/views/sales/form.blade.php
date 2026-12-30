@@ -49,7 +49,7 @@
 <aside class="pos3-card pos3-paycard">
 <div class="pos3-head"><h2>Payments</h2></div>
 <div class="pos3-body pos3-paybody">
-<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="" @selected(!old('customer_id'))>Walk-in Customer — Previous Balance (Baqaya) Rs 0</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Previous Balance (Baqaya) Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
+<div><label class="label">Customer</label><select name="customer_id" id="customerSelect" class="input"><option value="" @selected(!old('customer_id'))>Walk-in Customer — Previous Balance (Baqaya) Rs 0</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Previous Balance (Baqaya) Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
 <div><label class="label">Price Type</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale</option></select></div>
 <div><label class="label">Sale Date</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
 <div class="pos-pay-big"><label class="label">Discount</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div></div>
@@ -67,7 +67,7 @@
 <div><span>Old Battery Exchange</span><b id="exchangeShow">− Rs 0</b></div>
 <div class="pos3-payable"><span>Payable Total</span><b id="grand">Rs 0</b></div>
 <div><span>Paid</span><b id="paidShow">Rs 0</b></div>
-<div class="pos3-remaining"><span>Remaining</span><b id="remaining">Rs 0</b></div>
+<div class="pos3-remaining"><span id="remainingLabel">Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
 <div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
 </div>
@@ -88,10 +88,22 @@ function cartQty(productId,excludeRow){let q=0;document.querySelectorAll('#rows 
 function stockGuard(p,excludeRow){if(!p||p.stock<=0){stockPopup((p?p.name:'Product')+' ki quantity zero hai, barah-e-meharbani ye add nahi kar sakte.');return false}
  if(cartQty(p.id,excludeRow)+1>p.stock){stockPopup(p.name+' ka stock sirf '+p.stock+' hai, is se zyada add nahi kar sakte.');return false}return true}
 const matches=q=>{q=q.trim().toLowerCase();return PRODUCTS.filter(p=>!q||(p.name+' '+p.brand+' '+(p.sku||'')).toLowerCase().includes(q))};
+/* Walk-in default: Paid Amount auto full Payable Total, Remaining zero, Udhar message upfront nahi.
+   Cashier khud Paid badle (zyada = Change, kam = Save par rok) to manual amount overwrite nahi hota.
+   Named customer par udhar allowed hai, wahan auto-full nahi lagta. */
+const customerSelect=document.getElementById('customerSelect'),paidInput=document.getElementById('paid');
+let paidManual=false,lastGrand=0;
+const isWalkin=()=>!customerSelect.value;
+paidInput.addEventListener('input',()=>{paidManual=Math.abs((+paidInput.value||0)-lastGrand)>0.001});
+customerSelect.addEventListener('change',()=>{paidManual=!isWalkin();calc()});
 function calc(){let sub=0;document.querySelectorAll('#rows .row').forEach(r=>{const t=(+r.querySelector('.qty').value||0)*(+r.querySelector('.price').value||0);r.querySelector('.line').textContent=fmt(t);sub+=t});
 const exch=document.getElementById('hasExchange').checked?(+document.getElementById('exchangeValue').value||0):0;
-const grand=sub-(+document.getElementById('discount').value||0)-exch,paid=+document.getElementById('paid').value||0;
-subtotal.textContent=fmt(sub);exchangeShow.textContent='− '+fmt(exch);document.getElementById('grand').textContent=fmt(grand);paidShow.textContent=fmt(paid);remaining.textContent=fmt(grand-paid)}
+const grand=sub-(+document.getElementById('discount').value||0)-exch;lastGrand=grand;
+if(isWalkin()&&!paidManual)paidInput.value=Math.max(Math.round(grand*100)/100,0);
+const paid=+paidInput.value||0;
+subtotal.textContent=fmt(sub);exchangeShow.textContent='− '+fmt(exch);document.getElementById('grand').textContent=fmt(grand);paidShow.textContent=fmt(paid);
+document.getElementById('remainingLabel').textContent=paid>grand+0.001?'Change':'Remaining';
+remaining.textContent=fmt(Math.abs(grand-paid))}
 function setProduct(r,p){r.dataset.retail=p.retail;r.dataset.wholesale=p.wholesale;
 r.querySelector('.product-id').value=p.id;r.querySelector('.product-search').value=label(p);
 r.querySelector('.price').value=p[document.getElementById('priceType').value]||0;
