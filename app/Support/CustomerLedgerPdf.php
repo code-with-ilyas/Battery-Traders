@@ -40,7 +40,7 @@ class CustomerLedgerPdf
             $first = false;
         } while (! $isLast);
 
-        return self::assemble($pages);
+        return self::assemble($pages, self::logoImage($d['logoPath'] ?? null));
     }
 
     private static function page(array $d, array $rows, bool $first, bool $isLast, int $pageNo): string
@@ -48,7 +48,7 @@ class CustomerLedgerPdf
         $c = $d['item'];
         $s = '';
         if ($first) {
-            $s .= self::header();
+            $s .= self::header($d);
             // CUSTOMER LEDGER band — invoice band style
             $s .= self::rect(36, 648, 523, 34, self::NAVY);
             $s .= self::rect(36, 648, 8, 34, self::EMERALD);
@@ -119,16 +119,21 @@ class CustomerLedgerPdf
     }
 
     /** Invoice wala header: SBT logo left, naam/Urdu/address/numbers/IBAN center aligned. */
-    private static function header(): string
+    private static function header(array $d): string
     {
         $s = '';
         $s .= self::rect(0, 836, 595, 6, self::EMERALD);
-        // Logo circle
-        $s .= self::circle(86, 762, 42, self::NAVY, self::EMERALD, 3);
-        $s .= self::circle(86, 762, 34, null, '1 1 1', 1.2);
-        $s .= self::text('SBT', 86, 754, 22, true, '1 1 1', 'center');
-        $s .= self::text('SANAN BATTERY', 86, 708, 7.5, true, self::NAVY, 'center');
-        $s .= self::text('TRADERS', 86, 698, 7.5, true, self::NAVY, 'center');
+        // Main ledger page wala hi logo: Settings uploaded logo ho to wohi image,
+        // warna default Design 10 SBT circle (logo-circle.svg jaisa).
+        if (! empty($d['logoPath']) && self::logoImage($d['logoPath'])) {
+            $s .= 'q 92 0 0 92 40 716 cm /Logo Do Q'."\n";
+        } else {
+            $s .= self::circle(86, 762, 46, '0.016 0.086 0.227', '0.114 0.306 0.847', 1.5);
+            $s .= self::arc(86, 762, 30, 55, 305, '0.85 0.89 0.94', 4);
+            $s .= self::arc(86, 762, 31, 195, 345, '0.133 0.773 0.369', 4.5);
+            $s .= self::text('SBT', 86, 756, 24, true, '0.96 0.98 1', 'center');
+            $s .= self::text('SANAN BATTERY TRADERS', 86, 734, 4.6, true, '1 1 1', 'center');
+        }
         // Center block (logo ke right, page center se thora right)
         $cx = 352;
         $s .= self::text('SANAN BATTERY TRADERS', $cx, 792, 24, true, self::NAVY, 'center');
@@ -136,7 +141,16 @@ class CustomerLedgerPdf
         $uw = 196; $uh = $uw * 107 / 725;
         $s .= 'q '.$uw.' 0 0 '.round($uh, 2).' '.round($cx - $uw / 2, 2).' 748 cm /Urdu Do Q'."\n";
         $s .= self::text('Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar', $cx, 734, 10.5, true, self::DARK, 'center');
-        $s .= self::text('WhatsApp 03336268019  •  03139777379', $cx, 718, 11.5, true, self::GREEN, 'center');
+        // Pehle number ke saath WhatsApp icon, doosre ke saath phone icon
+        $n1 = '03336268019'; $n2 = '03139777379';
+        $w1 = self::width($n1, 11.5); $w2 = self::width($n2, 11.5);
+        $totalW = 16 + $w1 + 18 + 16 + $w2;
+        $x = $cx - $totalW / 2;
+        $s .= self::whatsappIcon($x + 6, 722);
+        $s .= self::text($n1, $x + 16, 718, 11.5, true, self::GREEN);
+        $x2 = $x + 16 + $w1 + 18;
+        $s .= self::phoneIcon($x2 + 6, 722);
+        $s .= self::text($n2, $x2 + 16, 718, 11.5, true, self::NAVY);
         // IBAN pill
         $iban = 'Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190';
         $iw = self::width($iban, 10.5) + 28;
@@ -144,6 +158,76 @@ class CustomerLedgerPdf
         $s .= self::text($iban, $cx, 697, 10.5, true, self::NAVY, 'center');
         $s .= self::line(36, 684, 559, 684, self::NAVY, 2);
         return $s;
+    }
+
+
+    private static function arc(float $cx, float $cy, float $r, float $a1, float $a2, string $color, float $w): string
+    {
+        $s = "$color RG $w w 1 J\n";
+        $steps = 24;
+        for ($i = 0; $i <= $steps; $i++) {
+            $a = deg2rad($a1 + ($a2 - $a1) * $i / $steps);
+            $x = round($cx + $r * cos($a), 2); $y = round($cy + $r * sin($a), 2);
+            $s .= "$x $y ".($i === 0 ? 'm' : 'l')."\n";
+        }
+        return $s."S\n";
+    }
+
+    /** WhatsApp icon: green circle + white handset + chhoti tail. */
+    private static function whatsappIcon(float $cx, float $cy): string
+    {
+        $s = self::circle($cx, $cy, 7, '0.145 0.827 0.4', null, 0);
+        $s .= '0.145 0.827 0.4 rg '.round($cx - 5, 2).' '.round($cy - 6, 2).' m '.round($cx - 7.5, 2).' '.round($cy - 9.5, 2).' l '.round($cx - 1.5, 2).' '.round($cy - 7.5, 2)." l f\n";
+        return $s.self::handset($cx, $cy);
+    }
+
+    /** Phone icon: navy circle + white handset. */
+    private static function phoneIcon(float $cx, float $cy): string
+    {
+        return self::circle($cx, $cy, 7, self::NAVY, null, 0).self::handset($cx, $cy);
+    }
+
+    private static function handset(float $cx, float $cy): string
+    {
+        // Simple white telephone handset shape (rotated classic receiver)
+        $pts = [[-3.6, 3.4], [-1.8, 3.9], [-1.2, 1.8], [-2.2, 0.9], [-0.6, -1.2], [0.9, -2.2], [1.8, -1.2], [3.9, -1.8], [3.4, -3.6], [1.6, -3.9], [-1.4, -2.4], [-3.4, 0.6], [-3.9, 1.6]];
+        $s = "1 1 1 rg\n";
+        foreach ($pts as $i => $pt) {
+            $s .= round($cx + $pt[0], 2).' '.round($cy + $pt[1], 2).' '.($i === 0 ? 'm' : 'l')."\n";
+        }
+        return $s."h f\n";
+    }
+
+    /** Uploaded logo image ko PDF XObject data mein badlo (JPG direct, PNG GD se). */
+    private static function logoImage(?string $path): ?array
+    {
+        static $cache = [];
+        if (! $path || ! is_file($path)) return null;
+        if (array_key_exists($path, $cache)) return $cache[$path];
+        $result = null;
+        $info = @getimagesize($path);
+        if ($info) {
+            [$w, $h, $type] = $info;
+            if ($type === IMAGETYPE_JPEG) {
+                $result = ['w' => $w, 'h' => $h, 'filter' => 'DCTDecode', 'data' => file_get_contents($path), 'alpha' => null];
+            } elseif (function_exists('imagecreatefromstring')) {
+                $im = @imagecreatefromstring(file_get_contents($path));
+                if ($im) {
+                    $rgb = ''; $alpha = ''; $hasAlpha = false;
+                    for ($y = 0; $y < $h; $y++) {
+                        for ($x = 0; $x < $w; $x++) {
+                            $c = imagecolorat($im, $x, $y);
+                            $a = ($c >> 24) & 0x7F;
+                            if ($a > 0) $hasAlpha = true;
+                            $rgb .= chr(($c >> 16) & 0xFF).chr(($c >> 8) & 0xFF).chr($c & 0xFF);
+                            $alpha .= chr(255 - (int) round($a * 255 / 127));
+                        }
+                    }
+                    $result = ['w' => $w, 'h' => $h, 'filter' => 'FlateDecode', 'data' => gzcompress($rgb), 'alpha' => $hasAlpha ? gzcompress($alpha) : null];
+                }
+            }
+        }
+        return $cache[$path] = $result;
     }
 
     private static function grid(float $top, float $bottom, ?array $cols = null): string
@@ -232,7 +316,7 @@ class CustomerLedgerPdf
         return $out === false ? '' : $out;
     }
 
-    private static function assemble(array $pageStreams): string
+    private static function assemble(array $pageStreams, ?array $logo = null): string
     {
         $objects = [];
         // 1 catalog, 2 pages, 3 helvetica, 4 helvetica-bold, 5 urdu image, 6 urdu alpha
@@ -243,12 +327,24 @@ class CustomerLedgerPdf
         $objects[6] = "<< /Type /XObject /Subtype /Image /Width 725 /Height 107 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ".strlen($alpha)." >>\nstream\n".$alpha."\nendstream";
         $objects[5] = "<< /Type /XObject /Subtype /Image /Width 725 /Height 107 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /SMask 6 0 R /Length ".strlen($rgb)." >>\nstream\n".$rgb."\nendstream";
         $next = 7;
+        $logoRef = '';
+        if ($logo) {
+            $alphaRef = '';
+            if (! empty($logo['alpha'])) {
+                $alphaId = $next++;
+                $objects[$alphaId] = "<< /Type /XObject /Subtype /Image /Width {$logo['w']} /Height {$logo['h']} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ".strlen($logo['alpha'])." >>\nstream\n".$logo['alpha']."\nendstream";
+                $alphaRef = " /SMask $alphaId 0 R";
+            }
+            $logoId = $next++;
+            $objects[$logoId] = "<< /Type /XObject /Subtype /Image /Width {$logo['w']} /Height {$logo['h']} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /{$logo['filter']}$alphaRef /Length ".strlen($logo['data'])." >>\nstream\n".$logo['data']."\nendstream";
+            $logoRef = " /Logo $logoId 0 R";
+        }
         $kids = [];
         foreach ($pageStreams as $stream) {
             $contentId = $next++;
             $pageId = $next++;
             $objects[$contentId] = '<< /Length '.strlen($stream)." >>\nstream\n".$stream.'endstream';
-            $objects[$pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents $contentId 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Urdu 5 0 R >> >> >>";
+            $objects[$pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents $contentId 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Urdu 5 0 R$logoRef >> >> >>";
             $kids[] = "$pageId 0 R";
         }
         $objects[2] = '<< /Type /Pages /Kids ['.implode(' ', $kids).'] /Count '.count($kids).' >>';
