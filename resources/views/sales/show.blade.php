@@ -15,8 +15,8 @@
  $previous=$item->customer?round($item->customer->balance()-$item->remaining(),2):0;
  $remaining=round($previous+$gross-(float)$item->exchange_value-(float)$item->paid_amount,2);
 @endphp
-<div class="inv-print" id="sale-invoice-print">
- @include('partials.invoice-print-header')
+<div class="inv-print inv-bw" id="sale-invoice-print">
+ @include('partials.invoice-print-header',['urduName'=>true])
  <div class="inv-band">SALE INVOICE</div>
  <div class="inv-meta">
   <div class="box grow"><table>

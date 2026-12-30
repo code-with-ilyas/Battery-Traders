@@ -37,4 +37,23 @@
 .inv-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:70px;font-size:12px}
 .inv-foot .sign{border-top:1px solid #111;padding-top:6px;width:190px;text-align:center;font-weight:700}
 .inv-note{flex:1;text-align:center;padding:0 24px;direction:rtl;font-size:13px;line-height:1.9}
+
+/* Sale Invoice black & white print — bold text, sada B&W printer ready */
+.inv-bw,.inv-bw *{color:#000!important;font-weight:700!important}
+.inv-bw{background:#fff!important}
+.inv-bw .inv-head{border-bottom:3px solid #000}
+.inv-bw .inv-logo-wrap{display:block;width:120px;height:68px;overflow:hidden}
+.inv-bw .inv-logo{width:120px;height:92px;object-fit:contain;object-position:top;filter:grayscale(100%) contrast(1.25)}
+.inv-bw .inv-title h1,.inv-bw .inv-title h1 span{color:#000!important;font-weight:900!important}
+.inv-bw .inv-title p.inv-urdu{font-size:21px;letter-spacing:0;direction:rtl;line-height:1.6;color:#000!important;font-weight:900!important}
+.inv-bw .inv-battery{filter:grayscale(100%) contrast(1.25)}
+.inv-bw .inv-contact div{border:1.5px solid #000;background:#fff}
+.inv-bw .inv-contact b{color:#000!important}
+.inv-bw .inv-band{background:#000!important;color:#fff!important;font-weight:900!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv-bw .inv-meta .box{border:1.5px solid #000}
+.inv-bw .inv-table th{background:#000!important;color:#fff!important;font-weight:900!important;border:1.5px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv-bw .inv-table td{border:1.5px solid #000}
+.inv-bw .inv-words{border:1.5px solid #000;border-top:0}
+.inv-bw .inv-totals td{border:1.5px solid #000}
+.inv-bw .inv-foot .sign{border-top:1.5px solid #000}
 </style>
