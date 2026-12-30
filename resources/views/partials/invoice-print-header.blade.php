@@ -1,7 +1,7 @@
 
 <div class="inv-head">
- <img class="inv-logo" src="{{ \App\Models\Setting::logoUrl() }}" alt="SBT">
- <div class="inv-title"><h1>SANAN BATTERY <span>TRADERS</span></h1><p>SALES &amp; SERVICE</p></div>
+ <span class="inv-logo-wrap"><img class="inv-logo" src="{{ \App\Models\Setting::logoUrl() }}" alt="SBT"></span>
+ <div class="inv-title"><h1>SANAN BATTERY <span>TRADERS</span></h1>@if(!empty($urduName))<p class="inv-urdu">سنان بیٹری ٹریڈرز</p>@else<p>SALES &amp; SERVICE</p>@endif</div>
  <div class="inv-battery">🔋</div>
 </div>
 <div class="inv-contact">
