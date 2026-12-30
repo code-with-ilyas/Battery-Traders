@@ -95,9 +95,9 @@
         <div style="min-width:0">
           <h1>SANAN BATTERY TRADERS</h1>
           <p class="led-urdu">سنان بیٹری ٹریڈرز</p>
-          <p style="margin:0;font-weight:700">Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar</p>
-          <p style="margin:2px 0 0;font-weight:800">WhatsApp 03336268019 &nbsp;•&nbsp; 03139777379</p>
-          <p style="margin:2px 0 0;font-weight:800">Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190</p>
+          <p style="margin:0;font-weight:700">{{ \App\Models\Setting::companyAddress() }}</p>
+          <p style="margin:2px 0 0;font-weight:800">WhatsApp {{ \App\Models\Setting::companyWhatsapp() }} &nbsp;•&nbsp; {{ \App\Models\Setting::companyPhone() }}</p>
+          <p style="margin:2px 0 0;font-weight:800">{{ \App\Models\Setting::bankName() }} IBAN: {{ \App\Models\Setting::bankIban() }}</p>
         </div>
       </div>
    </div>
@@ -145,7 +145,7 @@
     </div>
     <p style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:#475569;font-size:13px;margin:16px 0 0">
       <span>Prepared by: <b>Sanan Battery Traders</b> | Computer Generated Ledger</span>
-      <span>E &amp; OE. Please verify your balance. For queries contact: 0333 6268019</span>
+      <span>E &amp; OE. Please verify your balance. For queries contact: {{ \App\Models\Setting::companyWhatsapp() }}</span>
     </p>
   </div>
 

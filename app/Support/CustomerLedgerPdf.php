@@ -112,7 +112,7 @@ class CustomerLedgerPdf
             $s .= self::grid($y, $y - $h, [36, 362, 427, 492, 559]);
             $y -= $h + 22;
             $s .= self::text('Prepared by: Sanan Battery Traders | Computer Generated Ledger', 36, $y, 8.5, false, self::GREY);
-            $s .= self::text('E & OE. Please verify your balance. Queries: 0333 6268019', 559, $y, 8.5, false, self::GREY, 'right');
+            $s .= self::text('E & OE. Please verify your balance. Queries: '.\App\Models\Setting::companyWhatsapp(), 559, $y, 8.5, false, self::GREY, 'right');
         }
         $s .= self::text('Page '.$pageNo, 297.5, 28, 8.5, false, self::GREY, 'center');
         return $s;
@@ -140,9 +140,9 @@ class CustomerLedgerPdf
         // Urdu naam image (725x107) centered
         $uw = 196; $uh = $uw * 107 / 725;
         $s .= 'q '.$uw.' 0 0 '.round($uh, 2).' '.round($cx - $uw / 2, 2).' 748 cm /Urdu Do Q'."\n";
-        $s .= self::text('Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar', $cx, 734, 10.5, true, self::DARK, 'center');
+        $s .= self::text(\App\Models\Setting::companyAddress(), $cx, 734, 10.5, true, self::DARK, 'center');
         // Pehle number ke saath WhatsApp icon, doosre ke saath phone icon
-        $n1 = '03336268019'; $n2 = '03139777379';
+        $n1 = \App\Models\Setting::companyWhatsapp(); $n2 = \App\Models\Setting::companyPhone();
         $w1 = self::width($n1, 11.5); $w2 = self::width($n2, 11.5);
         $totalW = 16 + $w1 + 18 + 16 + $w2;
         $x = $cx - $totalW / 2;
@@ -152,7 +152,7 @@ class CustomerLedgerPdf
         $s .= self::phoneIcon($x2 + 6, 722);
         $s .= self::text($n2, $x2 + 16, 718, 11.5, true, self::NAVY);
         // IBAN pill
-        $iban = 'Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190';
+        $iban = \App\Models\Setting::bankName().' IBAN: '.\App\Models\Setting::bankIban();
         $iw = self::width($iban, 10.5) + 28;
         $s .= self::rect($cx - $iw / 2, 690, $iw, 20, '1 0.96 0.85', '0.92 0.75 0.35');
         $s .= self::text($iban, $cx, 697, 10.5, true, self::NAVY, 'center');

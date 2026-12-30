@@ -60,4 +60,21 @@ class CustomerLedgerDesign3Test extends TestCase {
   $this->assertSame(2,substr_count($html,route('warranties.index')));
   $this->assertLessThan(strpos($html,'Products &amp; Stock'),strpos($html,'Customer Ledger'));
  }
+ public function test_logo_address_numbers_bank_settings_dynamic_everywhere(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $c=Customer::create(['name'=>'Dynamic Customer','whatsapp'=>'03001112222','phone'=>'03001112222','opening_balance'=>0]);
+  \App\Models\Setting::set('company_address','New Test Address, Peshawar');
+  \App\Models\Setting::set('company_whatsapp','03009998888');
+  \App\Models\Setting::set('company_phone','03007776666');
+  \App\Models\Setting::set('bank_name','Test Bank');
+  \App\Models\Setting::set('bank_iban','PK00 TEST 0000 1111');
+  $this->actingAs($admin)->get(route('customers.show',$c))->assertOk()
+   ->assertSee('New Test Address, Peshawar')->assertSee('03009998888')->assertSee('03007776666')
+   ->assertSee('Test Bank IBAN: PK00 TEST 0000 1111')->assertDontSee('Irum Plaza');
+  $pdf=$this->actingAs($admin)->get(route('customers.ledger.pdf',$c));
+  $this->assertStringContainsString('New Test Address, Peshawar',$pdf->getContent());
+  $this->assertStringContainsString('(03009998888)',$pdf->getContent());
+  $this->assertStringContainsString('Test Bank IBAN: PK00 TEST 0000 1111',$pdf->getContent());
+  $this->actingAs($admin)->get(route('settings.index'))->assertOk()->assertSee('Bank IBAN')->assertSee('PK00 TEST 0000 1111');
+ }
 }
