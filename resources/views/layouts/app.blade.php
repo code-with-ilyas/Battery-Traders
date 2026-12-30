@@ -390,7 +390,7 @@
         <div class="dd-wrap" id="userDropdown">
           <button type="button" class="dd-btn" id="userDropdownBtn" aria-haspopup="true" aria-expanded="false">
             @if(auth()->user()->avatarUrl())<img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}" class="dd-avatar" style="object-fit:cover">@else<span class="dd-avatar">{{ $initials ?: 'U' }}</span>@endif
-            <span class="hidden sm:block"><span class="dd-name">{{ auth()->user()->name }}</span><br><span class="dd-role">{{ auth()->user()->getRoleNames()->first() ?? 'User' }} • <span style="color:#10b981">●</span> Online</span></span>
+            <span class="hidden sm:block"><span class="dd-name">{{ auth()->user()->name }}</span><br><span class="dd-role">{{ auth()->user()->getRoleNames()->first() ?? 'User' }} • <span style="color:#94a3b8">●</span> Offline</span></span>
             <span class="dd-chev-wrap"><svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div class="dd-menu" role="menu">

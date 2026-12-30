@@ -44,7 +44,10 @@ class SearchableDropdownsInventoryAlignTest extends TestCase
             ->assertSee('inv-search .search-select', false)
             ->assertSee('height:42px', false)
             ->assertSee('inv-form .search-select .ss-input', false)
-            ->assertSee('height:44px', false);
+            ->assertSee('height:44px', false)
+            // Topbar profile: Online text nahi, sirf Offline
+            ->assertSee('Offline')
+            ->assertDontSee('●</span> Online', false);
 
         // Doosri software pages par bhi wahi enhancer: Product form Brand/Category/Type dropdowns
         $this->actingAs($admin)->get('/products/create')
