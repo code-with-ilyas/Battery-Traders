@@ -50,6 +50,8 @@ class CustomerController extends Controller
     public function ledgerPdf(Request $request, Customer $customer): Response
     {
         $data = $this->ledgerData($request, $customer);
+        $logo = \App\Models\Setting::get('company_logo', '');
+        $data['logoPath'] = $logo ? public_path($logo) : null;
         $pdf = CustomerLedgerPdf::make($data);
         $name = 'customer-ledger-'.$customer->id.'-'.$data['from']->format('Y-m-d').'-to-'.$data['to']->format('Y-m-d').'.pdf';
         return response($pdf, 200, ['Content-Type'=>'application/pdf','Content-Disposition'=>'attachment; filename="'.$name.'"']);

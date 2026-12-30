@@ -31,6 +31,19 @@ class CustomerLedgerDesign3Test extends TestCase {
   $this->assertStringContainsString('Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190',$pdf->getContent());
   $this->assertStringContainsString('/Subtype /Image',$pdf->getContent()); // Urdu naam image
   $this->assertStringContainsString(' l S',$pdf->getContent()); // table lines draw
+  // Numbers ke saath WhatsApp (green) aur phone (navy) icons
+  $this->assertStringContainsString('0.145 0.827 0.4 rg',$pdf->getContent());
+  $this->assertStringContainsString('(03336268019)',$pdf->getContent());
+  $this->assertStringContainsString('(03139777379)',$pdf->getContent());
+  // Main ledger page wala uploaded logo PDF mein bhi wahi image
+  $logoPath=public_path('uploads/test-ledger-logo.jpg');
+  @mkdir(dirname($logoPath),0777,true);
+  file_put_contents($logoPath,base64_decode('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AvwH/2Q=='));
+  \App\Models\Setting::set('company_logo','uploads/test-ledger-logo.jpg');
+  $pdf2=$this->actingAs($admin)->get(route('customers.ledger.pdf',[$c,'month'=>'2026-12']));
+  $this->assertStringContainsString('/Logo',$pdf2->getContent());
+  $this->assertStringContainsString('DCTDecode',$pdf2->getContent());
+  \App\Models\Setting::set('company_logo',''); @unlink($logoPath);
   $this->assertStringContainsString('Running Total',$pdf->getContent());
  }
  public function test_ledger_separate_link_top_small_buttons_live_search(): void {
