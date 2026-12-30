@@ -21,7 +21,11 @@ class BackupController extends Controller
         $this->authorizeBackup($request);
 
         return view('backup.index', [
-            'backups' => DatabaseBackup::list(),
+            'backups' => (function () use ($request) {
+                $all = collect(DatabaseBackup::list());
+                $page = max(1, (int) $request->page);
+                return new \Illuminate\Pagination\LengthAwarePaginator($all->forPage($page, 100), $all->count(), 100, $page, ['path' => $request->url(), 'query' => $request->query()]);
+            })(),
             'keep' => DatabaseBackup::keepCount(),
             'backupEmail' => (string) Setting::get('backup_email', ''),
             'backupEmailEnabled' => Setting::get('backup_email_enabled', '0') === '1',

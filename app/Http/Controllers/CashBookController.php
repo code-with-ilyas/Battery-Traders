@@ -48,6 +48,12 @@ class CashBookController extends Controller
   foreach($range(Expense::query(),'expense_date')->get() as $e)
    $entries->push(['date'=>$e->expense_date,'type'=>'Expense','detail'=>$e->category.($e->title?' — '.$e->title:''),'in'=>0,'out'=>(float)$e->amount]);
   $entries=$entries->sortBy(fn($e)=>$e['date']?->timestamp ?? 0)->values();
+  // Pagination 100 per page: running balance pehle poori list par hisaab
+  // hota hai taake page 2 par balance sahi continue ho, phir 100 ka page.
+  $running=0;
+  $entries=$entries->map(function($e)use(&$running){$running+=$e['in']-$e['out'];$e['running']=$running;return $e;});
+  $page=max(1,(int)$request->page);
+  $entries=new \Illuminate\Pagination\LengthAwarePaginator($entries->forPage($page,100),$entries->count(),100,$page,['path'=>$request->url(),'query'=>$request->query()]);
 
   return view('cash-book.index',[
    'date'=>$date,'from'=>$from,'to'=>$to,'period'=>$period,'entries'=>$entries,
