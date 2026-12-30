@@ -306,7 +306,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
 <div class="flex min-h-screen">
-  @php $hideSidebar = request()->routeIs('sales.create'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
+  @php $hideSidebar = request()->routeIs('sales.create','customers.show'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
   @unless($hideSidebar)
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">
@@ -342,7 +342,7 @@
         <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('customers.*','sales.*')) ? 'true' : 'false' }}"><span class="sb-chip">C</span> Customers &amp; Sales <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
           @can('customers.view')<a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Customers</a>@endcan
-          @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> POS Sale</a>@endcan
+          @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create','customers.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> POS Sale</a>@endcan
           @can('sales.view')<a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.index') || request()->routeIs('sales.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg> Sales</a>@endcan
         </div>
       </div>

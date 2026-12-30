@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
+use App\Support\CustomerLedgerPdf;
 
 class CustomerController extends Controller
 {
@@ -26,10 +29,51 @@ class CustomerController extends Controller
         Customer::create($data);
         return redirect()->route('customers.index')->with('success','Customer ban gaya hai.');
     }
-    public function show(Customer $customer): View
+    public function show(Request $request, Customer $customer): View
     {
-        $customer->load(['sales.items','payments']);
-        return view('customers.show',['item'=>$customer]);
+        return view('customers.show', $this->ledgerData($request, $customer) + [
+            'customers' => Customer::orderBy('name')->get(),
+        ]);
+    }
+    public function ledgerPdf(Request $request, Customer $customer): Response
+    {
+        $data = $this->ledgerData($request, $customer);
+        $pdf = CustomerLedgerPdf::make($data);
+        $name = 'customer-ledger-'.$customer->id.'-'.$data['from']->format('Y-m-d').'-to-'.$data['to']->format('Y-m-d').'.pdf';
+        return response($pdf, 200, ['Content-Type'=>'application/pdf','Content-Disposition'=>'attachment; filename="'.$name.'"']);
+    }
+    private function ledgerData(Request $request, Customer $customer): array
+    {
+        $customer->load(['sales.items.product','payments']);
+        if ($request->filled('month')) {
+            $from = Carbon::createFromFormat('Y-m', $request->month)->startOfMonth();
+            $to = $from->copy()->endOfMonth();
+            $month = $request->month;
+        } elseif ($request->filled('from') || $request->filled('to')) {
+            $from = $request->filled('from') ? Carbon::parse($request->from)->startOfDay() : now()->startOfMonth();
+            $to = $request->filled('to') ? Carbon::parse($request->to)->endOfDay() : now()->endOfMonth();
+            if ($to->lt($from)) [$from,$to] = [$to->copy()->startOfDay(), $from->copy()->endOfDay()];
+            $month = null;
+        } else {
+            $from = now()->startOfMonth(); $to = now()->endOfMonth(); $month = now()->format('Y-m');
+        }
+        $all = collect();
+        foreach ($customer->sales as $sale) {
+            $all->push(['date'=>$sale->sale_date,'no'=>$sale->invoice_no ?: '#'.$sale->id,'qty'=>(int)$sale->items->sum('quantity'),'memo'=>'Sales Invoice'.($sale->items->count() ? ' - '.$sale->items->map(fn($i)=>optional($i->product)->name)->filter()->unique()->implode(' / ') : ''),'debit'=>(float)$sale->total,'credit'=>0.0,'sale'=>$sale,'payment'=>null,'sort'=>1]);
+            if ((float)$sale->paid_amount > 0) $all->push(['date'=>$sale->sale_date,'no'=>$sale->invoice_no ?: '#'.$sale->id,'qty'=>null,'memo'=>'Cash Received','debit'=>0.0,'credit'=>(float)$sale->paid_amount,'sale'=>$sale,'payment'=>null,'sort'=>2]);
+        }
+        foreach ($customer->payments as $pay) {
+            $all->push(['date'=>$pay->payment_date,'no'=>'RCV-'.$pay->id,'qty'=>null,'memo'=>trim(($pay->payment_method ?: 'Cash').' Received '.($pay->note ?: '')),'debit'=>0.0,'credit'=>(float)$pay->amount,'sale'=>null,'payment'=>$pay,'sort'=>3]);
+        }
+        $all = $all->sortBy(fn($e)=>$e['date']->format('Y-m-d').'-'.$e['sort'])->values();
+        $opening = (float)$customer->opening_balance + $all->filter(fn($e)=>$e['date']->lt($from))->sum(fn($e)=>$e['debit']-$e['credit']);
+        $running = $opening; $entries = collect();
+        foreach ($all->filter(fn($e)=>$e['date']->betweenIncluded($from,$to)) as $e) {
+            $running = round($running + $e['debit'] - $e['credit'], 2);
+            $e['running'] = $running; $entries->push($e);
+        }
+        return ['item'=>$customer,'entries'=>$entries,'opening'=>$opening,'from'=>$from,'to'=>$to,'month'=>$month,
+            'totalDebit'=>$entries->sum('debit'),'totalCredit'=>$entries->sum('credit'),'closing'=>$running];
     }
     public function edit(Customer $customer): View { return view('customers.form',['item'=>$customer]); }
     public function update(Request $request, Customer $customer): RedirectResponse
