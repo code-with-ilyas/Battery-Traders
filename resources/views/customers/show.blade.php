@@ -5,6 +5,7 @@
 .led-cust{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;text-decoration:none;color:#0f172a}
 .led-cust.active{background:#eff6ff;border-color:#2563eb}
 .led-ava{width:40px;height:40px;border-radius:50%;background:#071f4d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.led-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.led-small{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:800;text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#071f4d;cursor:pointer}.led-small.led-pdf{color:#b91c1c;border-color:#fecaca}.led-small.led-wa{background:#16a34a;color:#fff;border-color:#16a34a}
 .led-btn{display:block;width:100%;text-align:center;padding:11px;border-radius:9px;font-weight:800;text-decoration:none;margin-top:9px;border:1px solid #cbd5e1;background:#fff;color:#071f4d;cursor:pointer}
 .led-pdf{color:#b91c1c;border-color:#fecaca}.led-wa{background:#16a34a;color:#fff;border-color:#16a34a}
 .led-head{display:flex;gap:18px;align-items:center;border-bottom:4px solid #071f4d;padding-bottom:12px}
@@ -17,7 +18,7 @@
 .led-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
 .led-table .r{text-align:right}.led-table th.r{text-align:right}
 @media(max-width:1000px){.led-wrap{grid-template-columns:1fr}}
-@media print{.led-left,.led-noprint{display:none!important}.led-wrap{grid-template-columns:1fr}body{background:#fff}}
+@media print{.led-left,.led-top,.led-noprint{display:none!important}.led-wrap{grid-template-columns:1fr}body{background:#fff}}
 </style>
 <div class="led-wrap">
   <div class="led-left">
@@ -45,15 +46,10 @@
       <form method="GET" action="{{ route('customers.show',$item) }}">
         <label class="label">Custom Date</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div><small>From</small><input type="date" name="from" value="{{ $from->toDateString() }}" class="input"></div>
-          <div><small>To</small><input type="date" name="to" value="{{ $to->toDateString() }}" class="input"></div>
+          <div><small>From</small><input type="date" name="from" value="{{ $from->toDateString() }}" class="input" onchange="this.form.submit()"></div>
+          <div><small>To</small><input type="date" name="to" value="{{ $to->toDateString() }}" class="input" onchange="this.form.submit()"></div>
         </div>
-        <button class="led-btn" style="background:#071f4d;color:#fff">Apply</button>
       </form>
-      <a class="led-btn led-pdf" href="{{ route('customers.ledger.pdf',$item) }}?{{ http_build_query(array_filter(['month'=>$month,'from'=>$month?null:$from->toDateString(),'to'=>$month?null:$to->toDateString()])) }}">Download PDF</a>
-      @if($item->whatsappLedgerUrl())<a class="led-btn led-wa" target="_blank" rel="noopener" href="{{ $item->whatsappLedgerUrl() }}">WhatsApp Send</a>@endif
-      <button class="led-btn" type="button" onclick="window.print()">Print A4</button>
-      <a class="led-btn" href="{{ route('customers.index') }}">Back to Customers</a>
       <p style="background:#eff6ff;border-radius:9px;padding:10px;font-size:13px;color:#334155">Ledger shows all debit &amp; credit entries for the selected period. PDF save karke WhatsApp par send kar dein.</p>
     </div>
     @can('customers.payment')
@@ -70,7 +66,13 @@
     </div>
     @endcan
   </div>
-  <div class="led-card">
+      <div class="led-top">
+      <a class="led-small" href="{{ route('customers.index') }}">← Back</a>
+      <a class="led-small led-pdf" href="{{ route('customers.ledger.pdf',$item) }}?{{ http_build_query(array_filter(['month'=>$month,'from'=>$month?null:$from->toDateString(),'to'=>$month?null:$to->toDateString()])) }}">Download PDF</a>
+      @if($item->whatsappLedgerUrl())<a class="led-small led-wa" target="_blank" rel="noopener" href="{{ $item->whatsappLedgerUrl() }}">WhatsApp Send</a>@endif
+      <button class="led-small" type="button" onclick="window.print()">Print A4</button>
+    </div>
+<div class="led-card">
     <div class="led-head">
       <img src="{{ \App\Models\Setting::logoUrl() }}" alt="SBT">
       <div style="flex:1">
