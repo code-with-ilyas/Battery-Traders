@@ -4,7 +4,11 @@
 <style>
 .product-combo{position:relative}
 .pos3-chev{cursor:pointer}
-.product-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.22);max-height:320px;overflow:auto;padding:6px}
+.product-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.22);max-height:360px;overflow:hidden;padding:0;display:flex;flex-direction:column}
+.product-search{cursor:pointer}
+.product-list-search{margin:8px 8px 4px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;font-weight:600;outline:none}
+.product-list-search:focus{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.product-items{overflow-y:auto;padding:6px}
 .product-list[hidden]{display:none}
 .product-item{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:#fff;cursor:pointer;font:inherit}
 .product-item:hover,.product-item.active{background:#ecfdf5}
@@ -16,7 +20,7 @@
 <section class="pos3-card pos3-cartcard">
 <div class="pos3-head"><h2>POS Sale — Cart</h2></div>
 <div class="pos3-body">
-<div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" autofocus aria-label="Product Search" placeholder="Product Search — battery name / SKU likhen, dropdown se select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
+<div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" readonly aria-label="Product Select" placeholder="Product select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
 
 <div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table>
 <div class="pos3-empty" id="posCartEmpty">Cart area — aur products yahan add honge</div></div>
@@ -64,7 +68,7 @@
 </aside>
 </form>
 <template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-9 w-9 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-9 w-9 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
-<td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" placeholder="Product search / choose karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
+<td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" readonly placeholder="Product select karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
 @php $productsJson = $products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','category'=>$p->category?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values(); @endphp
@@ -83,37 +87,42 @@ r.querySelector('.price').value=p[document.getElementById('priceType').value]||0
 const sub=r.querySelector('.product-sub');if(sub)sub.textContent=[p.brand,p.category].filter(Boolean).join(' · ');
 const img=r.querySelector('.thumb'),empty=r.querySelector('.thumbEmpty');
 if(p.image){img.src=p.image;img.classList.remove('hidden');empty.classList.add('hidden')}else{img.classList.add('hidden');empty.classList.remove('hidden')}calc()}
-/* Searchable product dropdown: type karen, list ayegi, Enter/click se select */
+/* Product dropdown sirf select: field editable nahi, search list ke andar */
 function combo(input,onPick){
- const list=input.parentElement.querySelector('.product-list');let hi=0,items=[];
- function render(){items=matches(input.dataset.picked===input.value?'':input.value);hi=Math.min(hi,Math.max(items.length-1,0));
-  list.innerHTML=items.length?items.map((p,i)=>'<button type="button" class="product-item'+(i===hi?' active':'')+'" data-i="'+i+'"><span>'+label(p)+'</span><b>'+fmt(p[document.getElementById('priceType').value]||0)+'</b></button>').join(''):'<div class="product-none">Product nahi mila</div>';
+ const list=input.parentElement.querySelector('.product-list');let hi=0,items=[],suppressOpen=false;
+ const search=document.createElement('input');search.type='text';search.className='product-list-search';search.placeholder='Search karen...';search.autocomplete='off';search.setAttribute('aria-label','Product Search');
+ const itemsBox=document.createElement('div');itemsBox.className='product-items';
+ list.appendChild(search);list.appendChild(itemsBox);
+ function render(){items=matches(search.value);hi=Math.min(hi,Math.max(items.length-1,0));
+  itemsBox.innerHTML=items.length?items.map((p,i)=>'<button type="button" class="product-item'+(i===hi?' active':'')+'" data-i="'+i+'"><span>'+label(p)+'</span><b>'+fmt(p[document.getElementById('priceType').value]||0)+'</b></button>').join(''):'<div class="product-none">Product nahi mila</div>';
   list.hidden=false;
-  list.querySelectorAll('.product-item').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();pick(items[+b.dataset.i])}))}
- function pick(p){if(!p)return;list.hidden=true;input.dataset.picked=label(p);onPick(p)}
- input.addEventListener('focus',render);
- input.addEventListener('click',render);
- const chev=input.parentElement.querySelector('.pos3-chev');if(chev)chev.addEventListener('mousedown',e=>{e.preventDefault();input.focus();render()});
- input.addEventListener('input',()=>{delete input.dataset.picked;hi=0;render()});
- input.addEventListener('blur',()=>setTimeout(()=>list.hidden=true,150));
- input.addEventListener('keydown',e=>{
+  itemsBox.querySelectorAll('.product-item').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();pick(items[+b.dataset.i])}))}
+ function open(){search.value='';hi=0;render();search.focus()}
+ function close(){list.hidden=true}
+ function pick(p){if(!p)return;close();input.dataset.picked=label(p);onPick(p)}
+ input.addEventListener('focus',()=>{if(!suppressOpen)open()});
+ input.addEventListener('click',()=>{if(list.hidden)open()});
+ const chev=input.parentElement.querySelector('.pos3-chev');if(chev)chev.addEventListener('mousedown',e=>{e.preventDefault();open()});
+ search.addEventListener('input',()=>{hi=0;render()});
+ search.addEventListener('blur',()=>setTimeout(()=>{if(!list.contains(document.activeElement))close()},150));
+ search.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,Math.min(items.length-1,hi+(e.key==='ArrowDown'?1:-1)));render()}
   else if(e.key==='Enter'&&!list.hidden&&items.length){e.preventDefault();e.stopPropagation();pick(items[hi]);
    const row=input.closest('.row');const next=row?row.querySelector('.qty'):document.querySelector('#rows .row:last-child .qty');
    if(next){next.focus();next.select()}}
-  else if(e.key==='Escape'){list.hidden=true}});
- return{pick};
+  else if(e.key==='Escape'){close();suppressOpen=true;input.focus();setTimeout(()=>suppressOpen=false,0)}});
+ input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();open()}});
+ return{pick,close,focusField(){suppressOpen=true;input.focus();setTimeout(()=>suppressOpen=false,0)}};
 }
 function addRow(focus){const r=tpl.content.firstElementChild.cloneNode(true);const i=n++;
 r.querySelector('.product-id').name=`items[${i}][product_id]`;r.querySelector('.qty').name=`items[${i}][quantity]`;r.querySelector('.price').name=`items[${i}][unit_price]`;
 const search=r.querySelector('.product-search');
 combo(search,p=>setProduct(r,p));
-search.addEventListener('input',()=>{if(search.dataset.picked!==search.value)r.querySelector('.product-id').value=''});
 r.querySelector('.remove').addEventListener('click',()=>{if(rows.children.length>1)r.remove();calc()});
 r.querySelectorAll('.calc').forEach(el=>el.addEventListener('input',calc));rows.appendChild(r);calc();
 if(focus)search.focus();return r}
 /* Upar wali Product Search: select karte hi row mein product add ho jayega */
-combo(document.getElementById('productSearch'),p=>{
+const topCombo=combo(document.getElementById('productSearch'),p=>{
  let r=[...rows.children].find(x=>!x.querySelector('.product-id').value)||addRow(false);
  setProduct(r,p);document.getElementById('productSearch').value='';delete document.getElementById('productSearch').dataset.picked;
  const q=r.querySelector('.qty');q.focus();q.select()});
@@ -125,7 +134,7 @@ function setExchangeOpen(open){exchangeBox.hidden=!open;exchangeToggle.setAttrib
 exchangeToggle.addEventListener('click',()=>setExchangeOpen(exchangeBox.hidden));
 hasExchange.addEventListener('change',()=>{if(hasExchange.checked)setExchangeOpen(true);calc()});
 document.querySelectorAll('#exchangeBox input,#exchangeBox select').forEach(el=>el.addEventListener('input',()=>{hasExchange.checked=true;calc()}));
-document.getElementById('posCartEmpty').addEventListener('click',()=>document.getElementById('productSearch').focus());
+document.getElementById('posCartEmpty').addEventListener('click',()=>document.getElementById('productSearch').click());
 /* Enter har field par: checkbox/file par bhi next field (global script baaki fields sambhalta hai) */
 hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
  hasExchange.checked=!hasExchange.checked;hasExchange.dispatchEvent(new Event('change'));
@@ -133,8 +142,6 @@ hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDe
 document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('select[name=customer_id]').focus()});
 addRow(false);
 /* Page open hotay hi cursor Product Select field par */
-const productSearchInput=document.getElementById('productSearch');
-productSearchInput.focus();
-productSearchInput.parentElement.querySelector('.product-list').hidden=true;
+topCombo.focusField();
 </script>
 @endsection
