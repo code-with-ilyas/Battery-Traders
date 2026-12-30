@@ -56,7 +56,7 @@ form{margin-top:1.15rem;display:grid;gap:.85rem}
       <img src="{{ \App\Models\Setting::fullLogoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="logo">
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Pronix car battery — {{ \App\Models\Setting::softwareName() }}" class="battery">
       <p>Battery Sales • Old Battery Exchange • Warranty</p>
-      <p class="addr">{{ \App\Models\Setting::get('company_address', 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar') }}</p>
+      @if(\App\Models\Setting::companyAddress())<p class="addr">{{ \App\Models\Setting::companyAddress() }}</p>@endif
     </div>
     <div class="right">
       <img src="{{ \App\Models\Setting::fullLogoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="mobile-logo">

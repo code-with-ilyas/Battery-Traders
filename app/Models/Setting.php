@@ -13,7 +13,9 @@ class Setting extends Model
     {
         $all = Cache::rememberForever('settings.all', fn () => static::query()->pluck('value', 'key')->all());
 
-        return $all[$key] ?? $default;
+        // Row maujood hai lekin value khaali/null hai to khaali hi rahegi —
+        // default sirf tab jab row bani hi nahi. Empty means empty.
+        return array_key_exists($key, $all) ? ($all[$key] ?? '') : $default;
     }
 
     public static function set(string $key, mixed $value, string $group = 'general'): void
@@ -104,13 +106,27 @@ class Setting extends Model
         };
     }
 
-    /** Address/numbers/bank: Settings se dynamic, khaali ho to default. */
-    public static function companyAddress(): string { try { return static::get('company_address') ?: static::defaults()['company_address']; } catch (\Throwable) { return static::defaults()['company_address']; } }
-    public static function companyWhatsapp(): string { try { return static::get('company_whatsapp') ?: static::defaults()['company_whatsapp']; } catch (\Throwable) { return static::defaults()['company_whatsapp']; } }
-    public static function companyPhone(): string { try { return static::get('company_phone') ?: static::defaults()['company_phone']; } catch (\Throwable) { return static::defaults()['company_phone']; } }
-    public static function bankName(): string { try { return static::get('bank_name') ?: static::defaults()['bank_name']; } catch (\Throwable) { return static::defaults()['bank_name']; } }
-    public static function bankAccountTitle(): string { try { return static::get('bank_account_title') ?: static::defaults()['bank_account_title']; } catch (\Throwable) { return static::defaults()['bank_account_title']; } }
-    public static function bankIban(): string { try { return static::get('bank_iban') ?: static::defaults()['bank_iban']; } catch (\Throwable) { return static::defaults()['bank_iban']; } }
+    /**
+     * Address/numbers/bank: Settings se truly dynamic.
+     * Empty means empty — Settings mein khaali chhora to kahin show nahi hoga,
+     * old hardcoded value kabhi wapas nahi ayegi. Default sirf tab hai jab
+     * setting row abhi bani hi nahi (fresh install / naye bank fields).
+     */
+    private static function dynamic(string $key): string
+    {
+        try {
+            return trim((string) static::get($key, static::defaults()[$key] ?? ''));
+        } catch (\Throwable) {
+            return '';
+        }
+    }
+
+    public static function companyAddress(): string { return static::dynamic('company_address'); }
+    public static function companyWhatsapp(): string { return static::dynamic('company_whatsapp'); }
+    public static function companyPhone(): string { return static::dynamic('company_phone'); }
+    public static function bankName(): string { return static::dynamic('bank_name'); }
+    public static function bankAccountTitle(): string { return static::dynamic('bank_account_title'); }
+    public static function bankIban(): string { return static::dynamic('bank_iban'); }
 
     public static function defaults(): array
     {

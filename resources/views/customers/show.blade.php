@@ -95,9 +95,11 @@
         <div style="min-width:0">
           <h1>SANAN BATTERY TRADERS</h1>
           <p class="led-urdu">سنان بیٹری ٹریڈرز</p>
-          <p style="margin:0;font-weight:700">{{ \App\Models\Setting::companyAddress() }}</p>
-          <p style="margin:2px 0 0;font-weight:800">WhatsApp {{ \App\Models\Setting::companyWhatsapp() }} &nbsp;•&nbsp; {{ \App\Models\Setting::companyPhone() }}</p>
-          <p style="margin:2px 0 0;font-weight:800">{{ \App\Models\Setting::bankName() }} IBAN: {{ \App\Models\Setting::bankIban() }}</p>
+          @if(\App\Models\Setting::companyAddress())<p style="margin:0;font-weight:700">{{ \App\Models\Setting::companyAddress() }}</p>@endif
+          @php($ledNums=array_filter([\App\Models\Setting::companyWhatsapp() ? 'WhatsApp '.\App\Models\Setting::companyWhatsapp() : '', \App\Models\Setting::companyPhone()]))@endphp
+          @if($ledNums)<p style="margin:2px 0 0;font-weight:800">{{ implode(' • ', $ledNums) }}</p>@endif
+          @php($ledBank=trim(\App\Models\Setting::bankName().(\App\Models\Setting::bankIban() ? ' IBAN: '.\App\Models\Setting::bankIban() : '')))@endphp
+          @if($ledBank)<p style="margin:2px 0 0;font-weight:800">{{ $ledBank }}</p>@endif
         </div>
       </div>
    </div>
@@ -145,7 +147,7 @@
     </div>
     <p style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:#475569;font-size:13px;margin:16px 0 0">
       <span>Prepared by: <b>Sanan Battery Traders</b> | Computer Generated Ledger</span>
-      <span>E &amp; OE. Please verify your balance. For queries contact: {{ \App\Models\Setting::companyWhatsapp() }}</span>
+      <span>E &amp; OE. Please verify your balance.@if(\App\Models\Setting::companyWhatsapp()) For queries contact: {{ \App\Models\Setting::companyWhatsapp() }}@endif</span>
     </p>
   </div>
 

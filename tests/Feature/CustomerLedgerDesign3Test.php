@@ -77,4 +77,24 @@ class CustomerLedgerDesign3Test extends TestCase {
   $this->assertStringContainsString('Test Bank IBAN: PK00 TEST 0000 1111',$pdf->getContent());
   $this->actingAs($admin)->get(route('settings.index'))->assertOk()->assertSee('Bank IBAN')->assertSee('PK00 TEST 0000 1111');
  }
+
+ public function test_empty_settings_means_empty_everywhere_no_old_fallback(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $c=Customer::create(['name'=>'Empty Settings Customer','whatsapp'=>'03005554444','phone'=>'03005554444','opening_balance'=>0]);
+  // Settings mein sab khaali chhor diya — old address/numbers/bank kahin wapas na aye
+  foreach(['company_address','company_whatsapp','company_phone','bank_name','bank_account_title','bank_iban'] as $k) \App\Models\Setting::set($k,'');
+  $this->assertSame('',\App\Models\Setting::companyAddress());
+  $this->assertSame('',\App\Models\Setting::companyWhatsapp());
+  $this->assertSame('',\App\Models\Setting::bankIban());
+  $this->actingAs($admin)->get(route('customers.show',$c))->assertOk()
+   ->assertDontSee('Irum Plaza')->assertDontSee('03336268019')->assertDontSee('03139777379')
+   ->assertDontSee('Meezan')->assertDontSee('MEZN')->assertDontSee('IBAN:');
+  $pdf=$this->actingAs($admin)->get(route('customers.ledger.pdf',$c));
+  $pdf->assertOk();
+  foreach(['Irum Plaza','(03336268019)','(03139777379)','Meezan','MEZN','IBAN:','0.145 0.827 0.4 rg'] as $gone)
+   $this->assertStringNotContainsString($gone,$pdf->getContent());
+  $this->actingAs($admin)->get(route('home'))->assertOk()
+   ->assertDontSee('Irum Plaza')->assertDontSee('03336268019')->assertDontSee('03139777379');
+  $this->actingAs($admin)->get(route('settings.index'))->assertOk()->assertDontSee('Irum Plaza');
+ }
 }
