@@ -14,12 +14,18 @@
   .inv-stat-value{font-size:28px;font-weight:900;color:#0b2a4a;line-height:1.1}
   .inv-stat-note{color:#64748b;font-size:13px}
   .inv-form{display:grid;grid-template-columns:2fr 1.2fr .8fr 1.2fr auto;gap:14px;align-items:end}
+  .inv-form>div{min-width:0}
+  .inv-form .input,.inv-form .search-select .ss-input{height:44px;border-radius:10px;font-size:14px}
+  .inv-form .inv-btn{height:44px}
   .inv-form label{font-weight:800;color:#64748b;font-size:13px;display:block}
   .inv-form .input{width:100%;margin-top:6px}
   .inv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:11px 30px;font-size:14px;font-weight:800;text-decoration:none;border:1px solid #059669;background:#059669;color:#fff;cursor:pointer;white-space:nowrap}
   .inv-btn:hover{background:#047857;color:#fff}
-  .inv-search{display:flex;flex-wrap:wrap;gap:10px}
-  .inv-search .input{border-radius:10px;padding:8px 14px;font-size:14px}
+  .inv-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;justify-content:flex-end;min-width:0}
+  .inv-search .input,.inv-search .search-select .ss-input{height:42px;border-radius:10px;padding:8px 14px;font-size:14px}
+  .inv-search>input[name=search]{flex:1 1 260px;max-width:430px;min-width:200px}
+  .inv-search .search-select{flex:0 1 190px;width:190px}
+  .inv-search .search-select .ss-input{width:100%}
   .inv-table-wrap{overflow-x:auto;padding:14px 18px 6px}
   .inv-table{width:100%;border-collapse:collapse;font-size:14px}
   .inv-table thead th{background:#0b2a4a;color:#fff;text-align:left;padding:11px 14px;font-weight:800;white-space:nowrap}
@@ -32,7 +38,7 @@
   .inv-pill-ok{background:#d1fae5;color:#065f46}
   .inv-pill-low{background:#fee2e2;color:#b91c1c}
   .inv-pagination{border-top:1px solid #eef2f7;padding:14px 18px}
-  @media (max-width:900px){.inv-grid{grid-template-columns:1fr}.inv-form{grid-template-columns:1fr}}
+  @media (max-width:900px){.inv-grid{grid-template-columns:1fr}.inv-form{grid-template-columns:1fr}.inv-search{justify-content:stretch}.inv-search>input[name=search]{max-width:none;flex:1 1 100%}.inv-search .search-select{flex:1 1 100%;width:100%}}
 </style>
 <div class="inv-page">
   <h2 class="inv-title">Inventory</h2>
