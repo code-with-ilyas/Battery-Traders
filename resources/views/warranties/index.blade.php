@@ -19,6 +19,7 @@
 <td class="td">{{ $item->claims_count }}</td>
 <td class="td"><div class="actions">
 <a href="{{ route('warranties.show',$item) }}" class="icon-btn" title="Warranty Card / Claims"><x-btn-icon name="eye"/></a>
+<a href="{{ route('warranties.show',[$item,'print'=>'claim']) }}" class="icon-btn" title="Print Claim Invoice"><x-btn-icon name="photo"/></a>
 @can('warranty.create')<a href="{{ route('warranties.edit',$item) }}" class="icon-btn" title="Edit"><x-btn-icon name="pencil"/></a>@endcan
 @can('warranty.approve')<form method="POST" action="{{ route('warranties.destroy',$item) }}" onsubmit="return confirm('Warranty delete karen? Claims bhi delete ho jayenge.')">@csrf @method('DELETE')<button class="icon-btn danger" title="Delete"><x-btn-icon name="trash"/></button></form>@endcan
 </div></td></tr>

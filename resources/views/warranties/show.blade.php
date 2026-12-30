@@ -53,10 +53,10 @@
 
 @include('partials.invoice-print-style')
 <style>@media print{body.printing-claim #warranty-card,body.printing-claim #warranty-card *{visibility:hidden!important}body:not(.printing-claim) #claim-invoice-print,body:not(.printing-claim) #claim-invoice-print *{visibility:hidden!important;display:none!important}}</style>
-<script>function printClaimInvoice(){document.body.classList.add('printing-claim');window.print();setTimeout(function(){document.body.classList.remove('printing-claim')},500);}</script>
-<div class="inv-print" id="claim-invoice-print">
- @include('partials.invoice-print-header')
- <div class="inv-band">CLAIM INVOICE</div>
+<script>function printClaimInvoice(){document.body.classList.add('printing-claim');window.print();}window.addEventListener('afterprint',function(){document.body.classList.remove('printing-claim')});@if(request('print')==='claim')window.addEventListener('load',function(){setTimeout(printClaimInvoice,300)});@endif</script>
+<div class="inv-print inv-bw" id="claim-invoice-print">
+ @include('partials.invoice-print-header',['urduName'=>true])
+ <div class="inv-band-wrap"><span class="inv-band-line"></span><span class="inv-band-hatch"></span><div class="inv-band">CLAIM INVOICE</div><span class="inv-band-barcode"></span><span class="inv-band-line"></span></div>
  <div class="inv-meta">
   <div class="box grow"><table>
    <tr><td>Customer:</td><td><b>{{ strtoupper($item->displayCustomer()) }}</b></td></tr>
