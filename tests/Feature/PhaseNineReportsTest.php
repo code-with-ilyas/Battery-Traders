@@ -33,7 +33,7 @@ class PhaseNineReportsTest extends TestCase
   Warranty::create(['customer_id'=>$c->id,'customer_name'=>'Report Customer','brand_name'=>'Pronix','model'=>'P9-70','invoice_no'=>'INV-9001','serial_no'=>'SER-9001','purchase_date'=>today(),'warranty_months'=>12,'expiry_date'=>today()->addYear()]);
 
   $from=today()->startOfMonth()->toDateString(); $to=today()->toDateString();
-  $this->get("/reports?type=sales&from=$from&to=$to")->assertOk()->assertSee('Sales Report')->assertSee('Report Customer')->assertSee('25,000')->assertSee('Print A4');
+  $this->get("/reports?type=sales&from=$from&to=$to")->assertOk()->assertSee('Sales Report')->assertSee('Report Customer')->assertSee('25,000')->assertSee('Print A4')->assertSee('Download');
   $this->get("/reports?type=purchases&from=$from&to=$to")->assertOk()->assertSee('Report Supplier')->assertSee('20,000');
   $this->get("/reports?type=expenses&from=$from&to=$to")->assertOk()->assertSee('Shop rent')->assertSee('3,000');
   // Profit: sales 25,000 - cost 20,000 = 5,000 + old profit 1,500 - expenses 3,000 = 3,500
@@ -45,5 +45,21 @@ class PhaseNineReportsTest extends TestCase
   $this->get("/reports?type=exchange&from=$from&to=$to")->assertOk()->assertSee('Osaka')->assertSee('Profit 1,500');
   $this->get("/reports?type=warranty&from=$from&to=$to")->assertOk()->assertSee('SER-9001')->assertSee('Active');
   $this->get('/dashboard')->assertOk()->assertSee('Reports');
+ }
+
+ public function test_reports_download_csv_all_types(): void
+ {
+  $admin=$this->admin();
+  $c=Customer::create(['name'=>'Download Customer','phone'=>'03009998888','is_active'=>true]);
+  Expense::create(['category'=>'Rent','title'=>'Download rent','expense_date'=>today(),'amount'=>3000,'payment_method'=>'Cash']);
+  foreach(array_keys(\App\Http\Controllers\ReportController::TYPES) as $type){
+   $res=$this->actingAs($admin)->get("/reports/download?type=$type");
+   $res->assertOk();
+   $this->assertStringContainsString('text/csv',(string)$res->headers->get('Content-Type'));
+   $this->assertStringContainsString($type.'-report-',(string)$res->headers->get('Content-Disposition'));
+  }
+  $csv=$this->get('/reports/download?type=expenses&search=Download')->streamedContent();
+  $this->assertStringContainsString('Download rent',$csv);
+  $this->assertStringContainsString('3000',$csv);
  }
 }

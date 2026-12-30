@@ -140,4 +140,5 @@ Route::middleware('auth')->group(function () {
 
     // Phase 9: Reports (simple one-shop)
     Route::get('/reports', [ReportController::class, 'index'])->middleware('permission:reports.view')->name('reports.index');
+    Route::get('/reports/download', [ReportController::class, 'download'])->middleware('permission:reports.view')->name('reports.download');
 });
