@@ -33,6 +33,10 @@ class SearchableDropdownsInventoryAlignTest extends TestCase
             ->assertSee('ss-input', false)
             ->assertSee('Search karen...', false)
             ->assertSee('MutationObserver', false)
+            // Dropdown list table/card ke neeche hide nahi: body par fixed portal, sab ke upar
+            ->assertSee('.ss-list{position:fixed;z-index:9999', false)
+            ->assertSee('document.body.appendChild(list)', false)
+            ->assertSee('function place()', false)
             // Current Stock alignment: search field + products filter ek line, barabar height
             ->assertSee('inv-search .search-select', false)
             ->assertSee('height:42px', false)

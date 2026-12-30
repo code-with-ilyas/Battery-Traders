@@ -286,12 +286,12 @@
   .search-select>select{display:none!important}
   .search-select .ss-input{width:100%;padding-right:34px!important;cursor:pointer;text-overflow:ellipsis}
   .search-select .ss-chev{position:absolute;right:12px;top:50%;transform:translateY(-58%);color:#059669;font-size:17px;font-weight:900;pointer-events:none;line-height:1}
-  .search-select .ss-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(7,31,77,.20);max-height:264px;overflow-y:auto;padding:4px;min-width:min(320px,90vw)}
-  .search-select .ss-list.up{top:auto;bottom:calc(100% + 4px)}
-  .search-select .ss-item{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:8px;font-size:14px;font-weight:600;color:#0f172a;background:#fff;border:0;cursor:pointer;white-space:normal}
-  .search-select .ss-item:hover,.search-select .ss-item.active{background:#ecfdf5;color:#065f46}
-  .search-select .ss-item.selected{font-weight:900;color:#047857}
-  .search-select .ss-none{padding:9px 10px;font-size:13px;font-weight:600;color:#94a3b8}
+  /* List body par fixed (portal) hai: table/card ke overflow ke neeche kabhi hide nahi hogi */
+  .ss-list{position:fixed;z-index:9999;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(7,31,77,.28);max-height:264px;overflow-y:auto;padding:4px}
+  .ss-item{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:8px;font-size:14px;font-weight:600;color:#0f172a;background:#fff;border:0;cursor:pointer;white-space:normal}
+  .ss-item:hover,.ss-item.active{background:#ecfdf5;color:#065f46}
+  .ss-item.selected{font-weight:900;color:#047857}
+  .ss-none{padding:9px 10px;font-size:13px;font-weight:600;color:#94a3b8}
   .search-select.ss-disabled{opacity:.55}
   .search-select.ss-disabled .ss-input{cursor:not-allowed}
   @media (max-width:639px){
@@ -529,7 +529,7 @@ function enhance(sel){
  if(sel.id){input.id=sel.id+'-search';var lab=document.querySelector('label[for="'+sel.id+'"]');if(lab)lab.setAttribute('for',input.id);}
  var chev=document.createElement('span');chev.className='ss-chev';chev.textContent='\u2304';chev.setAttribute('aria-hidden','true');
  var list=document.createElement('div');list.className='ss-list';list.hidden=true;list.setAttribute('role','listbox');
- wrap.appendChild(input);wrap.appendChild(chev);wrap.appendChild(list);
+ wrap.appendChild(input);wrap.appendChild(chev);document.body.appendChild(list);
  var required=sel.required;if(required)sel.required=false;
  function label(){var o=sel.options[sel.selectedIndex];return o?o.text.trim():'';}
  function sync(){input.value=label();}
@@ -537,6 +537,17 @@ function enhance(sel){
  var origFocus=sel.focus.bind(sel);
  sel.focus=function(){input.focus();};
  function close(){list.hidden=true;input.setAttribute('aria-expanded','false');}
+ function place(){
+   var r=input.getBoundingClientRect();
+   var w=Math.min(Math.max(r.width,Math.min(320,window.innerWidth-16)),window.innerWidth-16);
+   list.style.width=w+'px';
+   list.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
+   var below=window.innerHeight-r.bottom-8, above=r.top-8;
+   if(below<180&&above>below){list.style.top='auto';list.style.bottom=(window.innerHeight-r.top+4)+'px';list.style.maxHeight=Math.min(264,above-4)+'px';}
+   else{list.style.bottom='auto';list.style.top=(r.bottom+4)+'px';list.style.maxHeight=Math.min(264,Math.max(120,below-4))+'px';}
+ }
+ window.addEventListener('resize',function(){if(!list.hidden)place();});
+ document.addEventListener('scroll',function(){if(!list.hidden)place();},true);
  function pick(opt){
    sel.value=opt.value;sync();close();input.setCustomValidity('');
    sel.dispatchEvent(new Event('input',{bubbles:true}));
@@ -553,9 +564,7 @@ function enhance(sel){
      list.appendChild(b);shown++;
    });
    if(!shown){var d=document.createElement('div');d.className='ss-none';d.textContent='Koi option nahi mila';list.appendChild(d);}
-   var r=wrap.getBoundingClientRect();
-   list.classList.toggle('up',window.innerHeight-r.bottom<290&&r.top>290);
-   list.hidden=false;input.setAttribute('aria-expanded','true');
+   list.hidden=false;place();input.setAttribute('aria-expanded','true');
  }
  input.addEventListener('focus',function(){sync();input.select();render('');});
  input.addEventListener('click',function(){if(list.hidden){sync();input.select();render('');}});
@@ -574,7 +583,7 @@ function enhance(sel){
      if(target){e.preventDefault();e.stopPropagation();target.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));}
    }else if(e.key==='Escape'){close();sync();}
  });
- document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!list.contains(e.target))close();});
  if(required&&sel.form){
    sel.form.addEventListener('submit',function(e){
      if(!sel.value){e.preventDefault();input.setCustomValidity('Ye field select karen');input.reportValidity();input.focus();}
