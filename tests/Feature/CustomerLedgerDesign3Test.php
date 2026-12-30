@@ -12,11 +12,13 @@ class CustomerLedgerDesign3Test extends TestCase {
   $c=Customer::create(['name'=>'Sanan Traders Haji Camp','whatsapp'=>'03336268019','phone'=>'03336268019','address'=>'Haji Camp Adda','opening_balance'=>1000]);
   Sale::create(['customer_id'=>$c->id,'user_id'=>$admin->id,'invoice_no'=>'IV-100','sale_date'=>'2026-12-03','subtotal'=>5000,'total'=>5000,'paid_amount'=>2000,'payment_method'=>'Cash']);
   CustomerPayment::create(['customer_id'=>$c->id,'user_id'=>$admin->id,'payment_date'=>'2026-12-10','amount'=>1000,'payment_method'=>'Bank','note'=>'Meezan']);
+  \App\Models\Setting::set('company_address','Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar');
   $this->actingAs($admin)->get(route('customers.show',[$c,'month'=>'2026-12']))->assertOk()
    ->assertSee('CUSTOMER LEDGER')->assertSee('Filters')->assertSee('Month Wise')->assertSee('Custom Date')
    ->assertSee('Download PDF')->assertSee('WhatsApp Send')->assertSee('Print A4')
    ->assertSee('Opening Balance')->assertSee('IV-100')->assertSee('Running Total')
    ->assertSee('3,000.00')->assertSee('Meezan Bank IBAN')
+   ->assertSee('ایڈریس: دکان نمبر 2 مشترکہ مارکیٹ نزد Daewoo بس اڈہ حاجی کیمپ پشاور')->assertSee('WhatsApp 03336268019')->assertDontSee('Irum Plaza')
    ->assertDontSee('<aside class="sb',false);
   $this->actingAs($admin)->get(route('customers.show',[$c,'from'=>'2026-12-01','to'=>'2026-12-05']))->assertOk()
    ->assertSee('IV-100')->assertDontSee('RCV-');

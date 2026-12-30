@@ -121,7 +121,14 @@ class Setting extends Model
         }
     }
 
-    public static function companyAddress(): string { return static::dynamic('company_address'); }
+    public static function companyAddress(): string
+    {
+        $address = static::dynamic('company_address');
+        // Purana default address card walay Urdu address se badal gaya hai —
+        // sequence card wali hi hai. User ka apna likha address waisa hi rahega,
+        // khaali chhora ho to khaali hi rahega (empty means empty).
+        return $address === 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar' ? 'ایڈریس: دکان نمبر 2 مشترکہ مارکیٹ نزد Daewoo بس اڈہ حاجی کیمپ پشاور' : $address;
+    }
     public static function companyWhatsapp(): string { return static::dynamic('company_whatsapp'); }
     public static function companyPhone(): string { return static::dynamic('company_phone'); }
     public static function bankName(): string { return static::dynamic('bank_name'); }
@@ -137,7 +144,7 @@ class Setting extends Model
             'company_favicon' => '',
             'company_name' => 'Sanan Battery Traders',
             'company_tagline' => 'Battery Sales, Exchange & Warranty',
-            'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',
+            'company_address' => 'ایڈریس: دکان نمبر 2 مشترکہ مارکیٹ نزد Daewoo بس اڈہ حاجی کیمپ پشاور',
             'company_phone' => '03139777379',
             'company_whatsapp' => '03336268019',
             'bank_name' => 'Meezan Bank',
