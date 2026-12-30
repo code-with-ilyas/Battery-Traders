@@ -31,7 +31,7 @@
    <tr><td>Salesman:</td><td>{{ $item->user?->name }}</td></tr>
   </table></div>
  </div>
- <table class="inv-table"><thead><tr><th>Sr #</th><th>Product Name</th><th>Brand</th><th>Qty</th><th>Unit Price (PKR)</th><th>Gross Amount (PKR)</th></tr></thead><tbody>
+ <table class="inv-table"><thead><tr><th>S.No</th><th>Product Name</th><th>Brand</th><th>Qty</th><th>Unit Price (PKR)</th><th>Gross Amount (PKR)</th></tr></thead><tbody>
  @foreach($item->items as $row)<tr><td class="ctr">{{ $loop->iteration }}</td><td>{{ strtoupper($row->product->model ?: $row->product->name) }}</td><td>{{ strtoupper($row->product->brand?->name ?? '') }}</td><td class="ctr">{{ $row->quantity }}</td><td class="num">{{ number_format($row->unit_price,2) }}</td><td class="num">{{ number_format($row->total,2) }}</td></tr>@endforeach
  </tbody></table>
  <div class="inv-words"><b>Amount in Words:</b> {{ \App\Support\AmountInWords::make($gross) }}</div>

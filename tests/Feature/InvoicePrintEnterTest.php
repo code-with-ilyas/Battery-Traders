@@ -24,7 +24,7 @@ class InvoicePrintEnterTest extends TestCase {
    ->assertSee('SALE INVOICE')->assertSee('SANAN BATTERY')->assertSee('Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar')
    ->assertSee('03336268019')->assertSee('03139777379')->assertSee('Amount in Words')
    ->assertSee('Scrap rate')->assertSee('Remaining Amount')->assertSee('Authorized Signature')->assertSee('Official Our Stamp')
-   ->assertSee('سنان بیٹری ٹریڈرز')->assertDontSee('SALES & SERVICE')->assertDontSee('Ret / DC No')
+   ->assertSee('سنان بیٹری ٹریڈرز')->assertDontSee('SALES & SERVICE')->assertDontSee('Ret / DC No')->assertSee('<th>S.No</th>',false)->assertDontSee('<th>Sr #</th>',false)
    ->assertSee('inv-bw',false)->assertSee('print-color-adjust:exact',false)
    ->assertSee('inv-whatsapp',false)->assertSee('inv-phone',false)->assertSee('inv-band-wrap',false)->assertSee('inv-band-hatch',false)->assertSee('inv-band-barcode',false)->assertSee('font-size:32px',false)->assertSee('width:175px;height:100px',false)
    ->assertSee('Enter dabane par agla field',false);
