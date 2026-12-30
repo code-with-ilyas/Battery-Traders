@@ -95,7 +95,7 @@
         <div style="min-width:0">
           <h1>SANAN BATTERY TRADERS</h1>
           <p class="led-urdu">سنان بیٹری ٹریڈرز</p>
-          @if(\App\Models\Setting::companyAddress())<p style="margin:0;font-weight:700">{{ \App\Models\Setting::companyAddress() }}</p>@endif
+          @if(\App\Models\Setting::companyAddress())<p dir="auto" style="margin:0;font-weight:700;unicode-bidi:isolate">{{ \App\Models\Setting::companyAddress() }}</p>@endif
           @php $ledNums=array_filter([\App\Models\Setting::companyWhatsapp() ? 'WhatsApp '.\App\Models\Setting::companyWhatsapp() : '', \App\Models\Setting::companyPhone()] ); @endphp
           @if($ledNums)<p style="margin:2px 0 0;font-weight:800">{{ implode(' • ', $ledNums) }}</p>@endif
           @php $ledBank=trim(\App\Models\Setting::bankName().(\App\Models\Setting::bankIban() ? ' IBAN: '.\App\Models\Setting::bankIban() : '')); @endphp

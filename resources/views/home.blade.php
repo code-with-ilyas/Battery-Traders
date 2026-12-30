@@ -51,7 +51,7 @@
       <img src="{{ \App\Support\BatteryPhotos::PHOTOS['car'] }}" alt="Pronix car battery — {{ $settings['company_name'] }}" style="height:20rem;width:100%;object-fit:contain">
       <div class="mt-4 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
         <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ $settings['company_name'] }}" class="h-10 w-16 object-contain">
-        @if(\App\Models\Setting::companyAddress())<p class="text-sm font-semibold text-slate-600">{{ \App\Models\Setting::companyAddress() }}</p>@endif
+        @if(\App\Models\Setting::companyAddress())<p dir="auto" style="unicode-bidi:isolate" class="text-sm font-semibold text-slate-600">{{ \App\Models\Setting::companyAddress() }}</p>@endif
       </div>
     </div>
   </div>
@@ -131,7 +131,7 @@
 
 <section id="contact" class="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
   <div class="card grid gap-6 p-6 sm:p-8 md:grid-cols-3">
-    @if(\App\Models\Setting::companyAddress())<div><h3 class="font-bold text-[#071f4d]">Address</h3><p class="mt-2 text-sm leading-6 text-slate-600">{{ \App\Models\Setting::companyAddress() }}</p></div>@endif
+    @if(\App\Models\Setting::companyAddress())<div><h3 class="font-bold text-[#071f4d]">Address</h3><p dir="auto" style="unicode-bidi:isolate" class="mt-2 text-sm leading-6 text-slate-600">{{ \App\Models\Setting::companyAddress() }}</p></div>@endif
     <div><h3 class="font-bold text-[#071f4d]">Phone / WhatsApp</h3>
       @if($settings['company_phone'])<p class="mt-2 text-sm text-slate-600">{{ $settings['company_phone'] }}</p>@endif
       @if($settings['company_whatsapp'])<p class="text-sm text-slate-600">{{ $settings['company_whatsapp'] }}</p>@endif
@@ -146,6 +146,6 @@
 
 <footer class="bg-[#04122e] py-6 text-center text-sm text-blue-200">
   <p class="font-semibold text-white">{{ $settings['company_name'] }}</p>
-  @if(\App\Models\Setting::companyAddress())<p class="mt-1">{{ \App\Models\Setting::companyAddress() }}</p>@endif
+  @if(\App\Models\Setting::companyAddress())<p dir="auto" style="unicode-bidi:isolate" class="mt-1">{{ \App\Models\Setting::companyAddress() }}</p>@endif
 </footer>
 </body></html>

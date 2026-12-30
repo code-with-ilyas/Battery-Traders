@@ -18,7 +18,7 @@ class CustomerLedgerDesign3Test extends TestCase {
    ->assertSee('Download PDF')->assertSee('WhatsApp Send')->assertSee('Print A4')
    ->assertSee('Opening Balance')->assertSee('IV-100')->assertSee('Running Total')
    ->assertSee('3,000.00')->assertSee('Meezan Bank IBAN')
-   ->assertSee('ایڈریس: دکان نمبر 2 مشترکہ مارکیٹ نزد Daewoo بس اڈہ حاجی کیمپ پشاور')->assertSee('WhatsApp 03336268019')->assertDontSee('Irum Plaza')
+   ->assertSee('ایڈریس: دکان نمبر 2، مشترکہ مارکیٹ، نزد Daewoo بس اڈہ، حاجی کیمپ، پشاور')->assertSee('dir="auto"',false)->assertSee('WhatsApp 03336268019')->assertDontSee('Irum Plaza')
    ->assertDontSee('<aside class="sb',false);
   $this->actingAs($admin)->get(route('customers.show',[$c,'from'=>'2026-12-01','to'=>'2026-12-05']))->assertOk()
    ->assertSee('IV-100')->assertDontSee('RCV-');
