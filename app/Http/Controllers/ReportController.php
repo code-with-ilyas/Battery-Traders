@@ -122,7 +122,7 @@ class ReportController extends Controller
    case 'expenses':
     $head=['S.No','Date','Category','Title','Method','Amount'];
     Expense::whereBetween('expense_date',[$from,$to])
-     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('title','like',"%$search%")->orWhere('category','like',"%$search%"))))
+     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('title','like',"%$search%")->orWhere('category','like',"%$search%")))
      ->latest('expense_date')->latest('id')->get()
      ->each(function($s,$i)use(&$rows){$rows[]=[$i+1,$s->expense_date?->format('d-m-Y'),$s->category,$s->title,$s->payment_method,$s->amount];});
     break;
@@ -138,7 +138,7 @@ class ReportController extends Controller
    case 'suppliers':
     $head=['S.No','Name','WhatsApp',$type==='customers'?'Receivable':'Payable'];
     $model=$type==='customers'?Customer::class:Supplier::class;
-    $model::when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('name','like',"%$search%")->orWhere('phone','like',"%$search%"))))
+    $model::when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('name','like',"%$search%")->orWhere('phone','like',"%$search%")))
      ->orderBy('name')->get()
      ->map(fn($c)=>['model'=>$c,'balance'=>$c->balance()])->filter(fn($r)=>$r['balance']>0)->values()
      ->each(function($r,$i)use(&$rows){$rows[]=[$i+1,$r['model']->name,$r['model']->phone,$r['balance']];});
@@ -146,14 +146,14 @@ class ReportController extends Controller
    case 'exchange':
     $head=['S.No','Date','Old Battery','Customer','Exchange Value','Status','Sold Amount','Profit/Loss'];
     OldBattery::with(['customer','sale'])->whereBetween('received_date',[$from,$to])
-     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('brand_name','like',"%$search%")->orWhere('model','like',"%$search%"))))
+     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('brand_name','like',"%$search%")->orWhere('model','like',"%$search%")))
      ->latest('received_date')->latest('id')->get()
      ->each(function($s,$i)use(&$rows){$rows[]=[$i+1,$s->received_date?->format('d-m-Y'),$s->displayName(),$s->customer?->name??'Walk-in',$s->exchange_value,$s->isSold()?'Sold':'In Stock',$s->isSold()?$s->sold_amount:'',$s->isSold()?$s->profit():''];});
     break;
    case 'warranty':
     $head=['S.No','Customer','Battery','Invoice','Serial','Expiry','Status'];
     Warranty::with(['customer','product.brand'])->whereBetween('purchase_date',[$from,$to])
-     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('invoice_no','like',"%$search%")->orWhere('serial_no','like',"%$search%")->orWhere('customer_name','like',"%$search%")->orWhere('customer_phone','like',"%$search%"))))
+     ->when($search!=='',fn($w)=>$w->where(fn($x)=>$x->where('invoice_no','like',"%$search%")->orWhere('serial_no','like',"%$search%")->orWhere('customer_name','like',"%$search%")->orWhere('customer_phone','like',"%$search%")))
      ->latest('purchase_date')->latest('id')->get()
      ->each(function($s,$i)use(&$rows){$rows[]=[$i+1,$s->displayCustomer(),$s->displayProduct(),$s->invoice_no,$s->serial_no,$s->expiry_date?->format('d-m-Y'),$s->statusLabel()];});
     break;
