@@ -15,11 +15,11 @@ class StockLinkOutsideTest extends TestCase
   $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
   // Desktop + mobile direct Stock link, dropdown ke andar duplicate nahi.
   // Layout mein sirf 2 Stock links (desktop + mobile); dashboard card alag hai.
-  $this->assertSame(1, substr_count($html, '> Stock<span'));
+  $this->assertSame(1, substr_count($html, '> Stock</a>'));
   $this->assertSame(1, substr_count($html, '>Stock</a>'));
-  $this->assertStringContainsString('> Stock<span', $html);
+  $this->assertStringContainsString('> Stock</a>', $html);
   $this->assertStringContainsString('>Stock</a>', $html);
   // Direct links ki tartib: Warranty ke baad Stock, phir Products & Stock group.
-  $this->assertLessThan(strpos($html, 'Products &amp; Stock'), strpos($html, '> Stock<span'));
+  $this->assertLessThan(strpos($html, 'Products &amp; Stock'), strpos($html, '> Stock</a>'));
  }
 }

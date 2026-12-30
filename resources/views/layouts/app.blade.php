@@ -6,49 +6,36 @@
 <link rel="icon" href="{{ \App\Models\Setting::faviconUrl() }}" type="{{ \App\Models\Setting::faviconType() }}">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
-  /* Revised Sidebar: Design 4 links/layout + Design 5 color style (mint/white, navy wave, emerald) */
-  .sb{background:#f7fbf8;border-right:1px solid #d7e8dd;box-shadow:8px 0 28px rgba(4,26,51,.06)}
-  .sb-brand{position:relative;overflow:hidden;margin:0;padding:20px 18px 34px;background:radial-gradient(ellipse 90% 70% at 110% 115%,#047857 0 42%,transparent 43%),radial-gradient(ellipse 85% 65% at -10% 120%,#064e5f 0 45%,transparent 46%),linear-gradient(160deg,#041a33,#062a45)}
-  .sb-brand-row{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
-  .sb-logo{width:52px;height:52px;flex:0 0 52px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
-  .sb-name{color:#fff;font-weight:900;font-size:19px;line-height:1.12}
-  .sb-sub{color:#34d399;font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;margin-top:2px}
-  .sb-offline{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);color:#e2e8f0;border-radius:9999px;padding:4px 10px;font-size:11px;font-weight:700}
-  .sb-offline i{width:7px;height:7px;border-radius:9999px;background:#cbd5e1;display:block}
-  .sb-tagline{position:relative;z-index:1;color:#d1fae5;font-size:13.5px;font-weight:600;margin-top:20px}
-  .sb-charge{margin:14px 18px 2px}
-  .sb-charge-meter{display:flex;align-items:center;gap:5px;border:2px solid #10b981;border-radius:12px;padding:5px 7px;background:#fff}
-  .sb-charge-meter i{flex:1;height:16px;border-radius:6px;background:#10b981;display:block}
-  .sb-charge-meter i.dim{background:#cdeadd}
-  .sb-charge-meter b{width:6px;height:12px;margin-right:-13px;background:#10b981;border-radius:0 3px 3px 0;display:block}
-  .sb-charge-label{color:#047857;font-size:12px;font-weight:700;margin-top:6px}
-  .sb .nav-link{display:flex;align-items:center;gap:11px;border-radius:13px;padding:10px 13px;color:#0b2440;font-weight:800;font-size:14.5px;line-height:1.2;white-space:nowrap;text-decoration:none}
-  .sb .nav-link svg{width:20px;height:20px;flex:0 0 20px;color:#059669}
-  .sb .nav-link:hover{background:#e6f6ee;color:#065f46}
-  .sb .nav-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;box-shadow:0 10px 22px rgba(16,185,129,.35)}
-  .sb .nav-link.active svg{color:#fff}
-  .sb-cells{display:none;margin-left:auto;gap:3px}
-  .sb .nav-link.active .sb-cells{display:flex}
-  .sb-cells i{width:8px;height:13px;border-radius:3px;background:rgba(255,255,255,.92);display:block}
+  .sb{background:#041a33;border-right:2px solid #059669}
+  /* Top Logo Style 3 — White Brand Card: white card ke andar logo + subtitle emerald, card size text ke hisaab se compact */
+  .sb-brand{margin:12px 14px 4px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .sb-logo{width:44px;height:44px;flex:0 0 44px;border-radius:9999px;background:#fff;object-fit:contain;box-shadow:0 0 0 3px #10b981}
+  .sb-sub{color:#059669;font-weight:800;font-size:13px;line-height:1.25}
+  .sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap}
+  .sb .nav-link svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
+  .sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
+  .sb .nav-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(16,185,129,.35)}
+  /* Sidebar scroll chalega, scrollbar ka nishan nahi dikhega */
   .sb-nav{scrollbar-width:none;-ms-overflow-style:none}
-  .sb-nav>*+*{margin-top:5px}
+  .sb-nav>*+*{margin-top:8px}
   .sb-nav::-webkit-scrollbar{display:none}
-  .sb-group{padding:9px 4px 2px}
-  .sb-group-label{display:flex;align-items:center;gap:7px;color:#059669;font-weight:900;font-size:11px;letter-spacing:.13em;text-transform:uppercase;padding:0 8px}
-  .sb-group-label::before{content:"";width:7px;height:7px;border:2px solid #10b981;border-radius:9999px;background:#fff;flex:0 0 7px;margin-left:-13px}
-  .sb-group-links{display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 4px 14px;border-left:2px solid #d7e8dd;margin-left:0}
-  .sb .sb-chip-link{display:inline-flex;padding:6px 12px;border:1.5px solid #bfe6d2;border-radius:10px;background:#eefaf3;color:#0b2440;font-size:12.5px;font-weight:700}
-  .sb .sb-chip-link:hover{background:#d9f2e4;color:#065f46}
-  .sb .sb-chip-link.active{background:linear-gradient(90deg,#059669,#10b981);color:#fff;border-color:#059669}
-  .sb-admin{margin:10px 14px 14px;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #10b981;border-radius:14px;padding:11px 14px;box-shadow:0 6px 18px rgba(4,26,51,.06)}
-  .sb-admin svg{width:22px;height:22px;flex:0 0 22px;color:#059669}
-  .sb-admin-name{color:#0b2440;font-weight:900;font-size:15px;line-height:1.15;white-space:nowrap}
-  .sb-admin-role{color:#64748b;font-size:12px;font-weight:600;white-space:nowrap}
+
+  /* Sidebar Dropdown Groups Design 2 — Navy Group Card */
+  .sb-group{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:6px}
+  .sb-group-btn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;cursor:pointer;border-radius:10px;padding:9px 10px;color:#fff;font-weight:800;font-size:13px;line-height:1.2;text-align:left;white-space:nowrap}
+  .sb-group-btn:hover{background:rgba(255,255,255,.08)}
+  .sb-chip{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-size:11px;font-weight:800}
+  .sb-group-btn .sb-chev{width:15px;height:15px;flex:0 0 15px;margin-left:auto;color:#a7f3d0;transition:transform .18s}
+  .sb-group.open .sb-chev{transform:rotate(180deg)}
+  .sb-group-links{display:none;padding:4px 2px 6px}
+  .sb-group.open .sb-group-links{display:block}
+  .sb-group .nav-link{padding:7.5px 10px 7.5px 14px;font-size:12.5px;gap:9px}
+  .sb-group .nav-link svg{width:15px;height:15px;flex:0 0 15px;color:#34d399}
+  .sb-group .nav-link.active svg{color:#fff}
   .m-group{display:inline-block;vertical-align:top}
   .m-group summary{list-style:none;cursor:pointer}
   .m-group summary::-webkit-details-marker{display:none}
   .m-group-links{display:flex;gap:6px;padding:6px 2px 2px}
-  .m-nav .btn-light{border:1.5px solid #bfe6d2!important;background:#eefaf3!important;color:#0b2440!important;border-radius:9999px!important;font-weight:800!important;white-space:nowrap}
 
   /* Top Right Style 5 — Modern Card: white card, navy square avatar, emerald circle chevron */
   .dd-wrap{position:relative}
@@ -323,90 +310,74 @@
   @unless($hideSidebar)
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">
-      <div class="sb-brand-row">
-        <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
-        <div class="min-w-0">
-          <p class="sb-name">{{ \App\Models\Setting::softwareName() }}</p>
-          <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
-        </div>
-        <span class="sb-offline"><i></i>Offline</span>
+      <img src="{{ \App\Models\Setting::logoUrl() }}" alt="{{ \App\Models\Setting::softwareName() }}" class="sb-logo">
+      <div class="min-w-0">
+        <p class="sb-sub">{{ \App\Models\Setting::softwareSubtitle() }}</p>
       </div>
-      <p class="sb-tagline">Roz ka kaam, ek tap par</p>
-    </div>
-    <div class="sb-charge">
-      <div class="sb-charge-meter"><i></i><i></i><i></i><i></i><i></i><i class="dim"></i><b></b></div>
-      <p class="sb-charge-label">Shop charge · full power</p>
     </div>
     <nav class="sb-nav flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-3">
-      @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Dashboard<span class="sb-cells"><i></i><i></i><i></i><i></i></span></a>@endcan
-      @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg> POS Sale<span class="sb-cells"><i></i><i></i><i></i><i></i></span></a>@endcan
-      @can('customers.view')<a href="{{ route('customer-ledger.index') }}" class="nav-link {{ request()->routeIs('customer-ledger.index','customers.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg> Customer Ledger<span class="sb-cells"><i></i><i></i><i></i><i></i></span></a>@endcan
-      @can('warranty.view')<a href="{{ route('warranties.index') }}" class="nav-link {{ request()->routeIs('warranties.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Warranty<span class="sb-cells"><i></i><i></i><i></i><i></i></span></a>@endcan
-      @can('inventory.view')<a href="{{ route('inventory.index') }}" class="nav-link {{ request()->routeIs('inventory.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg> Stock<span class="sb-cells"><i></i><i></i><i></i><i></i></span></a>@endcan
+      @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</a>@endcan
+      @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> POS Sale</a>@endcan
+      @can('customers.view')<a href="{{ route('customer-ledger.index') }}" class="nav-link {{ request()->routeIs('customer-ledger.index','customers.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Customer Ledger</a>@endcan
+      @can('warranty.view')<a href="{{ route('warranties.index') }}" class="nav-link {{ request()->routeIs('warranties.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Warranty</a>@endcan
+      @can('inventory.view')<a href="{{ route('inventory.index') }}" class="nav-link {{ request()->routeIs('inventory.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg> Stock</a>@endcan
       @canany(['products.view','brands.view','categories.view'])
-      <div class="sb-group">
-        <p class="sb-group-label">Products &amp; Stock</p>
+      <div class="sb-group {{ (request()->routeIs('products.*','brands.*','categories.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('products.*','brands.*','categories.*')) ? 'true' : 'false' }}"><span class="sb-chip">P</span> Products &amp; Stock <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('products.view')<a href="{{ route('products.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('products.*') ? 'active' : '' }}"> Products</a>@endcan
-          @can('brands.view')<a href="{{ route('brands.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('brands.*') ? 'active' : '' }}"> Brands</a>@endcan
-          @can('categories.view')<a href="{{ route('categories.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"> Categories</a>@endcan
+          @can('products.view')<a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg> Products</a>@endcan
+          @can('brands.view')<a href="{{ route('brands.index') }}" class="nav-link {{ request()->routeIs('brands.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4z"/><circle cx="7" cy="7" r="1.5"/></svg> Brands</a>@endcan
+          @can('categories.view')<a href="{{ route('categories.index') }}" class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Categories</a>@endcan
         </div>
       </div>
       @endcanany
       @canany(['suppliers.view','purchases.view'])
-      <div class="sb-group">
-        <p class="sb-group-label">Suppliers &amp; Purchases</p>
+      <div class="sb-group {{ (request()->routeIs('suppliers.*','purchases.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('suppliers.*','purchases.*')) ? 'true' : 'false' }}"><span class="sb-chip">S</span> Suppliers &amp; Purchases <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('suppliers.view')<a href="{{ route('suppliers.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}"> Suppliers</a>@endcan
-          @can('purchases.view')<a href="{{ route('purchases.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('purchases.*') ? 'active' : '' }}"> Purchases</a>@endcan
+          @can('suppliers.view')<a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg> Suppliers</a>@endcan
+          @can('purchases.view')<a href="{{ route('purchases.index') }}" class="nav-link {{ request()->routeIs('purchases.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg> Purchases</a>@endcan
         </div>
       </div>
       @endcanany
       @canany(['customers.view','sales.create','sales.view'])
-      <div class="sb-group">
-        <p class="sb-group-label">Customers &amp; Sales</p>
+      <div class="sb-group {{ (request()->routeIs('customers.index','customers.create','customers.edit','sales.index','sales.show')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('customers.index','customers.create','customers.edit','sales.index','sales.show')) ? 'true' : 'false' }}"><span class="sb-chip">C</span> Customers &amp; Sales <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('customers.view')<a href="{{ route('customers.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('customers.index','customers.create','customers.edit') ? 'active' : '' }}"> Customers</a>@endcan
-          @can('sales.view')<a href="{{ route('sales.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('sales.index') || request()->routeIs('sales.show') ? 'active' : '' }}"> Sales</a>@endcan
+          @can('customers.view')<a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.index','customers.create','customers.edit') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Customers</a>@endcan
+          @can('sales.view')<a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.index') || request()->routeIs('sales.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg> Sales</a>@endcan
         </div>
       </div>
       @endcanany
       @canany(['exchanges.view','warranty.view'])
-      <div class="sb-group">
-        <p class="sb-group-label">Battery Services</p>
+      <div class="sb-group {{ (request()->routeIs('old-batteries.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('old-batteries.*')) ? 'true' : 'false' }}"><span class="sb-chip">B</span> Battery Services <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('exchanges.view')<a href="{{ route('old-batteries.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('old-batteries.*') ? 'active' : '' }}"> Old Battery Exchange</a>@endcan
+          @can('exchanges.view')<a href="{{ route('old-batteries.index') }}" class="nav-link {{ request()->routeIs('old-batteries.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg> Old Battery Exchange</a>@endcan
         </div>
       </div>
       @endcanany
       @canany(['expenses.view','accounting.view','reports.view'])
-      <div class="sb-group">
-        <p class="sb-group-label">Accounts</p>
+      <div class="sb-group {{ (request()->routeIs('expenses.*','cash-book.*','reports.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('expenses.*','cash-book.*','reports.*')) ? 'true' : 'false' }}"><span class="sb-chip">A</span> Accounts <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('expenses.view')<a href="{{ route('expenses.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('expenses.*') ? 'active' : '' }}"> Expenses</a>@endcan
-          @can('accounting.view')<a href="{{ route('cash-book.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('cash-book.*') ? 'active' : '' }}"> Cash Book</a>@endcan
-          @can('reports.view')<a href="{{ route('reports.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('reports.*') ? 'active' : '' }}"> Reports</a>@endcan
+          @can('expenses.view')<a href="{{ route('expenses.index') }}" class="nav-link {{ request()->routeIs('expenses.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 3 10 7.4 0 2.2-2.2 3.8-5 3.8-2.6 0-4.4-.9-5.2-2.3"/></svg> Expenses</a>@endcan
+          @can('accounting.view')<a href="{{ route('cash-book.index') }}" class="nav-link {{ request()->routeIs('cash-book.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Cash Book</a>@endcan
+          @can('reports.view')<a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg> Reports</a>@endcan
         </div>
       </div>
       @endcanany
       
-      <div class="sb-group">
-        <p class="sb-group-label">System</p>
+      <div class="sb-group {{ (request()->routeIs('users.*','profile.*','settings.*','backup.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('users.*','profile.*','settings.*','backup.*')) ? 'true' : 'false' }}"><span class="sb-chip">S</span> System <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('users.view')<a href="{{ route('users.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('users.*') ? 'active' : '' }}"> Users</a>@endcan
-          <a href="{{ route('profile.edit') }}" class="nav-link sb-chip-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"> My Profile</a>
-          @can('settings.view')<a href="{{ route('settings.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"> Settings</a>@endcan
-          @if(auth()->user()->can('backup.manage') || auth()->user()->hasRole('Super Admin'))<a href="{{ route('backup.index') }}" class="nav-link sb-chip-link {{ request()->routeIs('backup.*') ? 'active' : '' }}"> Backup</a>@endif
+          @can('users.view')<a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Users</a>@endcan
+          <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> My Profile</a>
+          @can('settings.view')<a href="{{ route('settings.index') }}" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg> Settings</a>@endcan
+          @if(auth()->user()->can('backup.manage') || auth()->user()->hasRole('Super Admin'))<a href="{{ route('backup.index') }}" class="nav-link {{ request()->routeIs('backup.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> Backup</a>@endif
         </div>
       </div>
     </nav>
-    <div class="sb-admin">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
-      <div class="min-w-0">
-        <p class="sb-admin-name">{{ auth()->user()->name }}</p>
-        <p class="sb-admin-role">{{ auth()->user()->getRoleNames()->first() ?? 'User' }} · Offline</p>
-      </div>
-    </div>
   </aside>
   @endunless
   <div class="min-w-0 flex-1 {{ $hideSidebar ? '' : 'lg:pl-64' }}">
@@ -436,7 +407,7 @@
           </div>
         </div>
       </div>
-      @unless($hideSidebar)<nav class="m-nav flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
+      @unless($hideSidebar)<nav class="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
         <a href="{{ route('dashboard') }}" class="btn-light">Dashboard</a>
         @can('sales.create')<a href="{{ route('sales.create') }}" class="btn-light">POS Sale</a>@endcan
         @can('customers.view')<a href="{{ route('customer-ledger.index') }}" class="btn-light">Customer Ledger</a>@endcan
@@ -503,6 +474,25 @@ document.querySelectorAll('[data-image-input]').forEach(function(input){
 });
 </script>
 
+<script>
+/* Sidebar dropdown groups: ek group khule to dusra band; active page wala group server se khula ata hai */
+document.querySelectorAll('[data-sb-group-btn]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var group = btn.closest('[data-sb-group]');
+    var wasOpen = group.classList.contains('open');
+    document.querySelectorAll('[data-sb-group].open').forEach(function(g){
+      g.classList.remove('open');
+      var b = g.querySelector('[data-sb-group-btn]'); if(b) b.setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){ group.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+  });
+});
+document.querySelectorAll('[data-m-group]').forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(d.open) document.querySelectorAll('[data-m-group][open]').forEach(function(o){ if(o!==d) o.open=false; });
+  });
+});
+</script>
 
 <script>
 /* Poori software: Enter dabane par agla field (form waqt se pehle submit nahi hoga) */
