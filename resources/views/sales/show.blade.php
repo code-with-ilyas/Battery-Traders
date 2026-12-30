@@ -17,12 +17,11 @@
 @endphp
 <div class="inv-print inv-bw" id="sale-invoice-print">
  @include('partials.invoice-print-header',['urduName'=>true])
- <div class="inv-band">SALE INVOICE</div>
+ <div class="inv-band-wrap"><span class="inv-band-line"></span><span class="inv-band-hatch"></span><div class="inv-band">SALE INVOICE</div><span class="inv-band-barcode"></span><span class="inv-band-line"></span></div>
  <div class="inv-meta">
   <div class="box grow"><table>
    <tr><td>Customer:</td><td><b>{{ strtoupper($item->customerName()) }}</b></td></tr>
    <tr><td>Bill Address:</td><td>{{ strtoupper($item->customer?->address ?? '') }}</td></tr>
-   <tr><td>Ret / DC No:</td><td></td></tr>
    <tr><td>Mob No:</td><td>{{ $item->customer?->whatsapp ?: $item->customer?->phone }}</td></tr>
   </table></div>
   <div class="box"><table>
