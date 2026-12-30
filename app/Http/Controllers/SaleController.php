@@ -50,7 +50,8 @@ class SaleController extends Controller
         // Stock pehle check kar lo taake aadhi sale na bane
         foreach($rows->groupBy('product_id') as $pid=>$g){
             $p=Product::findOrFail($pid);
-            if($g->sum('quantity')>$p->current_stock) throw ValidationException::withMessages(['items'=>$p->name.' ka stock sirf '.$p->current_stock.' hai.']);
+            if($p->current_stock<=0) throw ValidationException::withMessages(['items'=>$p->name.' ki quantity zero hai, barah-e-meharbani ye add nahi kar sakte.']);
+            if($g->sum('quantity')>$p->current_stock) throw ValidationException::withMessages(['items'=>$p->name.' ka stock sirf '.$p->current_stock.' hai, is se zyada add nahi kar sakte.']);
         }
         $subtotal=$rows->sum(fn($r)=>$r['quantity']*$r['unit_price']);
         $discount=(float)($data['discount']??0); $paid=(float)($data['paid_amount']??0);
