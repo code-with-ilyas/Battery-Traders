@@ -23,5 +23,21 @@ class CustomerLedgerDesign3Test extends TestCase {
   $pdf=$this->actingAs($admin)->get(route('customers.ledger.pdf',[$c,'month'=>'2026-12']));
   $pdf->assertOk(); $this->assertStringStartsWith('%PDF',$pdf->getContent());
   $this->assertStringContainsString('CUSTOMER LEDGER',$pdf->getContent());
+  $this->assertStringContainsString('0.027 0.122 0.302 rg',$pdf->getContent()); // navy colorful, B&W nahi
+  $this->assertStringContainsString('0.02 0.59 0.41 rg',$pdf->getContent()); // emerald band
+ }
+ public function test_ledger_separate_link_top_small_buttons_live_search(): void {
+  $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
+  $c=Customer::create(['name'=>'Ledger Link Customer','whatsapp'=>'03001234567','phone'=>'03001234567','opening_balance'=>0]);
+  $this->actingAs($admin)->get(route('customer-ledger.index'))->assertOk()
+   ->assertSee('CUSTOMER LEDGER')->assertSee('led-top',false)->assertSee('led-small',false)
+   ->assertSee('Download PDF')->assertDontSee('>Apply<',false)
+   ->assertDontSee('<aside class="sb',false);
+  $dash=$this->actingAs($admin)->get(route('dashboard'))->assertOk();
+  $html=$dash->getContent();
+  $this->assertSame(2,substr_count($html,route('customer-ledger.index')));
+  $this->assertSame(2,substr_count($html,route('sales.create')));
+  $this->assertSame(2,substr_count($html,route('warranties.index')));
+  $this->assertLessThan(strpos($html,'Products &amp; Stock'),strpos($html,'Customer Ledger'));
  }
 }

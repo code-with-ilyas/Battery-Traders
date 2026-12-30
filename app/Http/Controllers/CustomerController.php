@@ -29,6 +29,18 @@ class CustomerController extends Controller
         Customer::create($data);
         return redirect()->route('customers.index')->with('success','Customer ban gaya hai.');
     }
+    public function ledger(Request $request): View|RedirectResponse
+    {
+        $customer = $request->filled('customer')
+            ? Customer::find($request->integer('customer'))
+            : Customer::orderBy('name')->first();
+        if (! $customer) {
+            return redirect()->route('customers.index')->with('success', 'Pehle customer add karen, phir Customer Ledger khulega.');
+        }
+        return view('customers.show', $this->ledgerData($request, $customer) + [
+            'customers' => Customer::orderBy('name')->get(),
+        ]);
+    }
     public function show(Request $request, Customer $customer): View
     {
         return view('customers.show', $this->ledgerData($request, $customer) + [

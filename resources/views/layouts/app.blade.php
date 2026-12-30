@@ -306,7 +306,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
 <div class="flex min-h-screen">
-  @php $hideSidebar = request()->routeIs('sales.create','customers.show'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
+  @php $hideSidebar = request()->routeIs('sales.create','customers.show','customer-ledger.index'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
   @unless($hideSidebar)
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">
@@ -317,6 +317,9 @@
     </div>
     <nav class="sb-nav flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-3">
       @can('dashboard.view')<a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</a>@endcan
+      @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> POS Sale</a>@endcan
+      @can('customers.view')<a href="{{ route('customer-ledger.index') }}" class="nav-link {{ request()->routeIs('customer-ledger.index','customers.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Customer Ledger</a>@endcan
+      @can('warranty.view')<a href="{{ route('warranties.index') }}" class="nav-link {{ request()->routeIs('warranties.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Warranty</a>@endcan
       @canany(['products.view','inventory.view','brands.view','categories.view'])
       <div class="sb-group {{ (request()->routeIs('products.*','inventory.*','brands.*','categories.*')) ? 'open' : '' }}" data-sb-group>
         <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('products.*','inventory.*','brands.*','categories.*')) ? 'true' : 'false' }}"><span class="sb-chip">P</span> Products &amp; Stock <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -338,21 +341,19 @@
       </div>
       @endcanany
       @canany(['customers.view','sales.create','sales.view'])
-      <div class="sb-group {{ (request()->routeIs('customers.*','sales.*')) ? 'open' : '' }}" data-sb-group>
-        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('customers.*','sales.*')) ? 'true' : 'false' }}"><span class="sb-chip">C</span> Customers &amp; Sales <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-group {{ (request()->routeIs('customers.index','customers.create','customers.edit','sales.index','sales.show')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('customers.index','customers.create','customers.edit','sales.index','sales.show')) ? 'true' : 'false' }}"><span class="sb-chip">C</span> Customers &amp; Sales <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
-          @can('customers.view')<a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Customers</a>@endcan
-          @can('sales.create')<a href="{{ route('sales.create') }}" class="nav-link {{ request()->routeIs('sales.create','customers.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> POS Sale</a>@endcan
+          @can('customers.view')<a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.index','customers.create','customers.edit') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg> Customers</a>@endcan
           @can('sales.view')<a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.index') || request()->routeIs('sales.show') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg> Sales</a>@endcan
         </div>
       </div>
       @endcanany
       @canany(['exchanges.view','warranty.view'])
-      <div class="sb-group {{ (request()->routeIs('old-batteries.*','warranties.*')) ? 'open' : '' }}" data-sb-group>
-        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('old-batteries.*','warranties.*')) ? 'true' : 'false' }}"><span class="sb-chip">B</span> Battery Services <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-group {{ (request()->routeIs('old-batteries.*')) ? 'open' : '' }}" data-sb-group>
+        <button type="button" class="sb-group-btn" data-sb-group-btn aria-expanded="{{ (request()->routeIs('old-batteries.*')) ? 'true' : 'false' }}"><span class="sb-chip">B</span> Battery Services <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb-group-links">
           @can('exchanges.view')<a href="{{ route('old-batteries.index') }}" class="nav-link {{ request()->routeIs('old-batteries.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg> Old Battery Exchange</a>@endcan
-          @can('warranty.view')<a href="{{ route('warranties.index') }}" class="nav-link {{ request()->routeIs('warranties.*') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Warranty</a>@endcan
         </div>
       </div>
       @endcanany
@@ -408,6 +409,9 @@
       </div>
       @unless($hideSidebar)<nav class="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
         <a href="{{ route('dashboard') }}" class="btn-light">Dashboard</a>
+        @can('sales.create')<a href="{{ route('sales.create') }}" class="btn-light">POS Sale</a>@endcan
+        @can('customers.view')<a href="{{ route('customer-ledger.index') }}" class="btn-light">Customer Ledger</a>@endcan
+        @can('warranty.view')<a href="{{ route('warranties.index') }}" class="btn-light">Warranty</a>@endcan
         <details class="m-group" data-m-group><summary class="btn-light">Products &amp; Stock ▾</summary><div class="m-group-links">
             @can('products.view')<a href="{{ route('products.index') }}" class="btn-light">Products</a>@endcan
             @can('inventory.view')<a href="{{ route('inventory.index') }}" class="btn-light">Inventory</a>@endcan
@@ -420,12 +424,10 @@
           </div></details>
         <details class="m-group" data-m-group><summary class="btn-light">Customers &amp; Sales ▾</summary><div class="m-group-links">
             @can('customers.view')<a href="{{ route('customers.index') }}" class="btn-light">Customers</a>@endcan
-            @can('sales.create')<a href="{{ route('sales.create') }}" class="btn-light">POS Sale</a>@endcan
             @can('sales.view')<a href="{{ route('sales.index') }}" class="btn-light">Sales</a>@endcan
           </div></details>
         <details class="m-group" data-m-group><summary class="btn-light">Battery Services ▾</summary><div class="m-group-links">
             @can('exchanges.view')<a href="{{ route('old-batteries.index') }}" class="btn-light">Old Battery Exchange</a>@endcan
-            @can('warranty.view')<a href="{{ route('warranties.index') }}" class="btn-light">Warranty</a>@endcan
           </div></details>
         <details class="m-group" data-m-group><summary class="btn-light">Accounts ▾</summary><div class="m-group-links">
             @can('expenses.view')<a href="{{ route('expenses.index') }}" class="btn-light">Expenses</a>@endcan

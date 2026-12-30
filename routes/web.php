@@ -92,6 +92,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/purchases/{purchase}', [PurchaseController::class, 'destroy'])->middleware('permission:purchases.delete')->name('purchases.destroy');
 
     // Phase 5: Customers, POS, Sales (simple one-shop)
+    Route::get('/customer-ledger', [CustomerController::class, 'ledger'])->middleware('permission:customers.view')->name('customer-ledger.index');
     Route::get('/customers', [CustomerController::class, 'index'])->middleware('permission:customers.view')->name('customers.index');
     Route::get('/customers/create', [CustomerController::class, 'create'])->middleware('permission:customers.create')->name('customers.create');
     Route::post('/customers', [CustomerController::class, 'store'])->middleware('permission:customers.create')->name('customers.store');
