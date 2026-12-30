@@ -19,15 +19,14 @@
 <div class="stat-card navy"><p class="text-sm font-semibold text-slate-500">Receivable / Payable</p><p class="mt-1 text-2xl font-extrabold text-[#0f172a]">Rs {{ number_format($receivable) }} / {{ number_format($payable) }}</p><p class="mt-1 text-xs text-slate-500">Customer Receivable lena hai / Supplier Payable dena hai</p></div>
 </div>
 <div class="table-card">
-<div class="overflow-x-auto"><table class="w-full text-sm" id="cash-table"><thead><tr><th class="th">Date</th><th class="th">Description</th><th class="th">Type</th><th class="th text-right">Cash In</th><th class="th text-right">Cash Out</th><th class="th text-right">Balance</th></tr></thead><tbody class="divide-y divide-slate-100">
-@php($running=0)
-@forelse($entries as $e)@php($running += $e['in'] - $e['out'])<tr><td class="td font-semibold">{{ $e['date']?->format('d-m-Y') }}</td><td class="td">{{ $e['detail'] }}</td><td class="td font-semibold">{{ $e['type'] }}</td>
+<div class="overflow-x-auto"><table class="w-full text-sm" id="cash-table"><thead><tr><th class="th">S.No</th><th class="th">Date</th><th class="th">Description</th><th class="th">Type</th><th class="th text-right">Cash In</th><th class="th text-right">Cash Out</th><th class="th text-right">Balance</th></tr></thead><tbody class="divide-y divide-slate-100">
+@forelse($entries as $e)<tr><td class="td">{{ $entries->firstItem()+$loop->index }}</td><td class="td font-semibold">{{ $e['date']?->format('d-m-Y') }}</td><td class="td">{{ $e['detail'] }}</td><td class="td font-semibold">{{ $e['type'] }}</td>
 <td class="td text-right font-bold text-emerald-700">{{ $e['in']>0?'Rs '.number_format($e['in']):'—' }}</td>
 <td class="td text-right font-bold text-red-600">{{ $e['out']>0?'Rs '.number_format($e['out']):'—' }}</td>
-<td class="td text-right font-extrabold {{ $running<0?'text-red-600':'text-[#0f172a]' }}">Rs {{ number_format($running) }}</td></tr>
-@empty<tr><td colspan="6" class="td py-10 text-center text-slate-500">Is date par koi cash entry nahi hai.</td></tr>@endforelse
-</tbody><tfoot class="bg-slate-50 font-extrabold"><tr><td class="td" colspan="3">Total</td><td class="td text-right text-emerald-700">Rs {{ number_format($cashIn) }}</td><td class="td text-right text-red-600">Rs {{ number_format($cashOut) }}</td><td class="td text-right {{ $netCash<0?'text-red-600':'text-[#0f172a]' }}">Rs {{ number_format($netCash) }}</td></tr>
-<tr><td class="td" colspan="3">Net Cash</td><td class="td text-right {{ $netCash<0?'text-red-600':'text-[#0f172a]' }}" colspan="3">Rs {{ number_format($netCash) }}</td></tr></tfoot></table></div></div>
+<td class="td text-right font-extrabold {{ $e['running']<0?'text-red-600':'text-[#0f172a]' }}">Rs {{ number_format($e['running']) }}</td></tr>
+@empty<tr><td colspan="7" class="td py-10 text-center text-slate-500">Is date par koi cash entry nahi hai.</td></tr>@endforelse
+</tbody><tfoot class="bg-slate-50 font-extrabold"><tr><td class="td" colspan="4">Total</td><td class="td text-right text-emerald-700">Rs {{ number_format($cashIn) }}</td><td class="td text-right text-red-600">Rs {{ number_format($cashOut) }}</td><td class="td text-right {{ $netCash<0?'text-red-600':'text-[#0f172a]' }}">Rs {{ number_format($netCash) }}</td></tr>
+<tr><td class="td" colspan="4">Net Cash</td><td class="td text-right {{ $netCash<0?'text-red-600':'text-[#0f172a]' }}" colspan="3">Rs {{ number_format($netCash) }}</td></tr></tfoot></table></div><div class="no-print border-t border-slate-200 p-4">{{ $entries->links() }}</div></div>
 </div>
 <script>function cashFilter(q){q=q.toLowerCase();document.querySelectorAll('#cash-table tbody tr').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});}</script>
 @endsection

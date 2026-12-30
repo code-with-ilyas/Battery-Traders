@@ -104,7 +104,7 @@
   <div class="bkp-card">
     <div class="bkp-card-head">Purani Backups</div>
     <div class="bkp-card-body">
-      @if(empty($backups))
+      @if($backups->isEmpty())
         <p class="bkp-note" style="margin-bottom:0">Abhi koi backup nahi hai — upar wala button dabakar pehla backup banayen.</p>
       @else
         <div style="overflow-x:auto">
@@ -113,9 +113,9 @@
             <th>S.No</th><th>Backup File</th><th>Date / Time</th><th>Size</th><th>Action</th>
           </tr></thead>
           <tbody>
-          @foreach($backups as $i => $backup)
+          @foreach($backups as $backup)
             <tr>
-              <td>{{ $i + 1 }}</td>
+              <td>{{ $backups->firstItem() + $loop->index }}</td>
               <td style="font-weight:700;color:#0b2a4a">{{ $backup['name'] }}</td>
               <td>{{ date('d-m-Y', $backup['modified']) }} &nbsp; {{ date('g:i A', $backup['modified']) }}</td>
               <td style="font-weight:800;color:#0b2a4a">{{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}</td>
@@ -131,6 +131,7 @@
           </tbody>
         </table>
         </div>
+        <div style="padding-top:12px">{{ $backups->links() }}</div>
       @endif
     </div>
   </div>
