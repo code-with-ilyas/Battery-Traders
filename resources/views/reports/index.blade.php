@@ -1,7 +1,7 @@
 @extends('layouts.app') @section('title','Reports') @section('content')
 <div class="scroll-page">
 <style>@media print{aside,header,nav,.no-print{display:none!important}main{padding:0!important}.card{box-shadow:none!important;border:1px solid #cbd5e1}body{background:#fff}.scroll-page .print-head{display:block!important}}</style>
-<div class="page-head no-print"><div><h2>Reports</h2><p>Sales, profit aur stock ki report</p></div><button type="button" onclick="window.print()" class="btn-primary">Print A4</button></div>
+<div class="page-head no-print"><div><h2>Reports</h2><p>Sales, profit aur stock ki report</p></div><div class="flex items-center gap-2"><a href="{{ route('reports.download',array_filter(['type'=>$type,'from'=>$from->toDateString(),'to'=>$to->toDateString(),'search'=>$search,'filter'=>request('filter')])) }}" class="btn-primary">Download</a><button type="button" onclick="window.print()" class="btn-primary">Print A4</button></div></div>
 <div class="pill-row no-print">@foreach($types as $k=>$label)<a href="{{ route('reports.index',array_filter(['type'=>$k,'from'=>$from->toDateString(),'to'=>$to->toDateString(),'search'=>$search])) }}" class="pill {{ $type===$k?'active':'' }}">{{ str_replace([' Report',' / Low Stock'],'',$label) }}</a>@endforeach</div>
 <div class="filter-card no-print">
 <form method="GET" class="flex flex-wrap items-center gap-3">
