@@ -16,7 +16,13 @@
 .pos3-actions{display:flex;flex-wrap:wrap;gap:8px}
 .pos3-actions>*{flex:1 1 30%;min-width:max-content;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
 .pos-cancel svg{width:16px;height:16px;flex:none}
+.stock-popup{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.stock-popup[hidden]{display:none}
+.stock-popup-card{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+.stock-popup-card h3{margin:0 0 8px;font-size:18px;color:#b91c1c}
+.stock-popup-card p{margin:0 0 16px;font-weight:600;color:#334155}
 </style>
+<div id="stockPopup" class="stock-popup" hidden role="alertdialog" aria-modal="true" aria-labelledby="stockPopupTitle"><div class="stock-popup-card"><h3 id="stockPopupTitle">Stock Zero Hai</h3><p id="stockPopupMsg"></p><button type="button" id="stockPopupOk" class="btn-primary">Theek Hai</button></div></div>
 <section class="pos3-card pos3-cartcard">
 <div class="pos3-head"><h2>POS Sale — Cart</h2></div>
 <div class="pos3-body">
@@ -43,7 +49,7 @@
 <aside class="pos3-card pos3-paycard">
 <div class="pos3-head"><h2>Payments</h2></div>
 <div class="pos3-body pos3-paybody">
-<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="">Walk-in Customer</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Balance Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
+<div><label class="label">Customer</label><select name="customer_id" class="input"><option value="" @selected(!old('customer_id'))>Walk-in Customer — Previous Balance (Baqaya) Rs 0</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id')==$c->id)>{{ $c->name }}{{ $c->phone?' — '.$c->phone:'' }} — Previous Balance (Baqaya) Rs {{ number_format($c->balance()) }}</option>@endforeach</select></div>
 <div><label class="label">Price Type</label><select name="price_type" id="priceType" class="input"><option value="retail" @selected(old('price_type','retail')==='retail')>Retail</option><option value="wholesale" @selected(old('price_type')==='wholesale')>Wholesale</option></select></div>
 <div><label class="label">Sale Date</label><input type="date" name="sale_date" value="{{ old('sale_date',now()->toDateString()) }}" class="input" required></div>
 <div class="pos-pay-big"><label class="label">Discount</label><div class="pos3-money"><span>Rs</span><input type="number" step="0.01" min="0" name="discount" id="discount" value="{{ old('discount',0) }}" class="input calc"></div></div>
@@ -76,6 +82,11 @@ const PRODUCTS=@json($productsJson);
 const rows=document.getElementById('rows'),tpl=document.getElementById('rowTpl');let n=0;
 const fmt=v=>'Rs '+Math.round(v).toLocaleString('en-PK');
 const label=p=>p.name+(p.brand?' — '+p.brand:'')+' (Stock: '+p.stock+')';
+function stockPopup(msg){document.getElementById('stockPopupMsg').textContent=msg;const pop=document.getElementById('stockPopup');pop.hidden=false;document.getElementById('stockPopupOk').focus()}
+document.getElementById('stockPopupOk').addEventListener('click',()=>{document.getElementById('stockPopup').hidden=true;document.getElementById('productSearch').focus()});
+function cartQty(productId,excludeRow){let q=0;document.querySelectorAll('#rows .row').forEach(r=>{if(r!==excludeRow&&+r.querySelector('.product-id').value===productId)q+=+r.querySelector('.qty').value||0});return q}
+function stockGuard(p,excludeRow){if(!p||p.stock<=0){stockPopup((p?p.name:'Product')+' ki quantity zero hai, barah-e-meharbani ye add nahi kar sakte.');return false}
+ if(cartQty(p.id,excludeRow)+1>p.stock){stockPopup(p.name+' ka stock sirf '+p.stock+' hai, is se zyada add nahi kar sakte.');return false}return true}
 const matches=q=>{q=q.trim().toLowerCase();return PRODUCTS.filter(p=>!q||(p.name+' '+p.brand+' '+(p.sku||'')).toLowerCase().includes(q))};
 function calc(){let sub=0;document.querySelectorAll('#rows .row').forEach(r=>{const t=(+r.querySelector('.qty').value||0)*(+r.querySelector('.price').value||0);r.querySelector('.line').textContent=fmt(t);sub+=t});
 const exch=document.getElementById('hasExchange').checked?(+document.getElementById('exchangeValue').value||0):0;
@@ -99,7 +110,7 @@ function combo(input,onPick){
   itemsBox.querySelectorAll('.product-item').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();pick(items[+b.dataset.i])}))}
  function open(){search.value='';hi=0;render();search.focus()}
  function close(){list.hidden=true}
- function pick(p){if(!p)return;close();input.dataset.picked=label(p);onPick(p)}
+ function pick(p){if(!p)return;close();if(!stockGuard(p,input.closest('.row')))return;input.dataset.picked=label(p);onPick(p)}
  input.addEventListener('focus',()=>{if(!suppressOpen)open()});
  input.addEventListener('click',()=>{if(list.hidden)open()});
  const chev=input.parentElement.querySelector('.pos3-chev');if(chev)chev.addEventListener('mousedown',e=>{e.preventDefault();open()});
@@ -119,7 +130,10 @@ r.querySelector('.product-id').name=`items[${i}][product_id]`;r.querySelector('.
 const search=r.querySelector('.product-search');
 combo(search,p=>setProduct(r,p));
 r.querySelector('.remove').addEventListener('click',()=>{if(rows.children.length>1)r.remove();calc()});
-r.querySelectorAll('.calc').forEach(el=>el.addEventListener('input',calc));rows.appendChild(r);calc();
+r.querySelectorAll('.calc').forEach(el=>el.addEventListener('input',calc));
+r.querySelector('.qty').addEventListener('change',()=>{const pid=+r.querySelector('.product-id').value;const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
+ const allowed=p.stock-cartQty(p.id,r);if((+r.querySelector('.qty').value||0)>allowed){stockPopup(p.stock<=0?p.name+' ki quantity zero hai, barah-e-meharbani ye add nahi kar sakte.':p.name+' ka stock sirf '+p.stock+' hai, is se zyada add nahi kar sakte.');r.querySelector('.qty').value=Math.max(allowed,1);calc()}});
+rows.appendChild(r);calc();
 if(focus)search.focus();return r}
 /* Upar wali Product Search: select karte hi row mein product add ho jayega */
 const topCombo=combo(document.getElementById('productSearch'),p=>{
