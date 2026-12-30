@@ -31,6 +31,9 @@ class SearchableDropdownsInventoryAlignTest extends TestCase
             // Global searchable-dropdown enhancer (layout): har select mein search
             ->assertSee('search-select', false)
             ->assertSee('ss-input', false)
+            // Dropdown sirf select: field readonly, search list ke andar
+            ->assertSee('input.readOnly=true', false)
+            ->assertSee('ss-search', false)
             ->assertSee('Search karen...', false)
             ->assertSee('MutationObserver', false)
             // Dropdown list table/card ke neeche hide nahi: body par fixed portal, sab ke upar
@@ -49,6 +52,14 @@ class SearchableDropdownsInventoryAlignTest extends TestCase
             ->assertSee('Brand select karen')
             ->assertSee('Category select karen')
             ->assertSee('search-select', false)
-            ->assertSee('Search karen...', false);
+            ->assertSee('input.readOnly=true', false)
+            ->assertSee('ss-search', false);
+
+        // POS product dropdown bhi sirf select: field readonly, search list ke andar
+        $this->actingAs($admin)->get('/sales/create')
+            ->assertOk()
+            ->assertSee('Product select karen')
+            ->assertSee('readonly', false)
+            ->assertSee('product-list-search', false);
     }
 }

@@ -281,13 +281,17 @@
   @media print{.cashbook-page .no-print{display:none!important}}
   @media print{.index-page,.show-page,.scroll-page{height:auto!important;display:block}main:has(.index-page,.show-page){height:auto!important;overflow:visible!important}}
 
-  /* Searchable dropdown: har select mein search option (type karo, list se select karo) */
+  /* Dropdown sirf select: field editable nahi, search list ke andar hai */
   .search-select{position:relative;display:block;width:100%;min-width:0}
   .search-select>select{display:none!important}
   .search-select .ss-input{width:100%;padding-right:34px!important;cursor:pointer;text-overflow:ellipsis}
   .search-select .ss-chev{position:absolute;right:12px;top:50%;transform:translateY(-58%);color:#059669;font-size:17px;font-weight:900;pointer-events:none;line-height:1}
   /* List body par fixed (portal) hai: table/card ke overflow ke neeche kabhi hide nahi hogi */
-  .ss-list{position:fixed;z-index:9999;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(7,31,77,.28);max-height:264px;overflow-y:auto;padding:4px}
+  .ss-list{position:fixed;z-index:9999;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(7,31,77,.28);max-height:320px;overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .ss-list[hidden]{display:none}
+  .ss-search{margin:8px 8px 4px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;font-weight:600;outline:none}
+  .ss-search:focus{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+  .ss-items{overflow-y:auto;padding:4px}
   .ss-item{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:8px;font-size:14px;font-weight:600;color:#0f172a;background:#fff;border:0;cursor:pointer;white-space:normal}
   .ss-item:hover,.ss-item.active{background:#ecfdf5;color:#065f46}
   .ss-item.selected{font-weight:900;color:#047857}
@@ -511,7 +515,7 @@ document.addEventListener('keydown',function(e){
 </script>
 
 <script>
-/* Poori software: har dropdown mein search option — type karo, matching list aye, click/Enter se select */
+/* Poori software: dropdown sirf select — field mein type nahi, search list ke andar */
 (function(){
 function enhance(sel){
  if(!sel||sel.dataset.ssDone||sel.multiple||sel.hasAttribute('data-no-search'))return;
@@ -521,14 +525,16 @@ function enhance(sel){
  if(sel.getAttribute('style'))wrap.setAttribute('style',sel.getAttribute('style'));
  sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
  var input=document.createElement('input');
- input.type='text';input.autocomplete='off';input.spellcheck=false;
+ input.type='text';input.autocomplete='off';input.spellcheck=false;input.readOnly=true;
  input.className=(sel.className||'input')+' ss-input';
- input.placeholder='Search karen...';
  input.disabled=sel.disabled;
  input.setAttribute('role','combobox');input.setAttribute('aria-expanded','false');
  if(sel.id){input.id=sel.id+'-search';var lab=document.querySelector('label[for="'+sel.id+'"]');if(lab)lab.setAttribute('for',input.id);}
  var chev=document.createElement('span');chev.className='ss-chev';chev.textContent='\u2304';chev.setAttribute('aria-hidden','true');
  var list=document.createElement('div');list.className='ss-list';list.hidden=true;list.setAttribute('role','listbox');
+ var search=document.createElement('input');search.type='text';search.className='ss-search';search.placeholder='Search karen...';search.autocomplete='off';search.spellcheck=false;search.setAttribute('aria-label','Search');
+ var itemsBox=document.createElement('div');itemsBox.className='ss-items';
+ list.appendChild(search);list.appendChild(itemsBox);
  wrap.appendChild(input);wrap.appendChild(chev);document.body.appendChild(list);
  var required=sel.required;if(required)sel.required=false;
  function label(){var o=sel.options[sel.selectedIndex];return o?o.text.trim():'';}
@@ -536,53 +542,56 @@ function enhance(sel){
  sync();
  var origFocus=sel.focus.bind(sel);
  sel.focus=function(){input.focus();};
+ var suppressOpen=false;
  function close(){list.hidden=true;input.setAttribute('aria-expanded','false');}
+ function open(){if(sel.disabled)return;search.value='';render('');search.focus();}
  function place(){
    var r=input.getBoundingClientRect();
    var w=Math.min(Math.max(r.width,Math.min(320,window.innerWidth-16)),window.innerWidth-16);
    list.style.width=w+'px';
    list.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
    var below=window.innerHeight-r.bottom-8, above=r.top-8;
-   if(below<180&&above>below){list.style.top='auto';list.style.bottom=(window.innerHeight-r.top+4)+'px';list.style.maxHeight=Math.min(264,above-4)+'px';}
-   else{list.style.bottom='auto';list.style.top=(r.bottom+4)+'px';list.style.maxHeight=Math.min(264,Math.max(120,below-4))+'px';}
+   if(below<180&&above>below){list.style.top='auto';list.style.bottom=(window.innerHeight-r.top+4)+'px';list.style.maxHeight=Math.min(320,above-4)+'px';}
+   else{list.style.bottom='auto';list.style.top=(r.bottom+4)+'px';list.style.maxHeight=Math.min(320,Math.max(120,below-4))+'px';}
  }
  window.addEventListener('resize',function(){if(!list.hidden)place();});
  document.addEventListener('scroll',function(){if(!list.hidden)place();},true);
  function pick(opt){
-   sel.value=opt.value;sync();close();input.setCustomValidity('');
+   sel.value=opt.value;sync();close();input.setCustomValidity('');suppressOpen=true;input.focus();setTimeout(function(){suppressOpen=false;},0);
    sel.dispatchEvent(new Event('input',{bubbles:true}));
    sel.dispatchEvent(new Event('change',{bubbles:true}));
  }
  function render(q){
-   q=(q||'').trim().toLowerCase();list.innerHTML='';var shown=0;
+   q=(q||'').trim().toLowerCase();itemsBox.innerHTML='';var shown=0;
    Array.prototype.forEach.call(sel.options,function(o){
      if(o.disabled&&o.value!=='')return;
      if(q&&o.text.toLowerCase().indexOf(q)===-1)return;
      var b=document.createElement('button');b.type='button';b.className='ss-item'+(o.selected?' selected':'');
      b.textContent=o.text.trim();b.setAttribute('role','option');
-     b.addEventListener('mousedown',function(e){e.preventDefault();pick(o);input.focus();});
-     list.appendChild(b);shown++;
+     b.addEventListener('mousedown',function(e){e.preventDefault();pick(o);});
+     itemsBox.appendChild(b);shown++;
    });
-   if(!shown){var d=document.createElement('div');d.className='ss-none';d.textContent='Koi option nahi mila';list.appendChild(d);}
+   if(!shown){var d=document.createElement('div');d.className='ss-none';d.textContent='Koi option nahi mila';itemsBox.appendChild(d);}
    list.hidden=false;place();input.setAttribute('aria-expanded','true');
  }
- input.addEventListener('focus',function(){sync();input.select();render('');});
- input.addEventListener('click',function(){if(list.hidden){sync();input.select();render('');}});
- input.addEventListener('input',function(){input.setCustomValidity('');render(input.value);});
- input.addEventListener('blur',function(){setTimeout(function(){close();sync();},120);});
- input.addEventListener('keydown',function(e){
+ input.addEventListener('focus',function(){sync();if(!suppressOpen)open();});
+ input.addEventListener('click',function(){if(list.hidden)open();});
+ search.addEventListener('input',function(){input.setCustomValidity('');render(search.value);});
+ search.addEventListener('blur',function(){setTimeout(function(){if(!list.contains(document.activeElement)){close();sync();}},120);});
+ search.addEventListener('keydown',function(e){
    var items=Array.prototype.slice.call(list.querySelectorAll('.ss-item'));
    var i=items.findIndex(function(x){return x.classList.contains('active');});
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-     e.preventDefault();if(list.hidden)render(input.value);
+     e.preventDefault();if(list.hidden)render(search.value);
      items=Array.prototype.slice.call(list.querySelectorAll('.ss-item'));if(!items.length)return;
      i=e.key==='ArrowDown'?Math.min(i+1,items.length-1):Math.max(i-1,0);
      items.forEach(function(x){x.classList.remove('active');});items[i].classList.add('active');items[i].scrollIntoView({block:'nearest'});
    }else if(e.key==='Enter'&&!list.hidden&&items.length){
-     var target=i>=0?items[i]:(input.value.trim()&&input.value.trim()!==label()?items[0]:null);
+     var target=i>=0?items[i]:items[0];
      if(target){e.preventDefault();e.stopPropagation();target.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));}
-   }else if(e.key==='Escape'){close();sync();}
+   }else if(e.key==='Escape'){close();sync();suppressOpen=true;input.focus();setTimeout(function(){suppressOpen=false;},0);}
  });
+ input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();open();}});
  document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!list.contains(e.target))close();});
  if(required&&sel.form){
    sel.form.addEventListener('submit',function(e){
