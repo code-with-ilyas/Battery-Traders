@@ -14,7 +14,7 @@ class SettingController extends Controller
     {
         $settings = [];
         foreach (Setting::defaults() as $key => $default) {
-            $settings[$key] = Setting::get($key, $default);
+            $settings[$key] = $key === 'company_address' ? Setting::companyAddress() : Setting::get($key, $default);
         }
 
         return view('settings.index', ['settings' => $settings]);
