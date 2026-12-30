@@ -25,6 +25,13 @@ class CustomerLedgerDesign3Test extends TestCase {
   $this->assertStringContainsString('CUSTOMER LEDGER',$pdf->getContent());
   $this->assertStringContainsString('0.027 0.122 0.302 rg',$pdf->getContent()); // navy colorful, B&W nahi
   $this->assertStringContainsString('0.02 0.59 0.41 rg',$pdf->getContent()); // emerald band
+  // Invoice style PDF: SBT logo, aligned header, table form lines
+  $this->assertStringContainsString('(SBT)',$pdf->getContent());
+  $this->assertStringContainsString('SANAN BATTERY TRADERS',$pdf->getContent());
+  $this->assertStringContainsString('Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190',$pdf->getContent());
+  $this->assertStringContainsString('/Subtype /Image',$pdf->getContent()); // Urdu naam image
+  $this->assertStringContainsString(' l S',$pdf->getContent()); // table lines draw
+  $this->assertStringContainsString('Running Total',$pdf->getContent());
  }
  public function test_ledger_separate_link_top_small_buttons_live_search(): void {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
