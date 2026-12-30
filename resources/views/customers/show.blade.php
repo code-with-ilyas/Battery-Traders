@@ -1,7 +1,7 @@
 @extends('layouts.app') @section('title','Customer Ledger') @section('content')
 <style>
-.led-page{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.led-card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:22px 26px;box-shadow:0 2px 12px rgba(7,31,77,.06)}
+.led-page{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.led-card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:16px 20px;box-shadow:0 2px 12px rgba(7,31,77,.06)}
 .led-toolbar{display:flex;flex-direction:column;gap:16px}
 .led-title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .led-title-row h2{margin:0;font-size:24px;font-weight:900;color:#071f4d}
@@ -20,12 +20,16 @@
 .led-cust:hover{background:#f8fafc}
 .led-cust.active{background:#eff6ff}
 .led-ava{width:40px;height:40px;border-radius:50%;background:#071f4d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.led-head{display:flex;gap:22px;align-items:center;border-bottom:4px solid #071f4d;padding-bottom:16px}
-.led-head img{width:170px;max-height:105px;object-fit:contain}
-.led-head h1{font-size:38px;font-weight:900;color:#071f4d;margin:0;line-height:1}
-.led-urdu{font-size:28px;font-weight:800;color:#15803d;margin:3px 0}
-.led-band{background:#071f4d;color:#fff;text-align:center;font-size:25px;font-weight:900;padding:10px;border-radius:8px;margin:18px 0 8px;letter-spacing:1px}
-.led-meta{display:grid;grid-template-columns:2fr 1.2fr 1.6fr 1.2fr;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:14px 0 18px}
+.led-headers{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch;border-bottom:3px solid #071f4d;padding-bottom:12px;margin-bottom:14px}
+.led-head{display:flex;gap:12px;align-items:center;min-width:0}
+.led-head img{width:92px;max-height:72px;object-fit:contain;flex:none}
+.led-head h1{font-size:23px;font-weight:900;color:#071f4d;margin:0;line-height:1.05;white-space:nowrap}
+.led-urdu{font-size:18px;font-weight:800;color:#15803d;margin:1px 0;line-height:1.15}
+.led-head p{font-size:12.5px}
+.led-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.led-band{background:#071f4d;color:#fff;text-align:center;font-size:18px;font-weight:900;padding:7px 10px;border-radius:8px;letter-spacing:1px}
+.led-period{text-align:center;font-weight:700;color:#475569;font-size:12.5px;margin:0}
+.led-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:13px;flex:1}
 .led-table{width:100%;border-collapse:collapse;font-size:14.5px}
 .led-table th{background:#071f4d;color:#fff;text-align:left;padding:12px}
 .led-table td{padding:11px 12px;border-bottom:1px solid #e2e8f0}
@@ -34,8 +38,8 @@
 .led-pay{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr auto;gap:14px;align-items:end}
 .led-pay .label{display:block;margin-bottom:6px}
 .led-save{padding:11px 26px;border-radius:9px;font-weight:800;background:#059669;color:#fff;border:1px solid #059669;cursor:pointer;white-space:nowrap}
-@media(max-width:1000px){.led-filters{grid-template-columns:1fr 1fr}.led-meta{grid-template-columns:1fr 1fr}.led-pay{grid-template-columns:1fr 1fr}.led-head{flex-direction:column;text-align:center}}
-@media(max-width:560px){.led-filters,.led-meta,.led-pay{grid-template-columns:1fr}.led-card{padding:18px}}
+@media(max-width:1000px){.led-filters{grid-template-columns:1fr 1fr}.led-pay{grid-template-columns:1fr 1fr}.led-headers{grid-template-columns:1fr}.led-head h1{white-space:normal}}
+@media(max-width:560px){.led-filters,.led-pay{grid-template-columns:1fr}.led-card{padding:18px}.led-head{flex-direction:column;text-align:center}}
 @media print{.led-toolbar,.led-pay-card,.led-noprint{display:none!important}.led-card{border:0;box-shadow:none;padding:0}body{background:#fff}}
 </style>
 <div class="led-page">
@@ -84,23 +88,27 @@
   </div>
 
   <div class="led-card">
-    <div class="led-head">
-      <img src="{{ \App\Models\Setting::logoUrl() }}" alt="SBT">
-      <div style="flex:1">
-        <h1>SANAN BATTERY TRADERS</h1>
-        <p class="led-urdu">سنان بیٹری ٹریڈرز</p>
-        <p style="margin:0;font-weight:700">Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar</p>
-        <p style="margin:3px 0 0;font-weight:800">WhatsApp 03336268019 &nbsp;•&nbsp; 03139777379</p>
-        <p style="margin:3px 0 0;font-weight:800">Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190</p>
+    <div class="led-headers">
+      <div class="led-head">
+        <img src="{{ \App\Models\Setting::logoUrl() }}" alt="SBT">
+        <div style="min-width:0">
+          <h1>SANAN BATTERY TRADERS</h1>
+          <p class="led-urdu">سنان بیٹری ٹریڈرز</p>
+          <p style="margin:0;font-weight:700">Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar</p>
+          <p style="margin:2px 0 0;font-weight:800">WhatsApp 03336268019 &nbsp;•&nbsp; 03139777379</p>
+          <p style="margin:2px 0 0;font-weight:800">Meezan Bank IBAN: PK84 MEZN 0007 1401 1240 7190</p>
+        </div>
       </div>
-    </div>
-    <div class="led-band">CUSTOMER LEDGER</div>
-    <p style="text-align:center;font-weight:700;color:#475569;margin:6px 0 0">Period: {{ $from->format('d-M-Y') }} to {{ $to->format('d-M-Y') }}</p>
-    <div class="led-meta">
-      <div><small style="color:#64748b">Customer</small><br><b style="font-size:20px">{{ $item->name }}</b></div>
-      <div><small style="color:#64748b">WhatsApp</small><br><b>{{ $item->whatsapp ?: $item->phone }}</b></div>
-      <div><small style="color:#64748b">Address</small><br><b>{{ $item->address ?: '-' }}</b></div>
-      <div style="background:#071f4d;color:#fff;border-radius:10px;padding:12px 14px"><small>Closing Balance</small><br><b style="font-size:20px">Rs {{ number_format($closing,2) }} {{ $closing>0?'(+)':'' }}</b><br><small>Receivable</small></div>
+      <div class="led-side">
+        <div class="led-band">CUSTOMER LEDGER</div>
+        <p class="led-period">Period: {{ $from->format('d-M-Y') }} to {{ $to->format('d-M-Y') }}</p>
+        <div class="led-meta">
+          <div><small style="color:#64748b">Customer</small><br><b style="font-size:16px">{{ $item->name }}</b></div>
+          <div style="background:#071f4d;color:#fff;border-radius:8px;padding:7px 10px"><small>Closing Balance</small><br><b style="font-size:16px">Rs {{ number_format($closing,2) }} {{ $closing>0?'(+)':'' }}</b> <small>Receivable</small></div>
+          <div><small style="color:#64748b">WhatsApp</small><br><b>{{ $item->whatsapp ?: $item->phone }}</b></div>
+          <div><small style="color:#64748b">Address</small><br><b>{{ $item->address ?: '-' }}</b></div>
+        </div>
+      </div>
     </div>
     <div style="overflow-x:auto">
     <table class="led-table">
