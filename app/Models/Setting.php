@@ -104,6 +104,14 @@ class Setting extends Model
         };
     }
 
+    /** Address/numbers/bank: Settings se dynamic, khaali ho to default. */
+    public static function companyAddress(): string { try { return static::get('company_address') ?: static::defaults()['company_address']; } catch (\Throwable) { return static::defaults()['company_address']; } }
+    public static function companyWhatsapp(): string { try { return static::get('company_whatsapp') ?: static::defaults()['company_whatsapp']; } catch (\Throwable) { return static::defaults()['company_whatsapp']; } }
+    public static function companyPhone(): string { try { return static::get('company_phone') ?: static::defaults()['company_phone']; } catch (\Throwable) { return static::defaults()['company_phone']; } }
+    public static function bankName(): string { try { return static::get('bank_name') ?: static::defaults()['bank_name']; } catch (\Throwable) { return static::defaults()['bank_name']; } }
+    public static function bankAccountTitle(): string { try { return static::get('bank_account_title') ?: static::defaults()['bank_account_title']; } catch (\Throwable) { return static::defaults()['bank_account_title']; } }
+    public static function bankIban(): string { try { return static::get('bank_iban') ?: static::defaults()['bank_iban']; } catch (\Throwable) { return static::defaults()['bank_iban']; } }
+
     public static function defaults(): array
     {
         return [
@@ -114,8 +122,11 @@ class Setting extends Model
             'company_name' => 'Sanan Battery Traders',
             'company_tagline' => 'Battery Sales, Exchange & Warranty',
             'company_address' => 'Irum Plaza, Near Kohat Road Flyover, Ring Road, Peshawar',
-            'company_phone' => '',
-            'company_whatsapp' => '',
+            'company_phone' => '03139777379',
+            'company_whatsapp' => '03336268019',
+            'bank_name' => 'Meezan Bank',
+            'bank_account_title' => 'SANAN TRADERS',
+            'bank_iban' => 'PK84 MEZN 0007 1401 1240 7190',
             'company_email' => '',
             'currency' => 'PKR',
             'date_format' => 'd-m-Y',
