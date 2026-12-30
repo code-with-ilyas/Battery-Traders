@@ -42,8 +42,9 @@
 .inv-bw,.inv-bw *{color:#000!important;font-weight:700!important}
 .inv-bw{background:#fff!important}
 .inv-bw .inv-head{border-bottom:3px solid #000}
-.inv-bw .inv-logo-wrap{display:block;width:175px;height:100px;overflow:hidden;flex:0 0 175px}
-.inv-bw .inv-logo{width:175px;height:135px;object-fit:contain;object-position:top;filter:grayscale(100%) contrast(1.3)}
+.inv-bw .inv-logo-wrap{display:block;width:185px;flex:0 0 185px}
+.inv-bw .inv-logo{width:185px;height:auto;max-height:150px;object-fit:contain;filter:grayscale(100%) contrast(1.3)}
+.inv-bw .inv-bank{margin-top:22px;border:1.5px solid #000;padding:9px 14px;font-size:15px;text-align:center;letter-spacing:.4px}
 .inv-bw .inv-title h1,.inv-bw .inv-title h1 span{color:#000!important;font-weight:900!important}
 .inv-bw .inv-title p.inv-urdu{font-size:32px;letter-spacing:0;direction:rtl;line-height:1.5;color:#000!important;font-weight:900!important}
 .inv-bw .inv-battery{flex:0 0 165px;width:165px}

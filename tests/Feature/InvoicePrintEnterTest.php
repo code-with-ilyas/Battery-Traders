@@ -26,7 +26,7 @@ class InvoicePrintEnterTest extends TestCase {
    ->assertSee('Scrap rate')->assertSee('Remaining Amount')->assertSee('Authorized Signature')->assertSee('Official Our Stamp')
    ->assertSee('سنان بیٹری ٹریڈرز')->assertDontSee('SALES & SERVICE')->assertDontSee('Ret / DC No')->assertSee('<th>S.No</th>',false)->assertDontSee('<th>Sr #</th>',false)
    ->assertSee('inv-bw',false)->assertSee('print-color-adjust:exact',false)
-   ->assertSee('inv-whatsapp',false)->assertSee('inv-phone',false)->assertSee('inv-band-wrap',false)->assertSee('inv-band-hatch',false)->assertSee('inv-band-barcode',false)->assertSee('font-size:32px',false)->assertSee('width:175px;height:100px',false)
+   ->assertSee('inv-whatsapp',false)->assertSee('inv-phone',false)->assertSee('inv-band-wrap',false)->assertSee('inv-band-hatch',false)->assertSee('inv-band-barcode',false)->assertSee('font-size:32px',false)->assertSee('width:185px',false)->assertSee('Meezan Bank')->assertSee('PK84 MEZN 0007 1401 1240 7190')
    ->assertSee('Enter dabane par agla field',false);
  }
  public function test_claim_invoice_print_same_to_same(): void {
@@ -34,7 +34,9 @@ class InvoicePrintEnterTest extends TestCase {
   $w=Warranty::create(['customer_name'=>'Sanan Traders Haji Camp','customer_phone'=>'03336268019','brand_name'=>'Phoenix','model'=>'A60','invoice_no'=>'IV-0001','purchase_date'=>now(),'warranty_months'=>12,'expiry_date'=>now()->addYear()]);
   $this->actingAs($admin)->get(route('warranties.show',$w))->assertOk()
    ->assertSee('CLAIM INVOICE')->assertSee('Claim Invoice No')->assertSee('Total Battery')
-   ->assertSee('Claim Issue')->assertSee('Items: 1')->assertSee('Print Claim Invoice');
+   ->assertSee('Claim Issue')->assertSee('Items: 1')->assertSee('Print Claim Invoice')->assertSee('inv-bw',false)->assertSee('inv-band-wrap',false)->assertSee('سنان بیٹری ٹریڈرز')->assertDontSee('SALES & SERVICE')->assertSee('Meezan Bank')->assertSee('PK84 MEZN 0007 1401 1240 7190');
+  $this->actingAs($admin)->get(route('warranties.index'))->assertOk()->assertSee('Print Claim Invoice');
+  $this->actingAs($admin)->get(route('warranties.show',[$w,'print'=>'claim']))->assertOk()->assertSee('printClaimInvoice',false);
  }
 
  public function test_pos_save_and_save_print_buttons_flow(): void {
