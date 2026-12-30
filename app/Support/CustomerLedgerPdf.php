@@ -112,7 +112,8 @@ class CustomerLedgerPdf
             $s .= self::grid($y, $y - $h, [36, 362, 427, 492, 559]);
             $y -= $h + 22;
             $s .= self::text('Prepared by: Sanan Battery Traders | Computer Generated Ledger', 36, $y, 8.5, false, self::GREY);
-            $s .= self::text('E & OE. Please verify your balance. Queries: '.\App\Models\Setting::companyWhatsapp(), 559, $y, 8.5, false, self::GREY, 'right');
+            $queries = \App\Models\Setting::companyWhatsapp();
+            $s .= self::text('E & OE. Please verify your balance.'.($queries ? ' Queries: '.$queries : ''), 559, $y, 8.5, false, self::GREY, 'right');
         }
         $s .= self::text('Page '.$pageNo, 297.5, 28, 8.5, false, self::GREY, 'center');
         return $s;
@@ -140,22 +141,31 @@ class CustomerLedgerPdf
         // Urdu naam image (725x107) centered
         $uw = 196; $uh = $uw * 107 / 725;
         $s .= 'q '.$uw.' 0 0 '.round($uh, 2).' '.round($cx - $uw / 2, 2).' 748 cm /Urdu Do Q'."\n";
-        $s .= self::text(\App\Models\Setting::companyAddress(), $cx, 734, 10.5, true, self::DARK, 'center');
-        // Pehle number ke saath WhatsApp icon, doosre ke saath phone icon
-        $n1 = \App\Models\Setting::companyWhatsapp(); $n2 = \App\Models\Setting::companyPhone();
-        $w1 = self::width($n1, 11.5); $w2 = self::width($n2, 11.5);
-        $totalW = 16 + $w1 + 18 + 16 + $w2;
-        $x = $cx - $totalW / 2;
-        $s .= self::whatsappIcon($x + 6, 722);
-        $s .= self::text($n1, $x + 16, 718, 11.5, true, self::GREEN);
-        $x2 = $x + 16 + $w1 + 18;
-        $s .= self::phoneIcon($x2 + 6, 722);
-        $s .= self::text($n2, $x2 + 16, 718, 11.5, true, self::NAVY);
-        // IBAN pill
-        $iban = \App\Models\Setting::bankName().' IBAN: '.\App\Models\Setting::bankIban();
-        $iw = self::width($iban, 10.5) + 28;
-        $s .= self::rect($cx - $iw / 2, 690, $iw, 20, '1 0.96 0.85', '0.92 0.75 0.35');
-        $s .= self::text($iban, $cx, 697, 10.5, true, self::NAVY, 'center');
+        // Empty means empty: jo Settings mein khaali hai woh PDF par bhi nahi ayega.
+        if (\App\Models\Setting::companyAddress()) {
+            $s .= self::text(\App\Models\Setting::companyAddress(), $cx, 734, 10.5, true, self::DARK, 'center');
+        }
+        // Pehle number ke saath WhatsApp icon, doosre ke saath phone icon — sirf jab number ho
+        $nums = [];
+        if (\App\Models\Setting::companyWhatsapp()) $nums[] = ['wa', \App\Models\Setting::companyWhatsapp()];
+        if (\App\Models\Setting::companyPhone()) $nums[] = ['ph', \App\Models\Setting::companyPhone()];
+        if ($nums) {
+            $totalW = -18;
+            foreach ($nums as $n) $totalW += 16 + self::width($n[1], 11.5) + 18;
+            $x = $cx - $totalW / 2;
+            foreach ($nums as $n) {
+                $s .= $n[0] === 'wa' ? self::whatsappIcon($x + 6, 722) : self::phoneIcon($x + 6, 722);
+                $s .= self::text($n[1], $x + 16, 718, 11.5, true, $n[0] === 'wa' ? self::GREEN : self::NAVY);
+                $x += 16 + self::width($n[1], 11.5) + 18;
+            }
+        }
+        // IBAN pill — sirf jab bank/IBAN Settings mein ho
+        $iban = trim(\App\Models\Setting::bankName().(\App\Models\Setting::bankIban() ? ' IBAN: '.\App\Models\Setting::bankIban() : ''));
+        if ($iban) {
+            $iw = self::width($iban, 10.5) + 28;
+            $s .= self::rect($cx - $iw / 2, 690, $iw, 20, '1 0.96 0.85', '0.92 0.75 0.35');
+            $s .= self::text($iban, $cx, 697, 10.5, true, self::NAVY, 'center');
+        }
         $s .= self::line(36, 684, 559, 684, self::NAVY, 2);
         return $s;
     }
