@@ -30,7 +30,7 @@ class CustomerLedgerDesign3Test extends TestCase {
   $admin=User::where('email','admin@sananbattery.local')->firstOrFail();
   $c=Customer::create(['name'=>'Ledger Link Customer','whatsapp'=>'03001234567','phone'=>'03001234567','opening_balance'=>0]);
   $this->actingAs($admin)->get(route('customer-ledger.index'))->assertOk()
-   ->assertSee('CUSTOMER LEDGER')->assertSee('led-top',false)->assertSee('led-small',false)
+   ->assertSee('CUSTOMER LEDGER')->assertSee('led-top',false)->assertSee('led-small',false)->assertSee('led-page',false)->assertSee('led-toolbar',false)->assertDontSee('led-wrap',false)->assertDontSee('led-left',false)
    ->assertSee('Download PDF')->assertDontSee('>Apply<',false)
    ->assertDontSee('<aside class="sb',false);
   $dash=$this->actingAs($admin)->get(route('dashboard'))->assertOk();
