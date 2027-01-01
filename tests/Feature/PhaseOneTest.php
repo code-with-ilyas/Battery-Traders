@@ -207,19 +207,19 @@ class PhaseOneTest extends TestCase
         // Settings/My Profile sidebar me bhi hain aur top-right dropdown me bhi.
         $this->assertStringContainsString('> Settings</a>', $nav[0]);
         $this->assertStringContainsString('> My Profile</a>', $nav[0]);
-        // Bold white text and bold white SVG icons, emerald pill active.
-        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
+        // Design 3: white text, letter chips, white pill active, emerald chip.
+        $this->assertStringContainsString('.sb .nav-link{display:flex;align-items:center;gap:10px;border-radius:10px;padding:6px 8px;color:#fff;font-weight:700;font-size:13.5px', $html);
         $this->assertStringContainsString('linear-gradient(90deg,#059669,#10b981)', $html);
-        $this->assertGreaterThanOrEqual(5, substr_count($nav[0], 'stroke-width="2.6"'));
+        $this->assertGreaterThanOrEqual(15, substr_count($nav[0], 'sb-letter'));
         // Subtitle comes from Settings, not hardcoded.
         \App\Models\Setting::set('software_subtitle', 'Mera Battery System');
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
         $this->assertStringContainsString('Mera Battery System', $html);
-        // Software name shows under the page heading, not in the sidebar.
+        // Software name Design 3 sidebar brand mein bhi Settings se ata hai.
         \App\Models\Setting::set('software_name', 'Meri Battery Shop');
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
-        $this->assertStringNotContainsString('Meri Battery Shop', strip_tags($aside[0]));
+        $this->assertStringContainsString('Meri Battery Shop', strip_tags($aside[0]));
         $this->assertStringContainsString('Meri Battery Shop', $html);
     }
 

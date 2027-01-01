@@ -17,14 +17,14 @@ class SidebarCompactDesignTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_sidebar_design1_compact_footer_hidden_scrollbar(): void
+    public function test_sidebar_design3_compact_footer_hidden_scrollbar(): void
     {
         $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
         $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
 
-        // Compact links: 13px bold white text, 17px icons, kam padding.
-        $this->assertStringContainsString('padding:8.5px 12px;color:#fff;font-weight:800;font-size:13px', $html);
-        $this->assertStringContainsString('.sb .nav-link svg{width:17px;height:17px', $html);
+        // Design 3 compact links: letter chips, white text, kam padding.
+        $this->assertStringContainsString('padding:6px 8px;color:#fff;font-weight:700;font-size:13.5px', $html);
+        $this->assertStringContainsString('.sb-letter{display:flex;align-items:center;justify-content:center;width:24px;height:24px', $html);
 
         // Scrollbar ka nishan hidden, scroll phir bhi chalega (overflow-y-auto).
         $this->assertStringContainsString('.sb-nav{scrollbar-width:none', $html);
@@ -34,20 +34,19 @@ class SidebarCompactDesignTest extends TestCase
         // Sidebar footer / bottom user card remove hai; links mein thora space hai.
         $this->assertStringNotContainsString('sb-user', $html);
         $this->assertStringNotContainsString('sb-avatar', $html);
-        $this->assertStringContainsString('.sb-nav>*+*{margin-top:8px}', $html);
-        $this->assertStringContainsString('.sb-group-btn{', $html);
-        $this->assertStringContainsString('padding:9px 10px;color:#fff', $html);
+        $this->assertStringContainsString('.sb-nav>*+*{margin-top:10px}', $html);
+        $this->assertStringNotContainsString('sb-group-btn', $html);
         preg_match('/<aside.*?<\/aside>/s', $html, $aside);
         $this->assertNotEmpty($aside);
-        $this->assertStringNotContainsString('Logout', $aside[0]);
+        $this->assertStringContainsString('> Logout</button>', $aside[0]);
 
         // Logout top-right profile dropdown me hai.
         preg_match('/id="userDropdown".*?<\/header>/s', $html, $dd);
         $this->assertStringContainsString('Logout', $dd[0]);
 
-        // 18 links sidebar me hain, Homepage/Roles nahi, Settings/My Profile hain.
+        // 19 links sidebar me hain (Logout samait), Homepage/Roles nahi, Settings/My Profile hain.
         preg_match('/<nav class="sb-nav.*?<\/nav>/s', $html, $nav);
-        $this->assertSame(18, substr_count($nav[0], 'class="nav-link'));
+        $this->assertSame(19, substr_count($nav[0], 'class="nav-link'));
         foreach (['Dashboard', 'Products', 'Inventory', 'Suppliers', 'Purchases', 'Customers', 'POS Sale', 'Sales', 'Old Battery Exchange', 'Warranty', 'Expenses', 'Cash Book', 'Reports', 'Brands', 'Categories', 'Users', 'My Profile', 'Settings'] as $label) {
             $this->assertStringContainsString($label, $nav[0]);
         }
