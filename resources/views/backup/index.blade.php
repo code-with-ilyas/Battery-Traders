@@ -112,7 +112,7 @@
                 </td>
                 <td class="bkp-act">
                   <span class="bkp-actions" style="display:inline-flex">
-                    <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-dl">Download</a>
+                    <a href="{{ route('backup.download', $backup['name']) }}" download="{{ \App\Support\DatabaseBackup::downloadName($backup['name']) }}" class="bkp-dl">Download</a>
                   </span>
                 </td>
               </tr>

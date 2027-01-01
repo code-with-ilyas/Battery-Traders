@@ -79,6 +79,16 @@ class DatabaseBackup
         return File::exists($path) ? $path : null;
     }
 
+    /** Download/Gmail par file hamesha Sanan naam se save ho, purani backup- wali bhi. */
+    public static function downloadName(string $name): string
+    {
+        $name = basename($name);
+
+        return str_starts_with($name, 'sanan-battery-traders-backup-')
+            ? $name
+            : preg_replace('/^backup-/', 'sanan-battery-traders-backup-', $name);
+    }
+
     public static function delete(string $name): bool
     {
         $path = self::pathFor($name);

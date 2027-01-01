@@ -28,7 +28,7 @@ class DailyBackupCommand extends Command
                     function ($message) use ($email, $name) {
                         $message->to($email)
                             ->subject('Sanan Battery Traders - Daily Backup '.$name)
-                            ->attach(DatabaseBackup::pathFor($name));
+                            ->attach(DatabaseBackup::pathFor($name), ['as' => DatabaseBackup::downloadName($name), 'mime' => 'application/sql']);
                     }
                 );
                 $emailed = json_decode((string) Setting::get('backup_emailed_files', '[]'), true) ?: [];
@@ -43,4 +43,3 @@ class DailyBackupCommand extends Command
         return self::SUCCESS;
     }
 }
-

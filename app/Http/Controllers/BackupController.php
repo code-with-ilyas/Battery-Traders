@@ -55,7 +55,7 @@ class BackupController extends Controller
                     function ($mail) use ($email, $name) {
                         $mail->to($email)
                             ->subject('Sanan Battery Traders - Backup '.$name)
-                            ->attach(DatabaseBackup::pathFor($name));
+                            ->attach(DatabaseBackup::pathFor($name), ['as' => DatabaseBackup::downloadName($name), 'mime' => 'application/sql']);
                     }
                 );
                 $emailed = json_decode((string) Setting::get('backup_emailed_files', '[]'), true) ?: [];
@@ -77,7 +77,8 @@ class BackupController extends Controller
         $path = DatabaseBackup::pathFor($file);
         abort_unless($path, 404);
 
-        return response()->download($path, basename($path));
+        // File hamesha Sanan naam se save ho, purani backup- wali bhi.
+        return response()->download($path, DatabaseBackup::downloadName(basename($path)));
     }
 
     public function destroy(Request $request, string $file)

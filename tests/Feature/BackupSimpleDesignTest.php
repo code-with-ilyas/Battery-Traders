@@ -85,4 +85,21 @@ class BackupSimpleDesignTest extends TestCase
             ->assertSee('<th>Time</th>', false)
             ->assertDontSee('Date / Time');
     }
+
+    public function test_backup_download_saves_with_sanan_name_even_old_file(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        File::ensureDirectoryExists(DatabaseBackup::directory());
+        File::put(DatabaseBackup::directory().'/backup-2026-01-01_120000.sql', '-- old');
+
+        $this->assertSame(
+            'sanan-battery-traders-backup-2026-01-01_120000.sql',
+            DatabaseBackup::downloadName('backup-2026-01-01_120000.sql')
+        );
+
+        $this->actingAs($admin)
+            ->get('/backup/backup-2026-01-01_120000.sql/download')
+            ->assertOk()
+            ->assertDownload('sanan-battery-traders-backup-2026-01-01_120000.sql');
+    }
 }
