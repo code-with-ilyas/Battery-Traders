@@ -26,13 +26,13 @@ class DatabaseBackup
     {
         File::ensureDirectoryExists(self::directory());
 
-        $name = 'backup-'.now()->format('Y-m-d_His').'.sql';
+        $name = 'sanan-battery-traders-backup-'.now()->format('Y-m-d_His').'.sql';
         $path = self::directory().'/'.$name;
 
         // Ek hi second mein do backup hon to naam takraye nahi.
         $i = 1;
         while (File::exists($path)) {
-            $name = 'backup-'.now()->format('Y-m-d_His').'-'.$i++.'.sql';
+            $name = 'sanan-battery-traders-backup-'.now()->format('Y-m-d_His').'-'.$i++.'.sql';
             $path = self::directory().'/'.$name;
         }
 
@@ -70,7 +70,7 @@ class DatabaseBackup
     public static function pathFor(string $name): ?string
     {
         $name = basename($name);
-        if (! preg_match('/^backup-[A-Za-z0-9_-]+\.sql$/', $name)) {
+        if (! preg_match('/^(sanan-battery-traders-backup|backup)-[A-Za-z0-9_-]+\.sql$/', $name)) {
             return null;
         }
 
