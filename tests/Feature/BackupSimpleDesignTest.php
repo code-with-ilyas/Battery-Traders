@@ -59,6 +59,9 @@ class BackupSimpleDesignTest extends TestCase
         DatabaseBackup::create();
         $this->actingAs($admin)->get('/backup')->assertOk()
             ->assertDontSee('class="sb-nav')
+            ->assertDontSee('bkp-title')
+            ->assertSee('bkp-check-row')
+            ->assertSee('position:sticky', false)
             ->assertSee('Dashboard');
     }
 }

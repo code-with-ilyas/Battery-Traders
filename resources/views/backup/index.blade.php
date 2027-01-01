@@ -3,26 +3,26 @@
 @section('content')
 <style>
   .bkp-page{max-width:1500px;margin:0 auto}
-  .bkp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .bkp-top{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:10px}
   .bkp-back{display:inline-flex;align-items:center;gap:6px;background:#0b2a4a;color:#fff;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;text-decoration:none}
   .bkp-back:hover{background:#123a63;color:#fff}
-  .bkp-title{font-size:26px;font-weight:900;color:#0b2a4a;line-height:1.15;margin:0}
   .bkp-layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
-  .bkp-left{background:linear-gradient(160deg,#073763,#0b4a5e 60%,#065f46);border-radius:20px;padding:22px;color:#fff;box-shadow:0 14px 30px rgba(7,31,77,.18);overflow:hidden}
+  .bkp-left{position:sticky;top:16px;background:linear-gradient(160deg,#073763,#0b4a5e 60%,#065f46);border-radius:20px;padding:18px;color:#fff;box-shadow:0 14px 30px rgba(7,31,77,.18);overflow:hidden;max-height:calc(100dvh - 32px)}
   .bkp-left h3{font-size:22px;font-weight:900;margin:0 0 2px}
-  .bkp-left .bkp-tag{color:#a7f3d0;font-size:13px;margin-bottom:16px}
+  .bkp-left .bkp-tag{color:#a7f3d0;font-size:13px;margin-bottom:12px}
   .bkp-big-btn{display:block;width:100%;background:linear-gradient(135deg,#10b981,#059669);border:0;border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;font-weight:900;letter-spacing:.02em;cursor:pointer;text-align:center;box-shadow:0 8px 18px rgba(5,150,105,.35)}
   .bkp-big-btn:hover{background:#059669}
-  .bkp-sec{margin-top:18px}
+  .bkp-sec{margin-top:14px}
   .bkp-sec h4{font-size:16px;font-weight:900;margin:0 0 4px}
   .bkp-sec p{color:#dbeafe;font-size:14px;margin:0}
   .bkp-sec .bkp-on{color:#5eead4;font-weight:800}
-  .bkp-gmail-input{width:100%;margin-top:10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:10px 12px;font-size:14px}
+  .bkp-gmail-input{width:100%;margin-top:8px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:9px 12px;font-size:14px;box-sizing:border-box}
   .bkp-gmail-input::placeholder{color:#bfdbfe}
-  .bkp-check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-top:12px;color:#fff}
+  .bkp-check-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+  .bkp-check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
   .bkp-check input{width:18px;height:18px;accent-color:#10b981}
-  .bkp-save-btn{margin-top:14px;background:#fff;color:#0b2a4a;border:0;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:900;cursor:pointer}
-  .bkp-warn{background:rgba(254,243,199,.16);border:1px solid #fde68a;color:#fde68a;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:14px}
+  .bkp-save-btn{background:#fff;color:#0b2a4a;border:0;border-radius:10px;padding:8px 20px;font-size:14px;font-weight:900;cursor:pointer;flex-shrink:0}
+  .bkp-warn{background:rgba(254,243,199,.16);border:1px solid #fde68a;color:#fde68a;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;margin-top:12px}
   .bkp-right{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(7,31,77,.06);overflow-x:auto}
   .bkp-right h3{font-size:20px;font-weight:900;color:#0b2a4a;margin:0 0 14px}
   .bkp-table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
@@ -46,10 +46,10 @@
   .bkp-alert-ok{border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46}
   .bkp-alert-err{border:1px solid #fecaca;background:#fef2f2;color:#991b1b}
   .bkp-restore{color:#92400e;font-size:13px;margin-top:16px}
-  @media (max-width:900px){.bkp-layout{grid-template-columns:1fr}.bkp-row{flex-direction:column;align-items:flex-start}}
+  @media (max-width:900px){.bkp-layout{grid-template-columns:1fr}.bkp-left{position:static;max-height:none}.bkp-row{flex-direction:column;align-items:flex-start}}
 </style>
 <div class="bkp-page">
-  <div class="bkp-top"><h2 class="bkp-title">Backup</h2><a href="{{ route('dashboard') }}" class="bkp-back">&larr; Dashboard</a></div>
+  <div class="bkp-top"><a href="{{ route('dashboard') }}" class="bkp-back">&larr; Dashboard</a></div>
 
   @if(session('success'))<p class="bkp-alert bkp-alert-ok">{{ session('success') }}</p>@endif
   @if(session('error'))<p class="bkp-alert bkp-alert-err">{{ session('error') }}</p>@endif
@@ -74,10 +74,12 @@
         <form method="POST" action="{{ route('backup.settings') }}">
           @csrf @method('PUT')
           <input type="email" name="backup_email" value="{{ $backupEmail }}" placeholder="admin@gmail.com" class="bkp-gmail-input">
-          <label class="bkp-check">
-            <input type="checkbox" name="backup_email_enabled" value="1" @checked($backupEmailEnabled)> Email bhejna ON
-          </label>
-          <button type="submit" class="bkp-save-btn">Save</button>
+          <div class="bkp-check-row">
+            <label class="bkp-check">
+              <input type="checkbox" name="backup_email_enabled" value="1" @checked($backupEmailEnabled)> Email bhejna ON
+            </label>
+            <button type="submit" class="bkp-save-btn">Save</button>
+          </div>
         </form>
         @unless($mailConfigured)
           <p class="bkp-warn">Gmail bhejne ki setting abhi server par set nahi hai — backup abhi sirf system mein banega.</p>
