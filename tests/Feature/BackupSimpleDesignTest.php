@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Setting;
+use App\Models\User;
+use App\Support\DatabaseBackup;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class BackupSimpleDesignTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+        File::deleteDirectory(DatabaseBackup::directory());
+    }
+
+    protected function tearDown(): void
+    {
+        File::deleteDirectory(DatabaseBackup::directory());
+        parent::tearDown();
+    }
+
+    public function test_backup_page_simple_design_with_gmail_button_and_auto_meaning(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        Setting::set('backup_email', 'shaamkhan547@gmail.com', 'backup');
+        Setting::set('backup_email_enabled', '1', 'backup');
+
+        $this->actingAs($admin)->get('/backup')->assertOk()
+            ->assertSee('BACKUP BANAYEN')
+            ->assertSee('GMAIL PAR BHEJEN')
+            ->assertSee('Auto Backup')
+            ->assertSee('khud banega')
+            ->assertSee('shaamkhan547@gmail.com')
+            ->assertSee('Purani Backups');
+    }
+
+    public function test_backup_list_shows_gmail_status(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        $name = DatabaseBackup::create();
+        Setting::set('backup_emailed_files', json_encode([$name]), 'backup');
+
+        $this->actingAs($admin)->get('/backup')->assertOk()
+            ->assertSee('Gmail par gaya')
+            ->assertDontSee('Sirf system mein');
+    }
+}

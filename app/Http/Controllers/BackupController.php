@@ -34,6 +34,7 @@ class BackupController extends Controller
             'backupEmailEnabled' => Setting::get('backup_email_enabled', '0') === '1',
             'mailConfigured' => config('mail.default') !== 'log',
             'dailyTime' => config('backup.daily_time', '23:30'),
+            'emailedFiles' => json_decode((string) Setting::get('backup_emailed_files', '[]'), true) ?: [],
         ]);
     }
 
@@ -56,7 +57,10 @@ class BackupController extends Controller
                             ->attach(DatabaseBackup::pathFor($name));
                     }
                 );
-                $message .= " — email bhi bhej diya ({$email}).";
+                $emailed = json_decode((string) Setting::get('backup_emailed_files', '[]'), true) ?: [];
+                $emailed[] = $name;
+                Setting::set('backup_emailed_files', json_encode(array_values(array_unique(array_slice($emailed, -50)))), 'backup');
+                $message .= " — Gmail par bhi bhej diya ({$email}).";
             } catch (\Throwable) {
                 $message .= ' — lekin email nahi gaya, mail settings check karen.';
             }
