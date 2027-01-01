@@ -362,6 +362,15 @@
         <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="nav-link"><span class="sb-letter">L</span> Logout</button></form>
       </div>
     </nav>
+    <script>
+    // Sidebar jis link par click ho, naya page khulne par wahi position par rukay
+    (function(){var nav=document.querySelector('.sb-nav');if(!nav)return;var key='sanan-sidebar-scroll';
+    try{var saved=sessionStorage.getItem(key);if(saved!==null){nav.scrollTop=parseInt(saved,10)||0;}
+    else{var active=nav.querySelector('.nav-link.active');if(active){nav.scrollTop=Math.max(0,active.offsetTop-nav.clientHeight/2);}}}catch(e){}
+    var save=function(){try{sessionStorage.setItem(key,String(nav.scrollTop));}catch(e){}};
+    nav.addEventListener('scroll',save,{passive:true});
+    nav.addEventListener('click',function(e){if(e.target.closest('a,button'))save();});})();
+    </script>
   </aside>
   @endunless
   <div class="min-w-0 flex-1 {{ $hideSidebar ? '' : 'lg:pl-64' }}">
