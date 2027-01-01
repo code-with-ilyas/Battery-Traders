@@ -69,9 +69,9 @@
     <div class="bkp-card">
       <div class="bkp-card-head">Last Backup</div>
       <div class="bkp-card-body">
-        @if(!empty($backups))
-          <p class="bkp-note">{{ date('d-m-Y', $backups[0]['modified']) }} &bull; {{ date('g:i A', $backups[0]['modified']) }} &bull; {{ $backups[0]['size'] >= 1048576 ? number_format($backups[0]['size'] / 1048576, 1).' MB' : number_format($backups[0]['size'] / 1024, 1).' KB' }}</p>
-          <a href="{{ route('backup.download', $backups[0]['name']) }}" class="bkp-btn bkp-btn-navy">Download</a>
+        @if(!empty($lastBackup))
+          <p class="bkp-note">{{ date('d-m-Y', $lastBackup['modified']) }} &bull; {{ date('g:i A', $lastBackup['modified']) }} &bull; {{ $lastBackup['size'] >= 1048576 ? number_format($lastBackup['size'] / 1048576, 1).' MB' : number_format($lastBackup['size'] / 1024, 1).' KB' }}</p>
+          <a href="{{ route('backup.download', $lastBackup['name']) }}" class="bkp-btn bkp-btn-navy">Download</a>
         @else
           <p class="bkp-note">Abhi koi backup nahi hai — pehla backup banayen.</p>
         @endif

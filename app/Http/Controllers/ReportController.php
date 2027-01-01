@@ -24,7 +24,7 @@ class ReportController extends Controller
  ];
  public function index(Request $request): View
  {
-  $type=array_key_exists($request->type,self::TYPES)?$request->type:'sales';
+  $type=array_key_exists((string)$request->type,self::TYPES)?(string)$request->type:'sales';
   $from=$request->filled('from')?Carbon::parse($request->from):today()->startOfMonth();
   $to=$request->filled('to')?Carbon::parse($request->to):today();
   if($to->lt($from)) [$from,$to]=[$to,$from];
@@ -98,7 +98,7 @@ class ReportController extends Controller
  // download hogi, wahi date/search/filter jo page par laga hai.
  public function download(Request $request): StreamedResponse
  {
-  $type=array_key_exists($request->type,self::TYPES)?$request->type:'sales';
+  $type=array_key_exists((string)$request->type,self::TYPES)?(string)$request->type:'sales';
   $from=$request->filled('from')?Carbon::parse($request->from):today()->startOfMonth();
   $to=$request->filled('to')?Carbon::parse($request->to):today();
   if($to->lt($from)) [$from,$to]=[$to,$from];

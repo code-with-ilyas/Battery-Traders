@@ -107,7 +107,7 @@ class DatabaseBackup
         if ($driver === 'mysql') {
             $sql .= "SET FOREIGN_KEY_CHECKS=0;\n\n";
             $tables = collect($connection->select('SHOW TABLES'))
-                ->map(fn ($row) => array_values((array) $row)[0]);
+                ->map(fn ($row) => array_values((array) $row)[0] ?? null)->filter();
         } elseif ($driver === 'sqlite') {
             $sql .= "PRAGMA foreign_keys=OFF;\n\n";
             $tables = collect($connection->select(
