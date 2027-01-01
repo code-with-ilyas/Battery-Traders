@@ -33,7 +33,7 @@ class NullOffsetSafetyTest extends TestCase
         $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
 
         $this->actingAs($admin)->get('/backup')->assertOk()
-            ->assertSee('Last Backup')
+            ->assertSee('Purani Backups')
             ->assertSee('Abhi koi backup nahi hai');
     }
 

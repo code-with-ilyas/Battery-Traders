@@ -3,142 +3,115 @@
 @section('content')
 <style>
   .bkp-page{max-width:1180px;margin:0 auto}
-  .bkp-title{font-size:30px;font-weight:900;color:#0b2a4a;line-height:1.15}
-  .bkp-sub{color:#64748b;font-size:14px;margin:4px 0 18px}
-  .bkp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-  .bkp-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(7,31,77,.06);margin-bottom:16px}
-  .bkp-grid .bkp-card{margin-bottom:0}
-  .bkp-card-head{background:#0b2a4a;color:#fff;font-weight:800;font-size:15px;padding:12px 18px}
-  .bkp-card-body{padding:16px 18px}
-  .bkp-note{color:#64748b;font-size:13px;margin-bottom:14px}
-  .bkp-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 26px;font-size:14px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-  .bkp-btn-emerald{background:#059669;border-color:#059669;color:#fff}
-  .bkp-btn-emerald:hover{background:#047857;color:#fff}
-  .bkp-btn-navy{background:#0b2a4a;border-color:#0b2a4a;color:#fff;min-width:190px}
-  .bkp-btn-navy:hover{background:#123a63;color:#fff}
-  .bkp-btn-sm{padding:7px 16px;font-size:13px;border-radius:9px}
-  .bkp-btn-red{background:#dc2626;border-color:#dc2626;color:#fff}
-  .bkp-btn-red:hover{background:#b91c1c;color:#fff}
-  .bkp-email-row{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
-  .bkp-email-row label{flex:1;min-width:240px;font-weight:800;color:#0b2a4a;font-size:14px}
-  .bkp-email-row .form-input{width:100%;margin-top:8px;border-radius:10px;padding:11px 14px}
-  .bkp-check{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#0b2a4a;margin-top:14px}
-  .bkp-check input{width:18px;height:18px;accent-color:#059669}
-  .bkp-table{width:100%;border-collapse:collapse;font-size:14px}
-  .bkp-table thead th{background:#0b2a4a;color:#fff;text-align:left;padding:11px 14px;font-weight:800;white-space:nowrap}
-  .bkp-table thead th:first-child{border-radius:10px 0 0 10px}
-  .bkp-table thead th:last-child{border-radius:0 10px 10px 0;text-align:right}
-  .bkp-table tbody td{padding:11px 14px;border-bottom:1px solid #eef2f7;color:#334155}
-  .bkp-table tbody tr:nth-child(even){background:#f4f8fc}
-  .bkp-table tbody td:last-child{text-align:right;white-space:nowrap}
-  .bkp-restore{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px 18px;color:#92400e;font-size:14px}
-  .bkp-restore strong{display:block;margin-bottom:4px}
+  .bkp-title{font-size:30px;font-weight:900;color:#0b2a4a;line-height:1.15;margin-bottom:18px}
+  .bkp-layout{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+  .bkp-left{background:linear-gradient(160deg,#073763,#0b4a5e 60%,#065f46);border-radius:22px;padding:30px;color:#fff;box-shadow:0 14px 30px rgba(7,31,77,.18)}
+  .bkp-left h3{font-size:26px;font-weight:900;margin:0 0 4px}
+  .bkp-left .bkp-tag{color:#a7f3d0;font-size:14px;margin-bottom:24px}
+  .bkp-big-btn{display:block;width:100%;background:#10b981;border:0;border-radius:16px;padding:18px 14px;color:#fff;font-size:19px;font-weight:900;line-height:1.35;cursor:pointer;text-align:center}
+  .bkp-big-btn:hover{background:#059669}
+  .bkp-sec{margin-top:28px}
+  .bkp-sec h4{font-size:16px;font-weight:900;margin:0 0 4px}
+  .bkp-sec p{color:#dbeafe;font-size:14px;margin:0}
+  .bkp-sec .bkp-on{color:#5eead4;font-weight:800}
+  .bkp-gmail-input{width:100%;margin-top:10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:10px 12px;font-size:14px}
+  .bkp-gmail-input::placeholder{color:#bfdbfe}
+  .bkp-check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-top:12px;color:#fff}
+  .bkp-check input{width:18px;height:18px;accent-color:#10b981}
+  .bkp-save-btn{margin-top:14px;background:#fff;color:#0b2a4a;border:0;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:900;cursor:pointer}
+  .bkp-warn{background:rgba(254,243,199,.16);border:1px solid #fde68a;color:#fde68a;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:14px}
+  .bkp-right{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:28px;box-shadow:0 8px 22px rgba(7,31,77,.06)}
+  .bkp-right h3{font-size:24px;font-weight:900;color:#0b2a4a;margin:0 0 20px}
+  .bkp-row{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;margin-bottom:14px}
+  .bkp-row .bkp-when{font-weight:900;color:#0b2a4a;font-size:15px}
+  .bkp-row .bkp-meta{font-size:13px;margin-top:2px}
+  .bkp-meta .bkp-gmail-ok{color:#059669;font-weight:800}
+  .bkp-meta .bkp-gmail-no{color:#b45309;font-weight:800}
+  .bkp-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .bkp-dl{background:#0b2a4a;color:#fff;border-radius:9px;padding:9px 22px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+  .bkp-dl:hover{background:#123a63;color:#fff}
+  .bkp-del{background:#dc2626;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:800;cursor:pointer}
+  .bkp-empty{color:#64748b;font-size:14px}
   .bkp-alert{border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;margin-bottom:16px}
   .bkp-alert-ok{border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46}
   .bkp-alert-err{border:1px solid #fecaca;background:#fef2f2;color:#991b1b}
-  .bkp-alert-warn{border:1px solid #fde68a;background:#fffbeb;color:#92400e}
-  @media (max-width:900px){.bkp-grid{grid-template-columns:1fr}.bkp-btn-navy{min-width:0}}
+  .bkp-restore{color:#92400e;font-size:13px;margin-top:16px}
+  @media (max-width:900px){.bkp-layout{grid-template-columns:1fr}.bkp-row{flex-direction:column;align-items:flex-start}}
 </style>
 <div class="bkp-page">
   <h2 class="bkp-title">Backup</h2>
-  <p class="bkp-sub">Database backup — one click, daily auto, Gmail par bhi</p>
 
   @if(session('success'))<p class="bkp-alert bkp-alert-ok">{{ session('success') }}</p>@endif
   @if(session('error'))<p class="bkp-alert bkp-alert-err">{{ session('error') }}</p>@endif
 
-  <div class="bkp-grid">
-    <div class="bkp-card">
-      <div class="bkp-card-head">Abhi Backup Banayen</div>
-      <div class="bkp-card-body">
-        <p class="bkp-note">Poori database ki SQL file banegi — data kharab ho jaye to isi file se wapas aa sakta hai.</p>
-        <form method="POST" action="{{ route('backup.store') }}">
-          @csrf
-          <button type="submit" class="bkp-btn bkp-btn-emerald">Backup Banayen</button>
-        </form>
-      </div>
-    </div>
+  <div class="bkp-layout">
+    <div class="bkp-left">
+      <h3>Backup</h3>
+      <p class="bkp-tag">Data safe rakhen</p>
 
-    <div class="bkp-card">
-      <div class="bkp-card-head">Daily Auto Backup</div>
-      <div class="bkp-card-body">
-        <p class="bkp-note">Raat {{ $dailyTime }} &bull; Aakhri {{ $keep }} backups rakhi jati hain</p>
-        <span class="bkp-btn bkp-btn-navy">ON</span>
-      </div>
-    </div>
-
-    <div class="bkp-card">
-      <div class="bkp-card-head">Last Backup</div>
-      <div class="bkp-card-body">
-        @if(!empty($lastBackup))
-          <p class="bkp-note">{{ date('d-m-Y', $lastBackup['modified']) }} &bull; {{ date('g:i A', $lastBackup['modified']) }} &bull; {{ $lastBackup['size'] >= 1048576 ? number_format($lastBackup['size'] / 1048576, 1).' MB' : number_format($lastBackup['size'] / 1024, 1).' KB' }}</p>
-          <a href="{{ route('backup.download', $lastBackup['name']) }}" class="bkp-btn bkp-btn-navy">Download</a>
-        @else
-          <p class="bkp-note">Abhi koi backup nahi hai — pehla backup banayen.</p>
-        @endif
-      </div>
-    </div>
-  </div>
-
-  <div class="bkp-card">
-    <div class="bkp-card-head">Backup Email Settings</div>
-    <div class="bkp-card-body">
-      <p class="bkp-note">Admin ki personal Gmail yahan likhen aur tick on karen — phir har backup us email par bhi jayega. Email tabhi jayegi jab server ki mail settings (.env mein MAIL_ wali lines, Gmail App Password ke saath) set hongi; warna backup sirf yahan save/download hoga. Password yahan kabhi na likhen.</p>
-      @unless($mailConfigured)
-        <p class="bkp-alert bkp-alert-warn">Mail settings abhi set nahi hain (MAIL_MAILER=log hai) — email abhi nahi jayegi, backup local hi banega.</p>
-      @endunless
-      <form method="POST" action="{{ route('backup.settings') }}">
-        @csrf @method('PUT')
-        <div class="bkp-email-row">
-          <label>Backup Email (admin ki Gmail)
-            <input type="email" name="backup_email" value="{{ $backupEmail }}" placeholder="admin@gmail.com" class="form-input">
-          </label>
-          <button type="submit" class="bkp-btn bkp-btn-navy">Save Settings</button>
-        </div>
-        <label class="bkp-check">
-          <input type="checkbox" name="backup_email_enabled" value="1" @checked($backupEmailEnabled)> Email par bhejen — daily backup Gmail par jayega
-        </label>
+      <form method="POST" action="{{ route('backup.store') }}">
+        @csrf
+        <button type="submit" class="bkp-big-btn">BACKUP BANAYEN<br>+ GMAIL PAR BHEJEN</button>
       </form>
-    </div>
-  </div>
 
-  <div class="bkp-card">
-    <div class="bkp-card-head">Purani Backups</div>
-    <div class="bkp-card-body">
+      <div class="bkp-sec">
+        <h4>Auto Backup</h4>
+        <p>Roz raat {{ date('g:i A', strtotime($dailyTime)) }} khud banega — button dabane ki zaroorat nahi. <span class="bkp-on">ON &#10003;</span></p>
+      </div>
+
+      <div class="bkp-sec">
+        <h4>Gmail</h4>
+        <form method="POST" action="{{ route('backup.settings') }}">
+          @csrf @method('PUT')
+          <input type="email" name="backup_email" value="{{ $backupEmail }}" placeholder="admin@gmail.com" class="bkp-gmail-input">
+          <label class="bkp-check">
+            <input type="checkbox" name="backup_email_enabled" value="1" @checked($backupEmailEnabled)> Email bhejna ON
+          </label>
+          <button type="submit" class="bkp-save-btn">Save</button>
+        </form>
+        @unless($mailConfigured)
+          <p class="bkp-warn">Gmail bhejne ki setting abhi server par set nahi hai — backup abhi sirf system mein banega.</p>
+        @endunless
+      </div>
+
+      <div class="bkp-sec">
+        <h4>Aakhri {{ $keep }} backups</h4>
+        <p>system mein rakhi jati hain</p>
+      </div>
+    </div>
+
+    <div class="bkp-right">
+      <h3>Purani Backups</h3>
       @if($backups->isEmpty())
-        <p class="bkp-note" style="margin-bottom:0">Abhi koi backup nahi hai — upar wala button dabakar pehla backup banayen.</p>
+        <p class="bkp-empty">Abhi koi backup nahi hai — left wala button dabakar pehla backup banayen.</p>
       @else
-        <div style="overflow-x:auto">
-        <table class="bkp-table">
-          <thead><tr>
-            <th>S.No</th><th>Backup File</th><th>Date / Time</th><th>Size</th><th>Action</th>
-          </tr></thead>
-          <tbody>
-          @foreach($backups as $backup)
-            <tr>
-              <td>{{ $backups->firstItem() + $loop->index }}</td>
-              <td style="font-weight:700;color:#0b2a4a">{{ $backup['name'] }}</td>
-              <td>{{ date('d-m-Y', $backup['modified']) }} &nbsp; {{ date('g:i A', $backup['modified']) }}</td>
-              <td style="font-weight:800;color:#0b2a4a">{{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}</td>
-              <td>
-                <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-btn bkp-btn-emerald bkp-btn-sm">Download</a>
-                <form method="POST" action="{{ route('backup.destroy', $backup['name']) }}" style="display:inline" onsubmit="return confirm('Ye backup delete kar den?')">
-                  @csrf @method('DELETE')
-                  <button type="submit" class="bkp-btn bkp-btn-red bkp-btn-sm">Delete</button>
-                </form>
-              </td>
-            </tr>
-          @endforeach
-          </tbody>
-        </table>
-        </div>
-        <div style="padding-top:12px">{{ $backups->links() }}</div>
+        @foreach($backups as $backup)
+          <div class="bkp-row">
+            <div>
+              <div class="bkp-when">{{ date('d-m-Y', $backup['modified']) }} &nbsp; {{ date('g:i A', $backup['modified']) }}</div>
+              <div class="bkp-meta">
+                {{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}
+                &bull;
+                @if(in_array($backup['name'], $emailedFiles ?? [], true))
+                  <span class="bkp-gmail-ok">Gmail par gaya</span>
+                @else
+                  <span class="bkp-gmail-no">Sirf system mein</span>
+                @endif
+              </div>
+            </div>
+            <div class="bkp-actions">
+              <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-dl">Download</a>
+              <form method="POST" action="{{ route('backup.destroy', $backup['name']) }}" onsubmit="return confirm('Ye backup delete kar den?')">
+                @csrf @method('DELETE')
+                <button type="submit" class="bkp-del">Delete</button>
+              </form>
+            </div>
+          </div>
+        @endforeach
+        <div style="padding-top:4px">{{ $backups->links() }}</div>
       @endif
+      <p class="bkp-restore"><strong>Restore:</strong> pehle current data ka backup le len, phir SQL file phpMyAdmin mein Import karen.</p>
     </div>
-  </div>
-
-  <div class="bkp-restore">
-    <strong>Restore hidayat:</strong>
-    Pehle current database ka bhi backup le len, phir download ki hui SQL file phpMyAdmin mein Import karen. Galat file import karne se live data ur sakta hai, is liye restore yahan ek click par nahi diya gaya.
   </div>
 </div>
 @endsection

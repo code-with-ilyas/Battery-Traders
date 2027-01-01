@@ -31,6 +31,9 @@ class DailyBackupCommand extends Command
                             ->attach(DatabaseBackup::pathFor($name));
                     }
                 );
+                $emailed = json_decode((string) Setting::get('backup_emailed_files', '[]'), true) ?: [];
+                $emailed[] = $name;
+                Setting::set('backup_emailed_files', json_encode(array_values(array_unique(array_slice($emailed, -50)))), 'backup');
                 $this->info("Backup email bhej diya: {$email}");
             } catch (\Throwable $e) {
                 $this->warn('Backup email nahi gaya: '.$e->getMessage());
@@ -40,3 +43,4 @@ class DailyBackupCommand extends Command
         return self::SUCCESS;
     }
 }
+
