@@ -15,7 +15,7 @@ class Setting extends Model
 
         // Row maujood hai lekin value khaali/null hai to khaali hi rahegi —
         // default sirf tab jab row bani hi nahi. Empty means empty.
-        return array_key_exists($key, $all) ? ($all[$key] ?? '') : $default;
+        return is_array($all) && array_key_exists($key, $all) ? ($all[$key] ?? '') : $default;
     }
 
     public static function set(string $key, mixed $value, string $group = 'general'): void

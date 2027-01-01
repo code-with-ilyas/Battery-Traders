@@ -20,9 +20,12 @@ class BackupController extends Controller
     {
         $this->authorizeBackup($request);
 
+        $allBackups = collect(DatabaseBackup::list());
+
         return view('backup.index', [
-            'backups' => (function () use ($request) {
-                $all = collect(DatabaseBackup::list());
+            'lastBackup' => $allBackups->first(),
+            'backups' => (function () use ($request, $allBackups) {
+                $all = $allBackups;
                 $page = max(1, (int) $request->page);
                 return new \Illuminate\Pagination\LengthAwarePaginator($all->forPage($page, 100), $all->count(), 100, $page, ['path' => $request->url(), 'query' => $request->query()]);
             })(),
