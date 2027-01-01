@@ -2,15 +2,18 @@
 @section('title', 'Backup')
 @section('content')
 <style>
-  .bkp-page{max-width:1180px;margin:0 auto}
-  .bkp-title{font-size:30px;font-weight:900;color:#0b2a4a;line-height:1.15;margin-bottom:18px}
-  .bkp-layout{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
-  .bkp-left{background:linear-gradient(160deg,#073763,#0b4a5e 60%,#065f46);border-radius:22px;padding:30px;color:#fff;box-shadow:0 14px 30px rgba(7,31,77,.18)}
-  .bkp-left h3{font-size:26px;font-weight:900;margin:0 0 4px}
-  .bkp-left .bkp-tag{color:#a7f3d0;font-size:14px;margin-bottom:24px}
-  .bkp-big-btn{display:block;width:100%;background:#10b981;border:0;border-radius:16px;padding:18px 14px;color:#fff;font-size:19px;font-weight:900;line-height:1.35;cursor:pointer;text-align:center}
+  .bkp-page{max-width:1500px;margin:0 auto}
+  .bkp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .bkp-back{display:inline-flex;align-items:center;gap:6px;background:#0b2a4a;color:#fff;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;text-decoration:none}
+  .bkp-back:hover{background:#123a63;color:#fff}
+  .bkp-title{font-size:26px;font-weight:900;color:#0b2a4a;line-height:1.15;margin:0}
+  .bkp-layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+  .bkp-left{background:linear-gradient(160deg,#073763,#0b4a5e 60%,#065f46);border-radius:20px;padding:22px;color:#fff;box-shadow:0 14px 30px rgba(7,31,77,.18);overflow:hidden}
+  .bkp-left h3{font-size:22px;font-weight:900;margin:0 0 2px}
+  .bkp-left .bkp-tag{color:#a7f3d0;font-size:13px;margin-bottom:16px}
+  .bkp-big-btn{display:block;width:100%;background:linear-gradient(135deg,#10b981,#059669);border:0;border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;font-weight:900;letter-spacing:.02em;cursor:pointer;text-align:center;box-shadow:0 8px 18px rgba(5,150,105,.35)}
   .bkp-big-btn:hover{background:#059669}
-  .bkp-sec{margin-top:28px}
+  .bkp-sec{margin-top:18px}
   .bkp-sec h4{font-size:16px;font-weight:900;margin:0 0 4px}
   .bkp-sec p{color:#dbeafe;font-size:14px;margin:0}
   .bkp-sec .bkp-on{color:#5eead4;font-weight:800}
@@ -20,8 +23,15 @@
   .bkp-check input{width:18px;height:18px;accent-color:#10b981}
   .bkp-save-btn{margin-top:14px;background:#fff;color:#0b2a4a;border:0;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:900;cursor:pointer}
   .bkp-warn{background:rgba(254,243,199,.16);border:1px solid #fde68a;color:#fde68a;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:14px}
-  .bkp-right{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:28px;box-shadow:0 8px 22px rgba(7,31,77,.06)}
-  .bkp-right h3{font-size:24px;font-weight:900;color:#0b2a4a;margin:0 0 20px}
+  .bkp-right{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(7,31,77,.06);overflow-x:auto}
+  .bkp-right h3{font-size:20px;font-weight:900;color:#0b2a4a;margin:0 0 14px}
+  .bkp-table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
+  .bkp-table th{background:#0b2a4a;color:#fff;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:10px 14px}
+  .bkp-table th:first-child{border-radius:12px 0 0 0}.bkp-table th:last-child{border-radius:0 12px 0 0;text-align:right}
+  .bkp-table td{padding:9px 14px;border-bottom:1px solid #e2e8f0;font-size:14px;color:#0b2a4a;vertical-align:middle}
+  .bkp-table tbody tr:nth-child(even){background:#f8fafc}
+  .bkp-sno{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:#ecfdf5;color:#059669;font-weight:900;font-size:13px}
+  .bkp-table td.bkp-act{text-align:right;white-space:nowrap}
   .bkp-row{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;margin-bottom:14px}
   .bkp-row .bkp-when{font-weight:900;color:#0b2a4a;font-size:15px}
   .bkp-row .bkp-meta{font-size:13px;margin-top:2px}
@@ -39,7 +49,7 @@
   @media (max-width:900px){.bkp-layout{grid-template-columns:1fr}.bkp-row{flex-direction:column;align-items:flex-start}}
 </style>
 <div class="bkp-page">
-  <h2 class="bkp-title">Backup</h2>
+  <div class="bkp-top"><h2 class="bkp-title">Backup</h2><a href="{{ route('dashboard') }}" class="bkp-back">&larr; Dashboard</a></div>
 
   @if(session('success'))<p class="bkp-alert bkp-alert-ok">{{ session('success') }}</p>@endif
   @if(session('error'))<p class="bkp-alert bkp-alert-err">{{ session('error') }}</p>@endif
@@ -51,7 +61,7 @@
 
       <form method="POST" action="{{ route('backup.store') }}">
         @csrf
-        <button type="submit" class="bkp-big-btn">BACKUP BANAYEN<br>+ GMAIL PAR BHEJEN</button>
+        <button type="submit" class="bkp-big-btn">Backup Banayen + Gmail Par Bhejen</button>
       </form>
 
       <div class="bkp-sec">
@@ -85,30 +95,37 @@
       @if($backups->isEmpty())
         <p class="bkp-empty">Abhi koi backup nahi hai — left wala button dabakar pehla backup banayen.</p>
       @else
-        @foreach($backups as $backup)
-          <div class="bkp-row">
-            <div>
-              <div class="bkp-when">{{ date('d-m-Y', $backup['modified']) }} &nbsp; {{ date('g:i A', $backup['modified']) }}</div>
-              <div class="bkp-meta">
-                {{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}
-                &bull;
-                @if(in_array($backup['name'], $emailedFiles ?? [], true))
-                  <span class="bkp-gmail-ok">Gmail par gaya</span>
-                @else
-                  <span class="bkp-gmail-no">Sirf system mein</span>
-                @endif
-              </div>
-            </div>
-            <div class="bkp-actions">
-              <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-dl">Download</a>
-              <form method="POST" action="{{ route('backup.destroy', $backup['name']) }}" onsubmit="return confirm('Ye backup delete kar den?')">
-                @csrf @method('DELETE')
-                <button type="submit" class="bkp-del">Delete</button>
-              </form>
-            </div>
-          </div>
-        @endforeach
-        <div style="padding-top:4px">{{ $backups->links() }}</div>
+        <table class="bkp-table">
+          <thead>
+            <tr><th>S.No</th><th>Date / Time</th><th>Size</th><th>Gmail Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            @foreach($backups as $backup)
+              <tr>
+                <td><span class="bkp-sno">{{ ($backups->currentPage() - 1) * $backups->perPage() + $loop->iteration }}</span></td>
+                <td><strong>{{ date('d-m-Y', $backup['modified']) }}</strong> &nbsp; {{ date('g:i A', $backup['modified']) }}</td>
+                <td>{{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}</td>
+                <td>
+                  @if(in_array($backup['name'], $emailedFiles ?? [], true))
+                    <span class="bkp-meta"><span class="bkp-gmail-ok">Gmail par gaya</span></span>
+                  @else
+                    <span class="bkp-meta"><span class="bkp-gmail-no">Sirf system mein</span></span>
+                  @endif
+                </td>
+                <td class="bkp-act">
+                  <span class="bkp-actions" style="display:inline-flex">
+                    <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-dl">Download</a>
+                    <form method="POST" action="{{ route('backup.destroy', $backup['name']) }}" onsubmit="return confirm('Ye backup delete kar den?')" style="display:inline">
+                      @csrf @method('DELETE')
+                      <button type="submit" class="bkp-del">Delete</button>
+                    </form>
+                  </span>
+                </td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
+        <div style="padding-top:12px">{{ $backups->links() }}</div>
       @endif
       <p class="bkp-restore"><strong>Restore:</strong> pehle current data ka backup le len, phir SQL file phpMyAdmin mein Import karen.</p>
     </div>

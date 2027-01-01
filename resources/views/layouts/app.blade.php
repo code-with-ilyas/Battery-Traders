@@ -296,7 +296,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
 <div class="flex min-h-screen">
-  @php $hideSidebar = request()->routeIs('sales.create','customers.show','customer-ledger.index'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
+  @php $hideSidebar = request()->routeIs('sales.create','customers.show','customer-ledger.index','backup.index'); $initials = collect(explode(' ', trim(auth()->user()->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->join(''); @endphp
   @unless($hideSidebar)
   <aside class="sb fixed inset-y-0 left-0 z-30 hidden w-64 flex-col lg:flex">
     <div class="sb-brand">

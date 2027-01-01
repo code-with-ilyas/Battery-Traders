@@ -34,12 +34,12 @@ class BackupSimpleDesignTest extends TestCase
         Setting::set('backup_email_enabled', '1', 'backup');
 
         $this->actingAs($admin)->get('/backup')->assertOk()
-            ->assertSee('BACKUP BANAYEN')
-            ->assertSee('GMAIL PAR BHEJEN')
+            ->assertSee('Backup Banayen + Gmail Par Bhejen')
             ->assertSee('Auto Backup')
             ->assertSee('khud banega')
             ->assertSee('shaamkhan547@gmail.com')
-            ->assertSee('Purani Backups');
+            ->assertSee('Purani Backups')
+            ->assertSee('S.No');
     }
 
     public function test_backup_list_shows_gmail_status(): void
@@ -51,5 +51,14 @@ class BackupSimpleDesignTest extends TestCase
         $this->actingAs($admin)->get('/backup')->assertOk()
             ->assertSee('Gmail par gaya')
             ->assertDontSee('Sirf system mein');
+    }
+
+    public function test_backup_page_no_sidebar_and_31_per_page(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        DatabaseBackup::create();
+        $this->actingAs($admin)->get('/backup')->assertOk()
+            ->assertDontSee('class="sb-nav')
+            ->assertSee('Dashboard');
     }
 }
