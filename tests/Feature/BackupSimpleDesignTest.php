@@ -67,4 +67,22 @@ class BackupSimpleDesignTest extends TestCase
             ->assertDontSee('bkp-warn')
             ->assertDontSee('Gmail bhejne ki setting');
     }
+
+    public function test_backup_file_name_sanan_and_date_time_separate(): void
+    {
+        $admin = User::where('email', 'admin@sananbattery.local')->firstOrFail();
+        $name = DatabaseBackup::create();
+
+        $this->assertStringStartsWith('sanan-battery-traders-backup-', $name);
+        $this->assertStringEndsWith('.sql', $name);
+        $this->assertNotNull(DatabaseBackup::pathFor($name));
+        // Purani backup- wali file bhi download ho sakay.
+        File::put(DatabaseBackup::directory().'/backup-2026-01-01_120000.sql', '-- old');
+        $this->assertNotNull(DatabaseBackup::pathFor('backup-2026-01-01_120000.sql'));
+
+        $this->actingAs($admin)->get('/backup')->assertOk()
+            ->assertSee('<th>Date</th>', false)
+            ->assertSee('<th>Time</th>', false)
+            ->assertDontSee('Date / Time');
+    }
 }

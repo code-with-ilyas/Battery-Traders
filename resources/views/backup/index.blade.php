@@ -94,13 +94,14 @@
       @else
         <table class="bkp-table">
           <thead>
-            <tr><th>S.No</th><th>Date / Time</th><th>Size</th><th>Gmail Status</th><th>Action</th></tr>
+            <tr><th>S.No</th><th>Date</th><th>Time</th><th>Size</th><th>Gmail Status</th><th>Action</th></tr>
           </thead>
           <tbody>
             @foreach($backups as $backup)
               <tr>
                 <td><span class="bkp-sno">{{ ($backups->currentPage() - 1) * $backups->perPage() + $loop->iteration }}</span></td>
-                <td><strong>{{ date('d-m-Y', $backup['modified']) }}</strong> &nbsp; {{ date('g:i A', $backup['modified']) }}</td>
+                <td><strong>{{ date('d-m-Y', $backup['modified']) }}</strong></td>
+                <td>{{ date('g:i A', $backup['modified']) }}</td>
                 <td>{{ $backup['size'] >= 1048576 ? number_format($backup['size'] / 1048576, 1).' MB' : number_format($backup['size'] / 1024, 1).' KB' }}</td>
                 <td>
                   @if(in_array($backup['name'], $emailedFiles ?? [], true))
