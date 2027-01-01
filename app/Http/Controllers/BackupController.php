@@ -27,7 +27,8 @@ class BackupController extends Controller
             'backups' => (function () use ($request, $allBackups) {
                 $all = $allBackups;
                 $page = max(1, (int) $request->page);
-                return new \Illuminate\Pagination\LengthAwarePaginator($all->forPage($page, 100), $all->count(), 100, $page, ['path' => $request->url(), 'query' => $request->query()]);
+                // Backup page per page 31 entries (baqi system 100/page hai).
+                return new \Illuminate\Pagination\LengthAwarePaginator($all->forPage($page, 31), $all->count(), 31, $page, ['path' => $request->url(), 'query' => $request->query()]);
             })(),
             'keep' => DatabaseBackup::keepCount(),
             'backupEmail' => (string) Setting::get('backup_email', ''),
