@@ -22,7 +22,6 @@
   .bkp-check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
   .bkp-check input{width:18px;height:18px;accent-color:#10b981}
   .bkp-save-btn{background:#fff;color:#0b2a4a;border:0;border-radius:10px;padding:8px 20px;font-size:14px;font-weight:900;cursor:pointer;flex-shrink:0}
-  .bkp-warn{background:rgba(254,243,199,.16);border:1px solid #fde68a;color:#fde68a;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;margin-top:12px}
   .bkp-right{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(7,31,77,.06);overflow-x:auto}
   .bkp-right h3{font-size:20px;font-weight:900;color:#0b2a4a;margin:0 0 14px}
   .bkp-table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
@@ -40,7 +39,6 @@
   .bkp-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
   .bkp-dl{background:#0b2a4a;color:#fff;border-radius:9px;padding:9px 22px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
   .bkp-dl:hover{background:#123a63;color:#fff}
-  .bkp-del{background:#dc2626;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:800;cursor:pointer}
   .bkp-empty{color:#64748b;font-size:14px}
   .bkp-alert{border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;margin-bottom:16px}
   .bkp-alert-ok{border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46}
@@ -81,9 +79,6 @@
             <button type="submit" class="bkp-save-btn">Save</button>
           </div>
         </form>
-        @unless($mailConfigured)
-          <p class="bkp-warn">Gmail bhejne ki setting abhi server par set nahi hai — backup abhi sirf system mein banega.</p>
-        @endunless
       </div>
 
       <div class="bkp-sec">
@@ -117,10 +112,6 @@
                 <td class="bkp-act">
                   <span class="bkp-actions" style="display:inline-flex">
                     <a href="{{ route('backup.download', $backup['name']) }}" class="bkp-dl">Download</a>
-                    <form method="POST" action="{{ route('backup.destroy', $backup['name']) }}" onsubmit="return confirm('Ye backup delete kar den?')" style="display:inline">
-                      @csrf @method('DELETE')
-                      <button type="submit" class="bkp-del">Delete</button>
-                    </form>
                   </span>
                 </td>
               </tr>

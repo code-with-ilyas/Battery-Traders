@@ -62,6 +62,9 @@ class BackupSimpleDesignTest extends TestCase
             ->assertDontSee('bkp-title')
             ->assertSee('bkp-check-row')
             ->assertSee('position:sticky', false)
-            ->assertSee('Dashboard');
+            ->assertSee('Dashboard')
+            ->assertDontSee('bkp-del')
+            ->assertDontSee('bkp-warn')
+            ->assertDontSee('Gmail bhejne ki setting');
     }
 }
