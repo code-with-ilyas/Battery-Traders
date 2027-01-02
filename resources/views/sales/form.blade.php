@@ -21,6 +21,22 @@
 .stock-popup-card{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.35)}
 .stock-popup-card h3{margin:0 0 8px;font-size:18px;color:#b91c1c}
 .stock-popup-card p{margin:0 0 16px;font-weight:600;color:#334155}
+.pos-3cards{gap:10px}
+.pos-3cards .pos3-head{padding:8px 14px}
+.pos-3cards .pos3-head h2{font-size:16.5px}
+.pos-3cards .pos3-body{padding:9px 12px;gap:7px}
+.pos-3cards .pos3-search .input{height:38px;padding:8px 34px 8px 12px;font-size:14px}
+.pos-3cards .pos-table thead th{padding:6px 10px;font-size:12.5px}
+.pos-3cards .pos-cart .td{padding:3px 10px}
+.pos-3cards .pos-cart .qty{padding:3px 5px;font-size:14px}
+.pos-3cards .pos-cart .price{padding:3px 2px;font-size:14px}
+.pos-3cards .pos3-paybody{gap:9px}
+.pos-3cards .pos3-paybody .input{height:39px;padding:7px 10px;font-size:14px}
+.pos-3cards .pos3-money{height:39px;padding:0 10px}
+.pos-3cards .pos3-exchange-grid{gap:8px}
+.pos-3cards .pos3-exchange-grid .input{height:36px;padding:6px 9px;font-size:13.5px}
+.pos-3cards .pos-totalsbar>div{padding:8px 2px}
+.pos-3cards .pos3-actions{gap:6px}
 </style>
 <div id="stockPopup" class="stock-popup" hidden role="alertdialog" aria-modal="true" aria-labelledby="stockPopupTitle"><div class="stock-popup-card"><h3 id="stockPopupTitle">Stock Zero Hai</h3><p id="stockPopupMsg"></p><button type="button" id="stockPopupOk" class="btn-primary">Theek Hai</button></div></div>
 <section class="pos3-card pos3-cartcard">
@@ -28,8 +44,7 @@
 <div class="pos3-body">
 <div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" readonly aria-label="Product Select" placeholder="Product select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
 
-<div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table>
-<div class="pos3-empty" id="posCartEmpty">Cart area — aur products yahan add honge</div></div>
+<div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table></div>
 
 <div class="pos3-exchange">
 <div class="pos3-exchange-head"><button type="button" id="exchangeToggle" class="pos3-exchange-toggle" aria-expanded="{{ old('has_exchange') ? 'true' : 'false' }}" aria-controls="exchangeBox"><h3>Old Battery Exchange</h3><span class="pos3-exchange-hint">click karen, open hoga</span><span class="pos3-exchange-chev" aria-hidden="true">⌄</span></button><label class="pos3-exchange-check"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Customer purani battery de raha hai</label></div>
@@ -73,7 +88,7 @@
 </div>
 </aside>
 </form>
-<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-9 w-9 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-9 w-9 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
+<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-7 w-7 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-7 w-7 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" readonly placeholder="Product select karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
@@ -141,7 +156,7 @@ function addRow(focus){const r=tpl.content.firstElementChild.cloneNode(true);con
 r.querySelector('.product-id').name=`items[${i}][product_id]`;r.querySelector('.qty').name=`items[${i}][quantity]`;r.querySelector('.price').name=`items[${i}][unit_price]`;
 const search=r.querySelector('.product-search');
 combo(search,p=>setProduct(r,p));
-r.querySelector('.remove').addEventListener('click',()=>{if(rows.children.length>1)r.remove();calc()});
+r.querySelector('.remove').addEventListener('click',()=>{r.remove();calc()});
 r.querySelectorAll('.calc').forEach(el=>el.addEventListener('input',calc));
 r.querySelector('.qty').addEventListener('change',()=>{const pid=+r.querySelector('.product-id').value;const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
  const allowed=p.stock-cartQty(p.id,r);if((+r.querySelector('.qty').value||0)>allowed){stockPopup(p.stock<=0?p.name+' ki quantity zero hai, barah-e-meharbani ye add nahi kar sakte.':p.name+' ka stock sirf '+p.stock+' hai, is se zyada add nahi kar sakte.');r.querySelector('.qty').value=Math.max(allowed,1);calc()}});
@@ -149,7 +164,7 @@ rows.appendChild(r);calc();
 if(focus)search.focus();return r}
 /* Upar wali Product Search: select karte hi row mein product add ho jayega */
 const topCombo=combo(document.getElementById('productSearch'),p=>{
- let r=[...rows.children].find(x=>!x.querySelector('.product-id').value)||addRow(false);
+ let r=addRow(false);
  setProduct(r,p);document.getElementById('productSearch').value='';delete document.getElementById('productSearch').dataset.picked;
  const q=r.querySelector('.qty');q.focus();q.select()});
 document.getElementById('priceType').addEventListener('change',e=>{document.querySelectorAll('#rows .row').forEach(r=>{if(r.querySelector('.product-id').value)r.querySelector('.price').value=r.dataset[e.target.value]||0});calc()});
@@ -160,13 +175,13 @@ function setExchangeOpen(open){exchangeBox.hidden=!open;exchangeToggle.setAttrib
 exchangeToggle.addEventListener('click',()=>setExchangeOpen(exchangeBox.hidden));
 hasExchange.addEventListener('change',()=>{if(hasExchange.checked)setExchangeOpen(true);calc()});
 document.querySelectorAll('#exchangeBox input,#exchangeBox select').forEach(el=>el.addEventListener('input',()=>{hasExchange.checked=true;calc()}));
-document.getElementById('posCartEmpty').addEventListener('click',()=>document.getElementById('productSearch').click());
 /* Enter har field par: checkbox/file par bhi next field (global script baaki fields sambhalta hai) */
 hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
  hasExchange.checked=!hasExchange.checked;hasExchange.dispatchEvent(new Event('change'));
  (hasExchange.checked?document.querySelector('[name=exchange_brand]'):document.getElementById('discount')).focus()});
 document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('select[name=customer_id]').focus()});
-addRow(false);
+document.getElementById('mainForm').addEventListener('submit',e=>{if(!rows.children.length){e.preventDefault();topCombo.focusField();document.getElementById('productSearch').click()}});
+calc();
 /* Page open hotay hi cursor Product Select field par */
 topCombo.focusField();
 </script>
