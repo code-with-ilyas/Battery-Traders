@@ -55,6 +55,23 @@
     .dash-icon{width:36px;height:36px;flex-basis:36px}
     .dash-action{padding:10px 14px;font-size:13px}
   }
+
+  .dash-hero{margin-top:18px;background:linear-gradient(120deg,#063a75 0%,#0b4f6c 45%,#0e6b63 75%,#07805c 100%);border-radius:20px;padding:22px 26px;color:#fff;box-shadow:0 14px 34px rgba(6,58,117,.25)}
+  .dash-hero h3{font-size:21px;font-weight:900}
+  .dash-hero-grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-hero-label{font-size:13px;font-weight:700;color:#a7f3d0}
+  .dash-hero-value{margin-top:4px;font-size:clamp(18px,2vw,25px);font-weight:900;word-break:break-word}
+  .dash-charts{display:grid;gap:16px;margin-top:18px;grid-template-columns:1fr}
+  .dash-chart-card{background:#fff;border:1px solid #dbe7ee;border-radius:20px;padding:20px 22px;box-shadow:0 4px 16px rgba(6,58,117,.06)}
+  .dash-chart-card h3{font-size:17px;font-weight:900;color:#0a2e4f}
+  .dash-donut-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:14px}
+  .dash-legend{font-size:14px;color:#334155}
+  .dash-legend li{display:flex;align-items:center;gap:8px;padding:4px 0}
+  .dash-dot{width:12px;height:12px;border-radius:99px;flex:0 0 12px}
+  .dash-strip{margin-top:18px;background:#fff;border:1px solid #dbe7ee;border-radius:20px;padding:18px 22px;box-shadow:0 4px 16px rgba(6,58,117,.06)}
+  .dash-strip h3{font-size:16px;font-weight:900;color:#0a2e4f}
+  .dash-strip-line{margin-top:8px;font-size:14px;color:#475569;display:flex;flex-wrap:wrap;gap:8px 18px}
+  @media (min-width:900px){.dash-hero-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.dash-charts{grid-template-columns:1.8fr 1fr}}
 </style>
 
 <div class="dash-head">
@@ -67,6 +84,81 @@
     @can('sales.create')<a href="{{ route('sales.create') }}" class="dash-action dash-action-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg> POS Sale</a>@endcan
     @can('purchases.create')<a href="{{ route('purchases.create') }}" class="dash-action dash-action-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New Purchase</a>@endcan
     @can('accounting.view')<a href="{{ route('cash-book.index') }}" class="dash-action dash-action-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Cash Book</a>@endcan
+  </div>
+</div>
+
+{{-- Design B: Hero Aaj Ka Hisaab + charts + cards, sab real data --}}
+<div class="dash-hero">
+  <h3>Aaj Ka Hisaab</h3>
+  <div class="dash-hero-grid">
+    <div><p class="dash-hero-label">Sale</p><p class="dash-hero-value">Rs {{ number_format($todaySales) }}</p></div>
+    <div><p class="dash-hero-label">Cash Mila</p><p class="dash-hero-value">Rs {{ number_format($todayCashMila) }}</p></div>
+    <div><p class="dash-hero-label">Baqaya Bana</p><p class="dash-hero-value">Rs {{ number_format($todayBaqayaBana) }}</p></div>
+    <div><p class="dash-hero-label">Kharcha</p><p class="dash-hero-value">Rs {{ number_format($todayExpense) }}</p></div>
+    <div><p class="dash-hero-label">Cash in Hand</p><p class="dash-hero-value">Rs {{ number_format($todayNetCash) }}</p></div>
+  </div>
+</div>
+
+@php
+  $trendMax = max(1, $cashTrend->max('value'));
+  $trendMin = min(0, $cashTrend->min('value'));
+  $trendRange = max(1, $trendMax - $trendMin);
+  $points = $cashTrend->values()->map(fn ($d, $i) => round(30 + $i * 90, 1).','.round(150 - (($d['value'] - $trendMin) / $trendRange) * 120, 1))->implode(' ');
+  $donutColors = ['#07805c', '#063a75', '#f59e0b', '#38b2c4', '#7c3aed', '#dc2626'];
+  $donutTotal = max(1, $stockByType->sum());
+  $donutOffset = 0;
+  $donutSegments = [];
+  foreach ($stockByType as $name => $qty) {
+      $pct = $qty / $donutTotal * 100;
+      $donutSegments[] = ['name' => $name, 'qty' => $qty, 'pct' => $pct, 'offset' => $donutOffset];
+      $donutOffset += $pct;
+  }
+@endphp
+<div class="dash-charts">
+  <div class="dash-chart-card">
+    <h3>Cash in Hand — 7 Days</h3>
+    <svg viewBox="0 0 600 190" style="width:100%;height:auto;margin-top:12px" role="img" aria-label="Cash in Hand 7 days chart">
+      <polyline points="{{ $points }}" fill="none" stroke="#07805c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      @foreach($cashTrend->values() as $i => $d)
+        @php $cx = 30 + $i * 90; $cy = 150 - (($d['value'] - $trendMin) / $trendRange) * 120; @endphp
+        <circle cx="{{ $cx }}" cy="{{ round($cy,1) }}" r="6" fill="#fff" stroke="#07805c" stroke-width="4"/>
+        <text x="{{ $cx }}" y="182" text-anchor="middle" font-size="13" fill="#64748b">{{ $d['label'] }}</text>
+      @endforeach
+    </svg>
+  </div>
+  <div class="dash-chart-card">
+    <h3>Stock by Type</h3>
+    <div class="dash-donut-wrap">
+      <svg viewBox="0 0 120 120" style="width:150px;height:150px;flex:0 0 150px" role="img" aria-label="Stock by type chart">
+        @foreach($donutSegments as $i => $seg)
+          <circle cx="60" cy="60" r="45" fill="none" stroke="{{ $donutColors[$i % count($donutColors)] }}" stroke-width="22"
+            stroke-dasharray="{{ round($seg['pct'] * 2.827, 1) }} 282.7" stroke-dashoffset="{{ round(70.7 - $seg['offset'] * 2.827, 1) }}"/>
+        @endforeach
+        <text x="60" y="60" text-anchor="middle" font-size="19" font-weight="900" fill="#0a2e4f">{{ number_format($totalStock) }}</text>
+        <text x="60" y="76" text-anchor="middle" font-size="11" fill="#94a3b8">pcs</text>
+      </svg>
+      <ul class="dash-legend">
+        @forelse($donutSegments as $i => $seg)
+          <li><span class="dash-dot" style="background:{{ $donutColors[$i % count($donutColors)] }}"></span>{{ $seg['name'] }} {{ number_format($seg['pct']) }}%</li>
+        @empty
+          <li>Stock abhi khali hai</li>
+        @endforelse
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="dash-strip">
+  <h3>Recent Sales + Warranty</h3>
+  <div class="dash-strip-line">
+    @forelse($recentSales as $sale)
+      <span>{{ $sale->invoice_no }} &nbsp; Rs {{ number_format($sale->total) }} {{ $sale->remaining() > 0 ? 'Baqaya Rs '.number_format($sale->remaining()) : 'Paid' }}</span>
+    @empty
+      <span>Abhi koi sale nahi</span>
+    @endforelse
+    <span>Warranty Pending {{ number_format($pendingClaims) }}</span>
+    <span>Old Battery Stock {{ number_format($oldStockQty) }}</span>
+    <span>Active Warranty {{ number_format($activeWarranty) }}</span>
   </div>
 </div>
 
