@@ -71,7 +71,18 @@
   .dash-strip{margin-top:18px;background:#fff;border:1px solid #dbe7ee;border-radius:20px;padding:18px 22px;box-shadow:0 4px 16px rgba(6,58,117,.06)}
   .dash-strip h3{font-size:16px;font-weight:900;color:#0a2e4f}
   .dash-strip-line{margin-top:8px;font-size:14px;color:#475569;display:flex;flex-wrap:wrap;gap:8px 18px}
-  @media (min-width:900px){.dash-hero-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.dash-charts{grid-template-columns:1.8fr 1fr}}
+  .dash-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.dash-table th{background:linear-gradient(120deg,#063a75,#07805c);color:#fff;text-align:left;padding:10px 12px;font-weight:800;white-space:nowrap}
+.dash-table th:first-child{border-radius:12px 0 0 0}.dash-table th:last-child{border-radius:0 12px 0 0}
+.dash-table td{padding:10px 12px;border-bottom:1px solid #eef2f5;color:#334155;vertical-align:middle}
+.dash-table tbody tr:hover{background:#f0fdf7}
+.dash-table .num{text-align:right;font-weight:900;color:#0a2e4f;white-space:nowrap}
+.dash-pill{display:inline-block;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.dash-pill-paid{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.dash-pill-baqaya{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.dash-tip{cursor:pointer}
+.dash-tip:hover{filter:brightness(1.15)}
+@media (min-width:900px){.dash-hero-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.dash-charts{grid-template-columns:1.8fr 1fr}}
 </style>
 
 <div class="dash-head">
@@ -121,7 +132,7 @@
       <polyline points="{{ $points }}" fill="none" stroke="#07805c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       @foreach($cashTrend->values() as $i => $d)
         @php $cx = 30 + $i * 90; $cy = 150 - (($d['value'] - $trendMin) / $trendRange) * 120; @endphp
-        <circle cx="{{ $cx }}" cy="{{ round($cy,1) }}" r="6" fill="#fff" stroke="#07805c" stroke-width="4"/>
+        <circle class="dash-tip" cx="{{ $cx }}" cy="{{ round($cy,1) }}" r="16" fill="transparent"><title>{{ $d['label'] }} — Payment / Cash: Rs {{ number_format($d['value']) }}</title></circle><circle class="dash-tip" cx="{{ $cx }}" cy="{{ round($cy,1) }}" r="6" fill="#fff" stroke="#07805c" stroke-width="4"><title>{{ $d['label'] }} — Payment / Cash: Rs {{ number_format($d['value']) }}</title></circle>
         <text x="{{ $cx }}" y="182" text-anchor="middle" font-size="13" fill="#64748b">{{ $d['label'] }}</text>
       @endforeach
     </svg>
@@ -132,7 +143,7 @@
       <svg viewBox="0 0 120 120" style="width:150px;height:150px;flex:0 0 150px" role="img" aria-label="Stock by type chart">
         @foreach($donutSegments as $i => $seg)
           <circle cx="60" cy="60" r="45" fill="none" stroke="{{ $donutColors[$i % count($donutColors)] }}" stroke-width="22"
-            stroke-dasharray="{{ round($seg['pct'] * 2.827, 1) }} 282.7" stroke-dashoffset="{{ round(70.7 - $seg['offset'] * 2.827, 1) }}"/>
+            stroke-dasharray="{{ round($seg['pct'] * 2.827, 1) }} 282.7" stroke-dashoffset="{{ round(70.7 - $seg['offset'] * 2.827, 1) }}" class="dash-tip"><title>{{ $seg['name'] }} — Stock: {{ number_format($seg['qty']) }} pcs ({{ number_format($seg['pct']) }}%)</title></circle>
         @endforeach
         <text x="60" y="60" text-anchor="middle" font-size="19" font-weight="900" fill="#0a2e4f">{{ number_format($totalStock) }}</text>
         <text x="60" y="76" text-anchor="middle" font-size="11" fill="#94a3b8">pcs</text>
@@ -150,13 +161,13 @@
 
 <div class="dash-strip">
   <h3>Recent Sales</h3>
-  <div class="dash-strip-line">
+  <table class="dash-table"><thead><tr><th>S.No</th><th>Invoice</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>
     @forelse($recentSales as $sale)
-      <span>{{ $sale->invoice_no }} &nbsp; Rs {{ number_format($sale->total) }} {{ $sale->remaining() > 0 ? 'Baqaya Rs '.number_format($sale->remaining()) : 'Paid' }}</span>
+      <tr><td>{{ $loop->iteration }}</td><td style="font-weight:800">{{ $sale->invoice_no }}</td><td class="num">Rs {{ number_format($sale->total) }}</td><td>@if($sale->remaining() > 0)<span class="dash-pill dash-pill-baqaya">Baqaya Rs {{ number_format($sale->remaining()) }}</span>@else<span class="dash-pill dash-pill-paid">Paid</span>@endif</td></tr>
     @empty
-      <span>Abhi koi sale nahi</span>
+      <tr><td colspan="4">Abhi koi sale nahi</td></tr>
     @endforelse
-  </div>
+  </tbody></table>
 </div>
 
 @php
@@ -187,14 +198,12 @@
 
 <div class="dash-section">
   <h3 class="dash-section-title">Baqi Hisaab</h3>
-  <div class="dash-grid dash-grid-stock">
+  <div class="dash-panel" style="margin-top:14px">
+  <table class="dash-table"><thead><tr><th>S.No</th><th>Hisaab</th><th style="text-align:right">Amount / Count</th><th>Matlab</th></tr></thead><tbody>
     @foreach($uniqueCards as $card)
-    <div class="dash-card {{ !empty($card['alert']) ? 'dash-alert' : '' }}" style="--dash-tone:{{ $card['tone'] }};--dash-soft:{{ $card['soft'] }}">
-      <div class="dash-card-top"><p class="dash-label">{{ $card['label'] }}</p><span class="dash-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $card['icon'] !!}</svg></span></div>
-      <p class="dash-value">{{ $card['value'] }}</p>
-      <p class="dash-note">{{ $card['note'] }}</p>
-    </div>
+      <tr><td>{{ $loop->iteration }}</td><td style="font-weight:800;color:{{ $card['tone'] }}">{{ $card['label'] }}</td><td class="num" @if(!empty($card['alert'])) style="color:#dc2626" @endif>{{ $card['value'] }}</td><td>{{ $card['note'] }}</td></tr>
     @endforeach
+  </tbody></table>
   </div>
 </div>
 
@@ -202,15 +211,15 @@
   @if($lowStock->isNotEmpty())
   <div class="dash-panel">
     <h3>Low Stock Alert</h3>
-    <ul class="dash-low-list">
-      @foreach($lowStock as $p)<li><span>{{ $p->brand->name }} — {{ $p->name }} ({{ $p->sku }})</span><span class="dash-low-stock">Stock: {{ $p->current_stock }} / Min: {{ $p->min_stock }}</span></li>@endforeach
-    </ul>
+    <table class="dash-table"><thead><tr><th>S.No</th><th>Product</th><th>Stock</th><th>Min Stock</th></tr></thead><tbody>
+      @foreach($lowStock as $p)<tr><td>{{ $loop->iteration }}</td><td>{{ $p->brand->name }} — {{ $p->name }} ({{ $p->sku }})</td><td><span class="dash-low-stock">{{ $p->current_stock }}</span></td><td>{{ $p->min_stock }}</td></tr>@endforeach
+    </tbody></table>
     @can('inventory.view')<a href="{{ route('inventory.index', ['filter'=>'low']) }}" class="btn-primary mt-4">Inventory dekhen</a>@endcan
   </div>
   @endif
   <div class="dash-panel">
     <h3>Aap ka Role</h3>
-    <p class="dash-role-text">{{ auth()->user()->getRoleNames()->join(', ') }} — aap ko sirf wohi pages nazar ayenge jin ki permission aap ke role ko hai.</p>
+    <table class="dash-table"><tbody><tr><td style="font-weight:800;width:140px">Role</td><td>{{ auth()->user()->getRoleNames()->join(', ') }}</td></tr><tr><td style="font-weight:800">Permission</td><td>Aap ko sirf wohi pages nazar ayenge jin ki permission aap ke role ko hai.</td></tr></tbody></table>
     <div class="dash-role-links">
       @can('products.view')<a href="{{ route('products.index') }}" class="btn-primary">Products dekhen</a>@endcan
       @can('inventory.view')<a href="{{ route('inventory.index') }}" class="btn-light">Inventory</a>@endcan
