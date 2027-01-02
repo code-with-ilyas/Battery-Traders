@@ -44,7 +44,7 @@
 <div class="pos3-body">
 <div class="product-combo pos3-search"><input id="productSearch" class="input product-search" autocomplete="off" readonly aria-label="Product Select" placeholder="Product select karen"><span class="pos3-chev">⌄</span><div class="product-list" hidden></div></div>
 
-<div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pos-cart pos3-cartwrap"><table class="w-full pos-table"><thead><tr><th class="th w-12">S.No</th><th class="th w-16">Image</th><th class="th">Product</th><th class="th w-24">Qty</th><th class="th w-36">Unit Price</th><th class="th w-36">Total</th><th class="th w-12"></th></tr></thead><tbody id="rows"></tbody></table></div>
 
 <div class="pos3-exchange">
 <div class="pos3-exchange-head"><button type="button" id="exchangeToggle" class="pos3-exchange-toggle" aria-expanded="{{ old('has_exchange') ? 'true' : 'false' }}" aria-controls="exchangeBox"><h3>Old Battery Exchange</h3><span class="pos3-exchange-hint">click karen, open hoga</span><span class="pos3-exchange-chev" aria-hidden="true">⌄</span></button><label class="pos3-exchange-check"><input type="checkbox" name="has_exchange" id="hasExchange" value="1" @checked(old('has_exchange')) class="h-4 w-4 accent-emerald-600"> Customer purani battery de raha hai</label></div>
@@ -88,7 +88,7 @@
 </div>
 </aside>
 </form>
-<template id="rowTpl"><tr class="row"><td class="td"><img class="thumb hidden h-7 w-7 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-7 w-7 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
+<template id="rowTpl"><tr class="row"><td class="td sno font-extrabold">1</td><td class="td"><img class="thumb hidden h-7 w-7 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-7 w-7 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" readonly placeholder="Product select karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
 <script>
@@ -111,7 +111,7 @@ let paidManual=false,lastGrand=0;
 const isWalkin=()=>!customerSelect.value;
 paidInput.addEventListener('input',()=>{paidManual=Math.abs((+paidInput.value||0)-lastGrand)>0.001});
 customerSelect.addEventListener('change',()=>{paidManual=!isWalkin();calc()});
-function calc(){let sub=0;document.querySelectorAll('#rows .row').forEach(r=>{const t=(+r.querySelector('.qty').value||0)*(+r.querySelector('.price').value||0);r.querySelector('.line').textContent=fmt(t);sub+=t});
+function calc(){let sub=0;document.querySelectorAll('#rows .row').forEach((r,i)=>{r.querySelector('.sno').textContent=i+1;const t=(+r.querySelector('.qty').value||0)*(+r.querySelector('.price').value||0);r.querySelector('.line').textContent=fmt(t);sub+=t});
 const exch=document.getElementById('hasExchange').checked?(+document.getElementById('exchangeValue').value||0):0;
 const grand=sub-(+document.getElementById('discount').value||0)-exch;lastGrand=grand;
 if(isWalkin()&&!paidManual)paidInput.value=Math.max(Math.round(grand*100)/100,0);
