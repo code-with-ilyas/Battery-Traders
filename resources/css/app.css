@@ -17,10 +17,10 @@ body { font-family: var(--font-sans); }
 .nav-link.active { @apply bg-[#06332e] font-bold text-emerald-400; box-shadow: inset 3px 0 0 #10b981; }
 .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15; }
 .label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
-.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap; }
-.btn-navy { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#071f4d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0b2c66] whitespace-nowrap; }
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition whitespace-nowrap; background:linear-gradient(90deg,#063a75 0%,#0b4f6c 34%,#0e6b63 68%,#07805c 100%); } .btn-primary:hover{filter:brightness(1.08)}
+.btn-navy { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition whitespace-nowrap; background:linear-gradient(90deg,#063a75 0%,#0b4f6c 34%,#0e6b63 68%,#07805c 100%); } .btn-navy:hover{filter:brightness(1.08)}
 .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 whitespace-nowrap; }
-.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+.card { @apply rounded-2xl border bg-white shadow-sm; border-color:#cfe3e0; box-shadow:0 8px 22px rgba(7,58,117,.07); }
 .th { @apply px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500 whitespace-nowrap; }
 .td { @apply px-4 py-3 text-sm text-slate-700 whitespace-nowrap; }
 /* Professional small buttons + image fields */

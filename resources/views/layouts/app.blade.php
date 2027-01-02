@@ -292,6 +292,24 @@
     .form-actions{margin-left:0;width:100%}
     .form-actions>*{flex:1}
   }
+
+  /* Sidebar Design 3 blue-green theme — poora software (print/invoice untouched) */
+  :root{--sb-grad:linear-gradient(90deg,#063a75 0%,#0b4f6c 34%,#0e6b63 68%,#07805c 100%);--sb-grad-soft:linear-gradient(135deg,#eaf4ff 0%,#e6f7f1 100%)}
+  body{background:linear-gradient(180deg,#eef6f8 0%,#f1f5f9 240px)!important}
+  header.sticky{border-bottom:3px solid transparent!important;border-image:var(--sb-grad) 1}
+  .btn-primary,.btn-navy{background:var(--sb-grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 18px rgba(11,79,108,.25)}
+  .btn-primary:hover,.btn-navy:hover{filter:brightness(1.08)}
+  .btn-light:hover{border-color:#0e6b63!important;color:#065f46!important;background:#ecfdf5!important}
+  .card,.form-card,.scroll-page .stat-card,.scroll-page .filter-card,.scroll-page .table-card{border-color:#cfe3e0!important;box-shadow:0 8px 22px rgba(7,58,117,.07)}
+  .scroll-page .page-head,.pos3-head{background:var(--sb-grad)!important}
+  .index-page thead th,.show-page thead th,.scroll-page thead th,.pos-table thead th,.pos-3cards .pos-table thead th{background:linear-gradient(90deg,#063a75,#0b4f6c 55%,#0e6b63)!important;color:#fff!important}
+  .show-head{background:var(--sb-grad-soft);border-left-color:#07805c}
+  .form-title,.show-head h2,.show-title{color:#063a75}
+  .input:focus{border-color:#0e6b63!important;box-shadow:0 0 0 3px rgba(14,107,99,.16)!important;outline:none}
+  .scroll-page .pill.active{background:var(--sb-grad)!important;border-color:transparent!important}
+  .dd-avatar,.dd-chev-wrap{background:var(--sb-grad)!important}
+  .dd-role{color:#07805c}
+  @media print{body{background:#fff!important}header.sticky{border-image:none}}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
