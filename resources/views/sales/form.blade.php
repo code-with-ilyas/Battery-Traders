@@ -84,7 +84,7 @@
 <div><span>Paid</span><b id="paidShow">Rs 0</b></div>
 <div class="pos3-remaining"><span id="remainingLabel">Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
-<div class="pos3-actions"><a href="{{ route('sales.index') }}" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
+<div class="pos3-actions"><button type="button" id="posCancel" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</button><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
 </div>
 </aside>
 </form>
@@ -181,6 +181,20 @@ hasExchange.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDe
  (hasExchange.checked?document.querySelector('[name=exchange_brand]'):document.getElementById('discount')).focus()});
 document.getElementById('exchangeImage').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();document.querySelector('select[name=customer_id]').focus()});
 document.getElementById('mainForm').addEventListener('submit',e=>{if(!rows.children.length){e.preventDefault();topCombo.focusField();document.getElementById('productSearch').click()}});
+/* Cancel: cart aur form saaf karke nayi sale ke liye tayyar (page nahi badalta) */
+document.getElementById('posCancel').addEventListener('click',()=>{
+ rows.innerHTML='';n=0;
+ document.querySelectorAll('.product-list').forEach(l=>l.hidden=true);
+ const ps=document.getElementById('productSearch');ps.value='';delete ps.dataset.picked;
+ customerSelect.value='';paidManual=false;
+ document.getElementById('priceType').value='retail';
+ document.getElementById('discount').value=0;paidInput.value=0;
+ document.querySelector('select[name=payment_method]').value='Cash';
+ document.querySelector('input[name=note]').value='';
+ hasExchange.checked=false;setExchangeOpen(false);
+ document.querySelectorAll('#exchangeBox input').forEach(el=>{el.value=el.name==='exchange_quantity'?1:el.name==='exchange_value'?0:''});
+ const cond=document.querySelector('select[name=exchange_condition]');if(cond)cond.value='Used';
+ calc();topCombo.focusField()});
 calc();
 /* Page open hotay hi cursor Product Select field par */
 topCombo.focusField();
