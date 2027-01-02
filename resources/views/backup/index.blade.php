@@ -49,7 +49,6 @@
 <div class="bkp-page">
   <div class="bkp-top"><a href="{{ route('dashboard') }}" class="bkp-back">&larr; Dashboard</a></div>
 
-  @if(session('success'))<p class="bkp-alert bkp-alert-ok">{{ session('success') }}</p>@endif
   @if(session('error'))<p class="bkp-alert bkp-alert-err">{{ session('error') }}</p>@endif
 
   <div class="bkp-layout">
