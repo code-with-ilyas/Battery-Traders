@@ -78,7 +78,7 @@
   <div>
     <p class="dash-date">{{ now()->format('l, d-m-Y') }}</p>
     <h2 class="dash-welcome">Welcome, {{ auth()->user()->name }}</h2>
-    <p class="dash-sub">{{ $company }} — aaj ka hisaab ek nazar mein.</p>
+    <p class="dash-sub">{{ $company }}</p>
   </div>
   <div class="dash-actions">
     @can('sales.create')<a href="{{ route('sales.create') }}" class="dash-action dash-action-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg> POS Sale</a>@endcan
@@ -87,7 +87,7 @@
   </div>
 </div>
 
-{{-- Design B: Hero Aaj Ka Hisaab + charts + cards, sab real data --}}
+{{-- Design B: Hero + charts, har data sirf ek jagah --}}
 <div class="dash-hero">
   <h3>Aaj Ka Hisaab</h3>
   <div class="dash-hero-grid">
@@ -149,43 +149,27 @@
 </div>
 
 <div class="dash-strip">
-  <h3>Recent Sales + Warranty</h3>
+  <h3>Recent Sales</h3>
   <div class="dash-strip-line">
     @forelse($recentSales as $sale)
       <span>{{ $sale->invoice_no }} &nbsp; Rs {{ number_format($sale->total) }} {{ $sale->remaining() > 0 ? 'Baqaya Rs '.number_format($sale->remaining()) : 'Paid' }}</span>
     @empty
       <span>Abhi koi sale nahi</span>
     @endforelse
-    <span>Warranty Pending {{ number_format($pendingClaims) }}</span>
-    <span>Old Battery Stock {{ number_format($oldStockQty) }}</span>
-    <span>Active Warranty {{ number_format($activeWarranty) }}</span>
   </div>
 </div>
 
 @php
-  $moneyCards = [
-    ['label' => 'Today Sale', 'value' => 'Rs '.number_format($todaySales), 'note' => $todaySalesCount.' sale aaj', 'tone' => '#059669', 'soft' => '#ecfdf5',
-     'icon' => '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/>'],
-    ['label' => 'Today Net Cash', 'value' => 'Rs '.number_format($todayNetCash), 'note' => 'Cash in − cash out aaj', 'tone' => '#0a3a5c', 'soft' => '#e8eff5',
-     'icon' => '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>'],
-    ['label' => 'Today Expense', 'value' => 'Rs '.number_format($todayExpense), 'note' => 'Aaj ke kharchay', 'tone' => '#d97706', 'soft' => '#fffbeb',
-     'icon' => '<path d="M12 2v20M17 5.5c-.8-1.4-2.7-2-5-2-3 0-5 1.6-5 4 0 5.4 10 3.2 10 8 0 2.4-2.2 4-5 4-2.6 0-4.6-.9-5.4-2.6"/>'],
+  // Sirf unique data — hero/charts mein jo aa gaya, woh yahan dobara nahi
+  $uniqueCards = [
     ['label' => 'Customer Receivable', 'value' => 'Rs '.number_format($receivable), 'note' => 'Customers se lena hai', 'tone' => '#7c3aed', 'soft' => '#f5f3ff',
      'icon' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/>'],
     ['label' => 'Supplier Payable', 'value' => 'Rs '.number_format($supplierPayable), 'note' => 'Suppliers ko dena hai', 'tone' => '#dc2626', 'soft' => '#fef2f2',
      'icon' => '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>'],
-  ];
-  $stockCards = [
     ['label' => 'Total Products', 'value' => number_format($productsCount), 'note' => 'Total items', 'tone' => '#0a3a5c', 'soft' => '#e8eff5',
      'icon' => '<rect x="7" y="7" width="10" height="13" rx="2"/><path d="M10 7V4h4v3M10.5 13.5 12 11l1.5 2.5M12 11v5"/>'],
-    ['label' => 'Total Stock', 'value' => number_format($totalStock), 'note' => 'Batteries in stock', 'tone' => '#059669', 'soft' => '#ecfdf5',
-     'icon' => '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'],
     ['label' => 'Stock Value', 'value' => 'Rs '.number_format($stockValue), 'note' => 'Purchase price par', 'tone' => '#d97706', 'soft' => '#fffbeb',
      'icon' => '<path d="M12 2v20M17 5.5c-.8-1.4-2.7-2-5-2-3 0-5 1.6-5 4 0 5.4 10 3.2 10 8 0 2.4-2.2 4-5 4-2.6 0-4.6-.9-5.4-2.6"/>'],
-    ['label' => 'Low Stock Products', 'value' => number_format($lowStock->count()), 'note' => 'Min stock se kam', 'tone' => '#dc2626', 'soft' => '#fef2f2', 'alert' => $lowStock->isNotEmpty(),
-     'icon' => '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/>'],
-  ];
-  $serviceCards = [
     ['label' => 'Old Battery Stock', 'value' => number_format($oldStockQty), 'note' => 'Purani batteries', 'tone' => '#0f766e', 'soft' => '#f0fdfa',
      'icon' => '<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'],
     ['label' => 'Old Stock Value', 'value' => 'Rs '.number_format($oldStockValue), 'note' => 'Exchange value', 'tone' => '#0a3a5c', 'soft' => '#e8eff5',
@@ -196,39 +180,15 @@
      'icon' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
     ['label' => 'Pending Claims', 'value' => number_format($pendingClaims), 'note' => 'Claim pending hain', 'tone' => '#dc2626', 'soft' => '#fef2f2', 'alert' => $pendingClaims > 0,
      'icon' => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
+    ['label' => 'Low Stock Products', 'value' => number_format($lowStock->count()), 'note' => 'Min stock se kam', 'tone' => '#dc2626', 'soft' => '#fef2f2', 'alert' => $lowStock->isNotEmpty(),
+     'icon' => '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/>'],
   ];
 @endphp
 
 <div class="dash-section">
-  <h3 class="dash-section-title">Aaj Ka Hisaab</h3>
-  <div class="dash-grid dash-grid-money">
-    @foreach($moneyCards as $card)
-    <div class="dash-card" style="--dash-tone:{{ $card['tone'] }};--dash-soft:{{ $card['soft'] }}">
-      <div class="dash-card-top"><p class="dash-label">{{ $card['label'] }}</p><span class="dash-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $card['icon'] !!}</svg></span></div>
-      <p class="dash-value">{{ $card['value'] }}</p>
-      <p class="dash-note">{{ $card['note'] }}</p>
-    </div>
-    @endforeach
-  </div>
-</div>
-
-<div class="dash-section">
-  <h3 class="dash-section-title">Stock &amp; Products</h3>
+  <h3 class="dash-section-title">Baqi Hisaab</h3>
   <div class="dash-grid dash-grid-stock">
-    @foreach($stockCards as $card)
-    <div class="dash-card {{ !empty($card['alert']) ? 'dash-alert' : '' }}" style="--dash-tone:{{ $card['tone'] }};--dash-soft:{{ $card['soft'] }}">
-      <div class="dash-card-top"><p class="dash-label">{{ $card['label'] }}</p><span class="dash-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $card['icon'] !!}</svg></span></div>
-      <p class="dash-value">{{ $card['value'] }}</p>
-      <p class="dash-note">{{ $card['note'] }}</p>
-    </div>
-    @endforeach
-  </div>
-</div>
-
-<div class="dash-section">
-  <h3 class="dash-section-title">Old Battery &amp; Warranty</h3>
-  <div class="dash-grid dash-grid-service">
-    @foreach($serviceCards as $card)
+    @foreach($uniqueCards as $card)
     <div class="dash-card {{ !empty($card['alert']) ? 'dash-alert' : '' }}" style="--dash-tone:{{ $card['tone'] }};--dash-soft:{{ $card['soft'] }}">
       <div class="dash-card-top"><p class="dash-label">{{ $card['label'] }}</p><span class="dash-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $card['icon'] !!}</svg></span></div>
       <p class="dash-value">{{ $card['value'] }}</p>

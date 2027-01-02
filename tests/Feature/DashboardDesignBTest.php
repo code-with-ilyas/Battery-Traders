@@ -9,7 +9,7 @@ class DashboardDesignBTest extends TestCase {
         $this->assertStringContainsString('Baqaya Bana', $view);
         $this->assertStringContainsString('Cash in Hand — 7 Days', $view);
         $this->assertStringContainsString('Stock by Type', $view);
-        $this->assertStringContainsString('Recent Sales + Warranty', $view);
+        $this->assertStringContainsString('Recent Sales', $view);
         $controller = file_get_contents(app_path('Http/Controllers/DashboardController.php'));
         $this->assertStringContainsString('cashTrend', $controller);
         $this->assertStringContainsString('stockByType', $controller);
