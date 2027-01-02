@@ -85,38 +85,13 @@
 <div><span>Paid</span><b id="paidShow">Rs 0</b></div>
 <div class="pos3-remaining"><span id="remainingLabel">Remaining</span><b id="remaining">Rs 0</b></div>
 </div>
-<div class="pos3-actions"><button type="button" id="posCancel" onclick="return posCancelSale(event)" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</button><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
+<div class="pos3-actions"><a href="{{ route('dashboard') }}" id="posCancel" class="btn-cancel-red pos-cancel"><x-btn-icon name="trash"/> Cancel</a><button type="submit" name="action" value="save" class="btn-light pos-save">Save</button><button type="submit" name="action" value="save_print" class="btn-primary pos-save">Save + Print</button></div>
 </div>
 </aside>
 </form>
 <template id="rowTpl"><tr class="row"><td class="td sno font-extrabold">1</td><td class="td"><img class="thumb hidden h-7 w-7 rounded-lg object-cover" alt=""><span class="thumbEmpty flex h-7 w-7 items-center justify-center rounded-lg pos3-thumbempty"><x-btn-icon name="photo"/></span></td>
 <td class="td"><div class="product-combo"><input class="input product-search" autocomplete="off" readonly placeholder="Product select karen" required><input type="hidden" class="product-id"><div class="product-list" hidden></div></div><div class="product-sub"></div></td>
 <td class="td"><input type="number" min="1" value="1" class="input qty calc" required></td><td class="td"><input type="number" step="0.01" min="0" value="0" class="input price calc" required></td><td class="td font-extrabold line">Rs 0</td><td class="td"><button type="button" class="icon-btn danger remove" title="Remove"><x-btn-icon name="trash"/></button></td></tr></template>
-<script>
-/* Cancel alag script mein hai taake main POS script kahin ruk bhi jaye to Cancel phir bhi chale */
-window.posCancelSale=function(e){if(e){e.preventDefault();e.stopPropagation()}
- var rows=document.getElementById('rows');if(rows)rows.innerHTML='';
- document.querySelectorAll('.product-list').forEach(function(l){l.hidden=true});
- var ps=document.getElementById('productSearch');if(ps){ps.value='';delete ps.dataset.picked}
- var cs=document.getElementById('customerSelect');if(cs)cs.value='';
- var pt=document.getElementById('priceType');if(pt)pt.value='retail';
- var d=document.getElementById('discount');if(d)d.value=0;
- var paid=document.getElementById('paid');if(paid)paid.value=0;
- var pm=document.querySelector('select[name=payment_method]');if(pm)pm.value='Cash';
- var note=document.querySelector('input[name=note]');if(note)note.value='';
- var hx=document.getElementById('hasExchange');if(hx)hx.checked=false;
- var eb=document.getElementById('exchangeBox');if(eb)eb.hidden=true;
- var et=document.getElementById('exchangeToggle');if(et)et.setAttribute('aria-expanded','false');
- document.querySelectorAll('#exchangeBox input').forEach(function(el){el.value=el.name==='exchange_quantity'?1:el.name==='exchange_value'?0:''});
- var cond=document.querySelector('select[name=exchange_condition]');if(cond)cond.value='Used';
- ['subtotal','grand','paidShow','remaining'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='Rs 0'});
- var ex=document.getElementById('exchangeShow');if(ex)ex.textContent='\u2212 Rs 0';
- var rl=document.getElementById('remainingLabel');if(rl)rl.textContent='Remaining';
- if(window.__posResetPaid)window.__posResetPaid();
- if(window.__posCalc)window.__posCalc();
- if(window.__posFocusProduct)window.__posFocusProduct();else if(ps)ps.focus();
- return false};
-</script>
 <script>
 @php $productsJson = $products->map(fn($p)=>['id'=>$p->id,'name'=>$p->name,'brand'=>$p->brand?->name ?? '','category'=>$p->category?->name ?? '','sku'=>$p->sku,'stock'=>$p->current_stock,'retail'=>$p->retail_price,'wholesale'=>$p->wholesale_price ?: $p->retail_price,'image'=>$p->imageUrl()])->values(); @endphp
 const PRODUCTS=@json($productsJson);
