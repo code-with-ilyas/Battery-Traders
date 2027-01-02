@@ -49,6 +49,20 @@ class DashboardController extends Controller
                 - (float) Expense::whereDate('expense_date', today())->sum('amount'), 2),
             'supplierPayable' => Supplier::all()->sum(fn ($s) => max($s->balance(), 0)),
             'receivable' => Customer::all()->sum(fn ($c) => max($c->balance(), 0)),
+            'todayCashMila' => round((float) Sale::whereDate('sale_date', today())->sum('paid_amount') + (float) CustomerPayment::whereDate('payment_date', today())->sum('amount'), 2),
+            'todayBaqayaBana' => round(Sale::whereDate('sale_date', today())->get()->sum(fn ($s) => max((float) $s->total - (float) $s->paid_amount, 0)), 2),
+            'cashTrend' => collect(range(6, 0))->map(function ($daysAgo) {
+                $day = today()->subDays($daysAgo);
+                return ['label' => $day->format('D'), 'value' => round(
+                    (float) Sale::whereDate('sale_date', $day)->sum('paid_amount')
+                    + (float) CustomerPayment::whereDate('payment_date', $day)->sum('amount')
+                    + (float) OldBattery::whereDate('sold_date', $day)->sum('sold_amount')
+                    - (float) Purchase::whereDate('purchase_date', $day)->sum('paid_amount')
+                    - (float) SupplierPayment::whereDate('payment_date', $day)->sum('amount')
+                    - (float) Expense::whereDate('expense_date', $day)->sum('amount'), 2)];
+            }),
+            'stockByType' => Product::with('category')->get()->groupBy(fn ($pr) => $pr->category?->name ?? ($pr->type ?: 'Other'))->map(fn ($g) => (int) $g->sum('current_stock'))->filter(fn ($v) => $v > 0)->sortDesc(),
+            'recentSales' => Sale::latest('id')->limit(3)->get(),
             'lowStock' => Product::with('brand')->where('is_active', true)->whereColumn('current_stock', '<=', 'min_stock')->orderBy('current_stock')->limit(10)->get(),
         ]);
     }
